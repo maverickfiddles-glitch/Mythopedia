@@ -1,5 +1,5 @@
 {
-  "name": "hindu-mythology-characters",
+  "name": "mythopedia",
   "version": "0.3.0",
   "description": "Zero-dependency JavaScript/TypeScript library, CLI, and relationship tree of 1,728 attested Hindu mythological characters and creatures with scripture-grounded visuals and reel helpers.",
   "license": "MIT",

@@ -128,7 +128,7 @@ import {
   exportTreeMermaid,
   getPrompt,
   getEpisodeBundle,
-} from "hindu-mythology-characters";
+} from "mythopedia";
 
 const h = getCharacter("Hayagriva"); // also accepts aliases & Devanagari: getCharacter("घोषा")
 console.log(h.visual_description, h.name_hi, h.pronunciation);
