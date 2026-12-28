@@ -2,7 +2,7 @@
 
 Generated directly from `mythology_library.export_tree_mermaid(...)` — **506 linked characters** and **550 explained attested relationships**.
 
-Open the **[live 3D Sphere Atlas & Encyclopedia](https://maverickfiddles-glitch.github.io/Mythopedia/)** (or **[tree.html](tree.html)**) for the interactive  sphere, Constellation, Yuga Timeline & Radial Focus views.
+Open the **[live 3D Sphere Atlas & Encyclopedia](https://maverickfiddles-glitch.github.io/Mythopedia/)** (or **[tree.html](tree.html)**) for the interactive `3d-force-graph` sphere, Constellation, Yuga Timeline & Radial Focus views.
 
 ### Relationship Types
 
