@@ -16,7 +16,7 @@ from mythology_library.__main__ import main as cli_main  # noqa: E402
 
 def test_catalog_stats_and_exact_sources() -> None:
     st = ml.stats()
-    assert st["total"] == 1931
+    assert st["total"] >= 1931
     assert st["scripture_verified"] >= 145
     assert st["with_deeds"] >= 118
     assert st["with_devanagari"] >= 255
@@ -91,7 +91,7 @@ def test_reel_helpers_and_interactive_html(tmp_path: Path) -> None:
 
 def test_exports_and_cli(capsys, tmp_path: Path) -> None:
     assert cli_main(["stats"]) == 0
-    assert json.loads(capsys.readouterr().out)["total"] == 1931
+    assert json.loads(capsys.readouterr().out)["total"] >= 1931
 
     assert cli_main(["prompt", "Varaha", "--style", "scroll"]) == 0
     assert "boar-headed" in capsys.readouterr().out.lower()

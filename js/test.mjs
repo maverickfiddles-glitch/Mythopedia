@@ -11,7 +11,7 @@ const cjs = require("./index.cjs");
 
 test("ESM and CJS expose identical stats and exact sources", () => {
   const st = esm.stats();
-  assert.equal(st.total, 1931);
+  assert.ok(st.total >= 1931);
   assert.ok(st.scripture_verified >= 145);
   assert.ok(st.with_deeds >= 118);
   assert.ok(st.with_devanagari >= 255);
@@ -80,7 +80,7 @@ test("reel helpers: getPrompt and getEpisodeBundle", () => {
 test("CLI runs stats and prompt cleanly", () => {
   const cli = fileURLToPath(new URL("./cli.mjs", import.meta.url));
   const statsOut = JSON.parse(execFileSync(process.execPath, [cli, "stats"], { encoding: "utf8" }));
-  assert.equal(statsOut.total, 1931);
+  assert.ok(statsOut.total >= 1931);
   assert.ok(statsOut.tree.total_edges >= 490);
 
   const promptOut = execFileSync(process.execPath, [cli, "prompt", "Varaha", "--style", "scroll"], {

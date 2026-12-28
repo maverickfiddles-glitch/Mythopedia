@@ -1,0 +1,76 @@
+name: Weekly Character Discovery
+
+on:
+  schedule:
+    # Every Monday at 06:00 UTC
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Max new candidate characters per PR"
+        required: false
+        default: "25"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Scan Wikidata for new attested characters
+        env:
+          LIMIT: ${{ github.event.inputs.limit || '25' }}
+        run: |
+          python3 scripts/discover_new_characters.py --limit "$LIMIT" --report-path /tmp/discovered_report.md
+
+      - name: Check if catalog changed
+        id: diff
+        run: |
+          if git diff --quiet src/mythology_library/data/mythology_characters.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Regenerate tree.html and validate Python + Node suites
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          PYTHONPATH=src python3 -c "from mythology_library.html_tree import build_tree_html; build_tree_html('tree.html')"
+          python3 -m pip install --upgrade pip
+          pip install -e ".[render]" pytest
+          PYTHONPATH=src python3 -c "
+          import json
+          from pathlib import Path
+          import mythology_library as ml
+          d = json.loads(Path('src/mythology_library/data/mythology_characters.json').read_text(encoding='utf-8'))
+          names = [c['name'].lower() for c in d['characters']]
+          assert len(names) == len(set(names)), 'Duplicate character names detected!'
+          assert ml.stats()['total'] == len(d['characters'])
+          print('Integrity OK:', ml.stats()['total'], 'characters')
+          "
+          pytest -q
+          npm test
+          cat /tmp/discovered_report.md
+
+      - name: Open Pull Request for human review (never pushes directly to main)
+        if: steps.diff.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: "data: propose weekly Wikidata character additions"
+          branch: bot/weekly-character-discovery
+          delete-branch: true
+          title: "Weekly character discovery — new Wikidata candidates for review"
+          body-path: /tmp/discovered_report.md
+          labels: auto-discovery,data
