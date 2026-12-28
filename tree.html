@@ -137,8 +137,23 @@
   #hover-sub { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
 
   /* Floating Left Filter/Path Rail */
+  #yuga-bar {
+    position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 99px;
+    background: var(--panel); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--line); box-shadow: var(--shadow); z-index: 21;
+    max-width: calc(100% - 24px); overflow-x: auto;
+  }
+  .ypill {
+    padding: 5px 11px; border-radius: 99px; border: 0; background: transparent;
+    color: var(--muted); font-family: var(--font-ui); font-size: 11.5px; font-weight: 600;
+    cursor: pointer; white-space: nowrap; transition: background 180ms var(--ease), color 180ms var(--ease);
+  }
+  .ypill:hover { color: var(--ink); background: var(--card-hover); }
+  .ypill.active { background: var(--vermilion); color: #fff6e2; box-shadow: 0 2px 8px rgba(178, 44, 52, 0.35); }
+  .ypill span { opacity: 0.72; font-size: 10px; font-variant-numeric: tabular-nums; margin-left: 3px; }
   #left-rail {
-    position: absolute; top: 12px; left: 12px; bottom: 108px; width: 280px;
+    position: absolute; top: 58px; left: 12px; bottom: 108px; width: 280px;
     display: flex; flex-direction: column; gap: 8px; padding: 12px;
     background: var(--panel); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
     border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow);
@@ -339,6 +354,7 @@
   <main class="main-pane active" id="tree-pane">
     <div id="globe" aria-label="3D celestial sphere relationship graph"></div>
     <svg id="svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive Hindu mythology relationship graph"></svg>
+    <div id="yuga-bar" role="group" aria-label="Filter by Yuga"></div>
 
     <aside id="left-rail" aria-label="Filters and shortest path">
       <div class="rail-head">
@@ -1061,6 +1077,25 @@ const bookmarks = new Set(JSON.parse(localStorage.getItem(BM_KEY) || "[]"));
 function saveBookmarks() { try { localStorage.setItem(BM_KEY, JSON.stringify([...bookmarks])); } catch {} }
 function getFallback(c) { return (DATA.fallbacks && DATA.fallbacks[c.race]) || ""; }
 
+const yugaBar = document.getElementById("yuga-bar");
+function setYugaFilter(val) {
+  document.getElementById("yuga-sel").value = val;
+  document.getElementById("dir-yuga").value = val;
+  yugaBar.querySelectorAll(".ypill").forEach(p => p.classList.toggle("active", p.dataset.yuga === val));
+  dirPage = 0;
+  renderTree(); refresh3D();
+  if (document.getElementById("dir-pane").classList.contains("active")) renderDir();
+}
+[["", "All Yugas"], ...YUGA_ORDER.map(y => [y, y.replace(" Yuga", "")])].forEach(([val, lbl]) => {
+  const cnt = val ? linkedNodes.filter(n => n.yuga === val).length : linkedNodes.length;
+  const b = document.createElement("button");
+  b.className = "ypill" + (val === "" ? " active" : "");
+  b.dataset.yuga = val;
+  b.innerHTML = `${lbl}<span>${cnt}</span>`;
+  b.onclick = () => setYugaFilter(val);
+  yugaBar.appendChild(b);
+});
+
 const legendEl = document.getElementById("legend");
 Object.entries(REL_STYLE).forEach(([rel, st]) => {
   const b = document.createElement("button");
@@ -1561,6 +1596,7 @@ function resetAll() {
   document.getElementById("inspector").classList.remove("open");
   document.getElementById("search").value = "";
   ["trad","yuga-sel","race-sel","realm-sel","verified-sel"].forEach(id => document.getElementById(id).value = "");
+  yugaBar.querySelectorAll(".ypill").forEach(p => p.classList.toggle("active", p.dataset.yuga === ""));
   document.getElementById("path-out").textContent = "";
   history.replaceState(null, "", window.location.pathname);
   if (layout === "sphere3d" && G3D) { refresh3D(); G3D.zoomToFit(500, 60); }
@@ -1590,7 +1626,12 @@ document.getElementById("export-png-btn").onclick = () => {
 };
 
 ["search","trad","yuga-sel","race-sel","realm-sel","verified-sel"].forEach(id => {
-  const node = document.getElementById(id); node.oninput = () => { renderTree(); refresh3D(); }; node.onchange = node.oninput;
+  const node = document.getElementById(id);
+  node.oninput = () => {
+    if (id === "yuga-sel") yugaBar.querySelectorAll(".ypill").forEach(p => p.classList.toggle("active", p.dataset.yuga === node.value));
+    renderTree(); refresh3D();
+  };
+  node.onchange = node.oninput;
 });
 ["dir-search","dir-trad","dir-yuga","dir-race","dir-ver"].forEach(id => {
   const node = document.getElementById(id); node.oninput = () => { dirPage = 0; renderDir(); }; node.onchange = node.oninput;
