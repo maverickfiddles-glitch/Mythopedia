@@ -13,7 +13,6 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Union
 
-from mythology_library.archetypes import draw_archetype_character
 from mythology_library.catalog import CharacterRecord, get_character
 
 
@@ -88,6 +87,8 @@ def render_character_png(
             "Pillow is required for sprite rendering. Install via: "
             "pip install 'hindu-mythology-characters[render]'"
         ) from exc
+
+    from mythology_library.archetypes import draw_archetype_character
 
     rec = get_character(character) if isinstance(character, str) else character
     if rec is None:

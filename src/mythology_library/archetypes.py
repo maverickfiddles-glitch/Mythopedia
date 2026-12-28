@@ -507,7 +507,7 @@ def draw_archetype_character(
     # Build-specific torso widths
     sh_w = {"asura_giant": 66, "hero_archer": 54, "royal_monarch": 50, "woman_grace": 38, "child_innocent": 36, "elder_woman": 40, "ascetic_sage": 42}.get(arch, 46)
     waist_w = {"asura_giant": 42, "woman_grace": 24, "child_innocent": 34, "elder_woman": 38}.get(arch, 34)
-    cy = floor_y - (118.0 if is_meditate else 174.0) * s
+    cy = floor_y - (54.0 if is_meditate else 174.0) * s
     lean = (f * 14 * s) if arch == "hero_archer" else ((f * 12 * s) if arch == "elder_woman" else 0.0)
 
     # Flowing cape / royal uttariya

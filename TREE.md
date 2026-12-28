@@ -1,6 +1,6 @@
 # Hindu Mythology Character Relationship Tree
 
-Generated directly from `mythology_library.export_tree_mermaid(...)` — **374 linked characters** and **411 attested relationships**.
+Generated directly from `mythology_library.export_tree_mermaid(...)` — **416 linked characters** and **457 attested relationships**.
 
 For an interactive pan/zoom explorer with search and shortest-path highlighting, open **[tree.html](tree.html)** in any browser.
 
@@ -8,16 +8,16 @@ For an interactive pan/zoom explorer with search and shortest-path highlighting,
 
 | Relation | Edges |
 | --- | ---: |
-| `ally_of` | 56 |
-| `avatar_of` | 18 |
+| `ally_of` | 67 |
+| `avatar_of` | 30 |
 | `created_by` | 1 |
 | `friend_of` | 4 |
-| `guru_of` | 13 |
+| `guru_of` | 17 |
 | `mount_of` | 3 |
-| `parent_of` | 230 |
-| `rival_of` | 16 |
-| `sibling_of` | 16 |
-| `spouse_of` | 54 |
+| `parent_of` | 233 |
+| `rival_of` | 23 |
+| `sibling_of` | 19 |
+| `spouse_of` | 60 |
 
 ## Vishnu & Avatars
 
@@ -47,6 +47,10 @@ flowchart TD
     Vishnu["Vishnu"] -->|"ally of"| Periyalvar["Periyalvar"]
     Vishnu["Vishnu"] -->|"ally of"| Kulasekhara["Kulasekhara"]
     Vishnu["Vishnu"] -->|"ally of"| Thirumangai["Thirumangai"]
+    Vishnu["Vishnu"] -->|"ally of"| Shesha["Shesha"]
+    Vishnu["Vishnu"] -->|"ally of"| Dnyaneshwar["Dnyaneshwar"]
+    Vishnu["Vishnu"] -->|"ally of"| Sankardev["Sankardev"]
+    Vishnu["Vishnu"] -->|"has avatar"| Buddha["Buddha"]
 ```
 
 ## Shiva Family & Retinue
@@ -70,44 +74,33 @@ flowchart TD
     Shiva["Shiva"] -->|"ally of"| Nandanar["Nandanar"]
     Shiva["Shiva"] -->|"ally of"| Karaikkal["Karaikkal"]
     Shiva["Shiva"] -->|"ally of"| Chandeshvara["Chandeshvara"]
-    Sati["Sati"] -->|"child of"| Daksha["Daksha"]
-    Parvati["Parvati"] -->|"parent of"| Gajanana["Gajanana"]
-    Parvati["Parvati"] -->|"parent of"| Kartikeya["Kartikeya"]
-    Gajanana["Gajanana"] -->|"child of"| Shiva["Shiva"]
-    Gajanana["Gajanana"] -->|"child of"| Parvati["Parvati"]
-    Gajanana["Gajanana"] -->|"sibling of"| Kartikeya["Kartikeya"]
-    Kartikeya["Kartikeya"] -->|"child of"| Shiva["Shiva"]
-    Kartikeya["Kartikeya"] -->|"child of"| Parvati["Parvati"]
-    Kartikeya["Kartikeya"] -->|"spouse of"| Devasena["Devasena"]
-    Kartikeya["Kartikeya"] -->|"spouse of"| Valli["Valli"]
-    Kartikeya["Kartikeya"] -->|"rival of"| Tarakasura["Tarakasura"]
-    Nandi["Nandi"] -->|"mount of"| Shiva["Shiva"]
-    Nataraja["Nataraja"] -->|"avatar of"| Shiva["Shiva"]
-    Bhairava["Bhairava"] -->|"avatar of"| Shiva["Shiva"]
-    Kirata["Kirata"] -->|"avatar of"| Shiva["Shiva"]
-    Virabhadra["Virabhadra"] -->|"created by"| Shiva["Shiva"]
+    Shiva["Shiva"] -->|"ally of"| Vasuki["Vasuki"]
+    Shiva["Shiva"] -->|"parent of"| Ayyappan["Ayyappan"]
+    Shiva["Shiva"] -->|"ally of"| Adi_Shankara["Adi Shankara"]
+    Shiva["Shiva"] -->|"ally of"| Akkamahadevi["Akkamahadevi"]
+    Shiva["Shiva"] -->|"ally of"| Basavanna["Basavanna"]
+    Shiva["Shiva"] -->|"ally of"| Allama_Prabhu["Allama Prabhu"]
 ```
 
-## Solar Dynasty & Ramayana (Dasharatha)
+## Devi & Ashtalakshmi
 
 ```mermaid
 flowchart TD
-    Dasharatha["Dasharatha"] -->|"child of"| Aja["Aja"]
-    Dasharatha["Dasharatha"] -->|"spouse of"| Kausalya["Kausalya"]
-    Dasharatha["Dasharatha"] -->|"spouse of"| Kaikeyi["Kaikeyi"]
-    Dasharatha["Dasharatha"] -->|"spouse of"| Sumitra["Sumitra"]
-    Dasharatha["Dasharatha"] -->|"parent of"| Rama["Rama"]
-    Dasharatha["Dasharatha"] -->|"parent of"| Bharata["Bharata"]
-    Dasharatha["Dasharatha"] -->|"parent of"| Lakshmana["Lakshmana"]
-    Dasharatha["Dasharatha"] -->|"parent of"| Shatrughna["Shatrughna"]
-    Aja["Aja"] -->|"child of"| Raghu["Raghu"]
-    Aja["Aja"] -->|"spouse of"| Indumati["Indumati"]
-    Aja["Aja"] -->|"parent of"| Dasharatha["Dasharatha"]
-    Kausalya["Kausalya"] -->|"parent of"| Rama["Rama"]
-    Kaikeyi["Kaikeyi"] -->|"parent of"| Bharata["Bharata"]
-    Kaikeyi["Kaikeyi"] -->|"ally of"| Manthara["Manthara"]
-    Sumitra["Sumitra"] -->|"parent of"| Lakshmana["Lakshmana"]
-    Sumitra["Sumitra"] -->|"parent of"| Shatrughna["Shatrughna"]
+    Lakshmi["Lakshmi"] -->|"spouse of"| Vishnu["Vishnu"]
+    Lakshmi["Lakshmi"] -->|"has avatar"| Adi_Lakshmi["Adi Lakshmi"]
+    Lakshmi["Lakshmi"] -->|"has avatar"| Dhana_Lakshmi["Dhana Lakshmi"]
+    Lakshmi["Lakshmi"] -->|"has avatar"| Dhanya_Lakshmi["Dhanya Lakshmi"]
+    Lakshmi["Lakshmi"] -->|"has avatar"| Gaja_Lakshmi["Gaja Lakshmi"]
+    Lakshmi["Lakshmi"] -->|"has avatar"| Santana_Lakshmi["Santana Lakshmi"]
+    Lakshmi["Lakshmi"] -->|"has avatar"| Vira_Lakshmi["Vira Lakshmi"]
+    Lakshmi["Lakshmi"] -->|"has avatar"| Vijaya_Lakshmi["Vijaya Lakshmi"]
+    Lakshmi["Lakshmi"] -->|"has avatar"| Vidya_Lakshmi["Vidya Lakshmi"]
+```
+
+## Solar Dynasty & Ramayana
+
+```mermaid
+flowchart TD
     Rama["Rama"] -->|"avatar of"| Vishnu["Vishnu"]
     Rama["Rama"] -->|"child of"| Dasharatha["Dasharatha"]
     Rama["Rama"] -->|"child of"| Kausalya["Kausalya"]
@@ -125,18 +118,86 @@ flowchart TD
     Rama["Rama"] -->|"ally of"| Jambavan["Jambavan"]
     Rama["Rama"] -->|"ally of"| Vibhishana["Vibhishana"]
     Rama["Rama"] -->|"rival of"| Ravana["Ravana"]
+    Rama["Rama"] -->|"ally of"| Shabari["Shabari"]
+    Rama["Rama"] -->|"ally of"| Jatayu["Jatayu"]
+    Rama["Rama"] -->|"rival of"| Ravana["Ravana"]
+    Vishnu["Vishnu"] -->|"spouse of"| Lakshmi["Lakshmi"]
+    Vishnu["Vishnu"] -->|"spouse of"| Bhudevi["Bhudevi"]
+    Vishnu["Vishnu"] -->|"rides"| Garuda["Garuda"]
+    Vishnu["Vishnu"] -->|"ally of"| Ananta["Ananta"]
+    Vishnu["Vishnu"] -->|"has avatar"| Matsya["Matsya"]
+    Vishnu["Vishnu"] -->|"has avatar"| Kurma["Kurma"]
+    Vishnu["Vishnu"] -->|"has avatar"| Varaha["Varaha"]
+    Vishnu["Vishnu"] -->|"has avatar"| Narasimha["Narasimha"]
+    Vishnu["Vishnu"] -->|"has avatar"| Vamana["Vamana"]
+    Vishnu["Vishnu"] -->|"has avatar"| Parashurama["Parashurama"]
+    Vishnu["Vishnu"] -->|"has avatar"| Rama["Rama"]
+    Vishnu["Vishnu"] -->|"has avatar"| Krishna["Krishna"]
+    Vishnu["Vishnu"] -->|"has avatar"| Kalki["Kalki"]
+    Vishnu["Vishnu"] -->|"has avatar"| Hayagriva["Hayagriva"]
+    Vishnu["Vishnu"] -->|"has avatar"| Mohini["Mohini"]
+    Vishnu["Vishnu"] -->|"has avatar"| Dhanvantari["Dhanvantari"]
+    Vishnu["Vishnu"] -->|"has avatar"| Hamsa["Hamsa"]
+    Vishnu["Vishnu"] -->|"has avatar"| Kapila["Kapila"]
+    Vishnu["Vishnu"] -->|"has avatar"| Dattatreya["Dattatreya"]
+    Vishnu["Vishnu"] -->|"ally of"| Nammalvar["Nammalvar"]
+    Vishnu["Vishnu"] -->|"ally of"| Andal["Andal"]
+    Vishnu["Vishnu"] -->|"ally of"| Periyalvar["Periyalvar"]
+    Vishnu["Vishnu"] -->|"ally of"| Kulasekhara["Kulasekhara"]
+    Vishnu["Vishnu"] -->|"ally of"| Thirumangai["Thirumangai"]
+    Vishnu["Vishnu"] -->|"ally of"| Shesha["Shesha"]
+    Vishnu["Vishnu"] -->|"ally of"| Dnyaneshwar["Dnyaneshwar"]
+    Vishnu["Vishnu"] -->|"ally of"| Sankardev["Sankardev"]
+    Vishnu["Vishnu"] -->|"has avatar"| Buddha["Buddha"]
+    Dasharatha["Dasharatha"] -->|"child of"| Aja["Aja"]
+    Dasharatha["Dasharatha"] -->|"spouse of"| Kausalya["Kausalya"]
+    Dasharatha["Dasharatha"] -->|"spouse of"| Kaikeyi["Kaikeyi"]
+    Dasharatha["Dasharatha"] -->|"spouse of"| Sumitra["Sumitra"]
+    Dasharatha["Dasharatha"] -->|"parent of"| Rama["Rama"]
+    Dasharatha["Dasharatha"] -->|"parent of"| Bharata["Bharata"]
+    Dasharatha["Dasharatha"] -->|"parent of"| Lakshmana["Lakshmana"]
+    Dasharatha["Dasharatha"] -->|"parent of"| Shatrughna["Shatrughna"]
+    Kausalya["Kausalya"] -->|"parent of"| Rama["Rama"]
+    Lakshmana["Lakshmana"] -->|"child of"| Dasharatha["Dasharatha"]
+    Lakshmana["Lakshmana"] -->|"child of"| Sumitra["Sumitra"]
+    Lakshmana["Lakshmana"] -->|"spouse of"| Urmila["Urmila"]
     Bharata["Bharata"] -->|"child of"| Dasharatha["Dasharatha"]
     Bharata["Bharata"] -->|"child of"| Kaikeyi["Kaikeyi"]
     Bharata["Bharata"] -->|"child of"| Dushyanta["Dushyanta"]
     Bharata["Bharata"] -->|"parent of"| Bhumanyu["Bhumanyu"]
-    Lakshmana["Lakshmana"] -->|"child of"| Dasharatha["Dasharatha"]
-    Lakshmana["Lakshmana"] -->|"child of"| Sumitra["Sumitra"]
-    Lakshmana["Lakshmana"] -->|"spouse of"| Urmila["Urmila"]
     Shatrughna["Shatrughna"] -->|"child of"| Dasharatha["Dasharatha"]
     Shatrughna["Shatrughna"] -->|"child of"| Sumitra["Sumitra"]
+    Sita["Sita"] -->|"child of"| Janaka["Janaka"]
+    Sita["Sita"] -->|"parent of"| Lava["Lava"]
+    Sita["Sita"] -->|"parent of"| Kusha["Kusha"]
+    Lava["Lava"] -->|"child of"| Rama["Rama"]
+    Lava["Lava"] -->|"child of"| Sita["Sita"]
+    Lava["Lava"] -->|"sibling of"| Kusha["Kusha"]
+    Kusha["Kusha"] -->|"child of"| Rama["Rama"]
+    Kusha["Kusha"] -->|"child of"| Sita["Sita"]
+    Kusha["Kusha"] -->|"parent of"| Atithi["Atithi"]
+    Brihadbala["Brihadbala"] -->|"child of"| Rama["Rama"]
+    Vasishtha["Vasishtha"] -->|"child of"| Brahma["Brahma"]
+    Vasishtha["Vasishtha"] -->|"guru of"| Rama["Rama"]
+    Vasishtha["Vasishtha"] -->|"spouse of"| Arundhati["Arundhati"]
+    Vishwamitra["Vishwamitra"] -->|"guru of"| Rama["Rama"]
+    Vishwamitra["Vishwamitra"] -->|"parent of"| Shakuntala["Shakuntala"]
+    Hanuman["Hanuman"] -->|"child of"| Vayu["Vayu"]
+    Hanuman["Hanuman"] -->|"child of"| Kesari["Kesari"]
+    Hanuman["Hanuman"] -->|"child of"| Anjana["Anjana"]
+    Sugriva["Sugriva"] -->|"child of"| Surya["Surya"]
+    Sugriva["Sugriva"] -->|"sibling of"| Vali["Vali"]
+    Vibhishana["Vibhishana"] -->|"child of"| Vishrava["Vishrava"]
+    Ravana["Ravana"] -->|"child of"| Vishrava["Vishrava"]
+    Ravana["Ravana"] -->|"spouse of"| Mandodari["Mandodari"]
+    Ravana["Ravana"] -->|"parent of"| Indrajit["Indrajit"]
+    Ravana["Ravana"] -->|"parent of"| Akshayakumara["Akshayakumara"]
+    Ravana["Ravana"] -->|"sibling of"| Kumbhakarna["Kumbhakarna"]
+    Jatayu["Jatayu"] -->|"child of"| Aruna["Aruna"]
+    Jatayu["Jatayu"] -->|"sibling of"| Sampati["Sampati"]
 ```
 
-## Pandavas & Mahabharata (Arjuna)
+## Lunar Dynasty & Mahabharata
 
 ```mermaid
 flowchart TD
@@ -151,95 +212,62 @@ flowchart TD
     Arjuna["Arjuna"] -->|"rival of"| Karna["Karna"]
     Arjuna["Arjuna"] -->|"friend of"| Krishna["Krishna"]
     Arjuna["Arjuna"] -->|"disciple of"| Krishna["Krishna"]
+    Indra["Indra"] -->|"child of"| Kashyapa["Kashyapa"]
+    Indra["Indra"] -->|"child of"| Aditi["Aditi"]
+    Indra["Indra"] -->|"rides"| Airavata["Airavata"]
+    Indra["Indra"] -->|"disciple of"| Brihaspati["Brihaspati"]
+    Indra["Indra"] -->|"parent of"| Arjuna["Arjuna"]
+    Indra["Indra"] -->|"parent of"| Vali["Vali"]
+    Kunti["Kunti"] -->|"spouse of"| Pandu["Pandu"]
+    Kunti["Kunti"] -->|"parent of"| Karna["Karna"]
+    Kunti["Kunti"] -->|"parent of"| Yudhishthira["Yudhishthira"]
+    Kunti["Kunti"] -->|"parent of"| Bhima["Bhima"]
+    Kunti["Kunti"] -->|"parent of"| Arjuna["Arjuna"]
+    Yudhishthira["Yudhishthira"] -->|"child of"| Yama["Yama"]
+    Yudhishthira["Yudhishthira"] -->|"child of"| Kunti["Kunti"]
+    Yudhishthira["Yudhishthira"] -->|"sibling of"| Bhima["Bhima"]
+    Yudhishthira["Yudhishthira"] -->|"disciple of"| Drona["Drona"]
+    Nakula["Nakula"] -->|"child of"| Madri["Madri"]
+    Nakula["Nakula"] -->|"sibling of"| Sahadeva["Sahadeva"]
+    Draupadi["Draupadi"] -->|"child of"| Drupada["Drupada"]
+    Subhadra["Subhadra"] -->|"parent of"| Abhimanyu["Abhimanyu"]
+    Subhadra["Subhadra"] -->|"child of"| Vasudeva["Vasudeva"]
+    Subhadra["Subhadra"] -->|"sibling of"| Krishna["Krishna"]
+    Abhimanyu["Abhimanyu"] -->|"child of"| Arjuna["Arjuna"]
+    Abhimanyu["Abhimanyu"] -->|"child of"| Subhadra["Subhadra"]
+    Abhimanyu["Abhimanyu"] -->|"spouse of"| Uttara["Uttara"]
+    Abhimanyu["Abhimanyu"] -->|"parent of"| Parikshit["Parikshit"]
+    Drona["Drona"] -->|"parent of"| Ashwatthama["Ashwatthama"]
+    Drona["Drona"] -->|"guru of"| Arjuna["Arjuna"]
+    Drona["Drona"] -->|"guru of"| Yudhishthira["Yudhishthira"]
+    Drona["Drona"] -->|"guru of"| Duryodhana["Duryodhana"]
+    Drona["Drona"] -->|"guru of"| Eklavya["Eklavya"]
+    Drona["Drona"] -->|"disciple of"| Parashurama["Parashurama"]
+    Drona["Drona"] -->|"guru of"| Ekalavya["Ekalavya"]
+    Karna["Karna"] -->|"child of"| Surya["Surya"]
+    Karna["Karna"] -->|"child of"| Kunti["Kunti"]
+    Karna["Karna"] -->|"disciple of"| Parashurama["Parashurama"]
+    Krishna["Krishna"] -->|"avatar of"| Vishnu["Vishnu"]
+    Krishna["Krishna"] -->|"guru of"| Arjuna["Arjuna"]
+    Krishna["Krishna"] -->|"friend of"| Sudama["Sudama"]
+    Krishna["Krishna"] -->|"friend of"| Uddhava["Uddhava"]
+    Krishna["Krishna"] -->|"child of"| Vasudeva["Vasudeva"]
+    Krishna["Krishna"] -->|"child of"| Devaki["Devaki"]
+    Krishna["Krishna"] -->|"sibling of"| Balarama["Balarama"]
+    Krishna["Krishna"] -->|"spouse of"| Rukmini["Rukmini"]
+    Krishna["Krishna"] -->|"spouse of"| Satyabhama["Satyabhama"]
+    Krishna["Krishna"] -->|"parent of"| Pradyumna["Pradyumna"]
+    Krishna["Krishna"] -->|"rival of"| Kansa["Kansa"]
+    Krishna["Krishna"] -->|"rival of"| Shishupala["Shishupala"]
+    Krishna["Krishna"] -->|"rival of"| Kamsa["Kamsa"]
+    Krishna["Krishna"] -->|"spouse of"| Kalindi["Kalindi"]
+    Krishna["Krishna"] -->|"spouse of"| Mitravinda["Mitravinda"]
+    Krishna["Krishna"] -->|"spouse of"| Nagnajiti["Nagnajiti"]
+    Krishna["Krishna"] -->|"spouse of"| Bhadra["Bhadra"]
+    Krishna["Krishna"] -->|"ally of"| Narsinh_Mehta["Narsinh Mehta"]
 ```
 
-## Kauravas & Hastinapura (Dhritarashtra)
-
-```mermaid
-flowchart TD
-    Dhritarashtra["Dhritarashtra"] -->|"child of"| Vyasa["Vyasa"]
-    Dhritarashtra["Dhritarashtra"] -->|"spouse of"| Gandhari["Gandhari"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Duryodhana["Duryodhana"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Dushasana["Dushasana"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Vikarna["Vikarna"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Dushala["Dushala"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Yuyutsu["Yuyutsu"]
-    Dhritarashtra["Dhritarashtra"] -->|"ally of"| Sanjaya["Sanjaya"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Sarasana["Sarasana"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Bhimavala["Bhimavala"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Somakitri["Somakitri"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Kundabhedin["Kundabhedin"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Balavardhana["Balavardhana"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Vivitsu["Vivitsu"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Visalaksha["Visalaksha"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Mahavahu["Mahavahu"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Chitraksha["Chitraksha"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Upanandaka["Upanandaka"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Kanakaya["Kanakaya"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Dhirgharoma["Dhirgharoma"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Urnanabha["Urnanabha"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Dirghavahu["Dirghavahu"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Dridhavarman["Dridhavarman"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Agrayayin["Agrayayin"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Dridhayudha["Dridhayudha"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Bhimavega["Bhimavega"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Durdharsha["Durdharsha"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Vivinsati["Vivinsati"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Ayovahu["Ayovahu"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Kavachin["Kavachin"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Dhirghalochana["Dhirghalochana"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Sada["Sada"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Sala["Sala"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Durvigaha["Durvigaha"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Sunabha["Sunabha"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Suvak["Suvak"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Kundasayin["Kundasayin"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Upachitra["Upachitra"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Suhasta["Suhasta"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Ugra["Ugra"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Satyasandha["Satyasandha"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Dhanurdhara["Dhanurdhara"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Satwa["Satwa"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Krathana["Krathana"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Vikatanana["Vikatanana"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Vyudhoru["Vyudhoru"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Dridhasandha["Dridhasandha"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Adityaketu["Adityaketu"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Vahvashin["Vahvashin"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Kundadhara["Kundadhara"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Abhaya["Abhaya"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Viravi["Viravi"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Viravahu["Viravahu"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Pramatha["Pramatha"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Kunda["Kunda"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Kundasi["Kundasi"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Chitravana["Chitravana"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Dushkarna["Dushkarna"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Vatavega["Vatavega"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Dridharatha["Dridharatha"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Alolupa["Alolupa"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Senani["Senani"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Saha["Saha"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Nagadatta["Nagadatta"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Bhimaratha["Bhimaratha"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Suvahu["Suvahu"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Durmada["Durmada"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Chitranga["Chitranga"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Anudara["Anudara"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Dridhahasta["Dridhahasta"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Raudrakarman["Raudrakarman"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Anadhrishya["Anadhrishya"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Jalasandha["Jalasandha"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Dridhakshatra["Dridhakshatra"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Charuchitra["Charuchitra"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Suvarchas["Suvarchas"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Dushpradharshana["Dushpradharshana"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Virajas["Virajas"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Duradhara["Duradhara"]
-    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Pramathi["Pramathi"]
-```
-
-## Yadava / Krishna Family
+## Yadava & Krishna Lineage
 
 ```mermaid
 flowchart TD
@@ -257,9 +285,15 @@ flowchart TD
     Krishna["Krishna"] -->|"parent of"| Pradyumna["Pradyumna"]
     Krishna["Krishna"] -->|"rival of"| Kansa["Kansa"]
     Krishna["Krishna"] -->|"rival of"| Shishupala["Shishupala"]
+    Krishna["Krishna"] -->|"rival of"| Kamsa["Kamsa"]
+    Krishna["Krishna"] -->|"spouse of"| Kalindi["Kalindi"]
+    Krishna["Krishna"] -->|"spouse of"| Mitravinda["Mitravinda"]
+    Krishna["Krishna"] -->|"spouse of"| Nagnajiti["Nagnajiti"]
+    Krishna["Krishna"] -->|"spouse of"| Bhadra["Bhadra"]
+    Krishna["Krishna"] -->|"ally of"| Narsinh_Mehta["Narsinh Mehta"]
 ```
 
-## Daitya / Asura Lineage (Prahlada)
+## Daitya Lineage (Prahlada → Mahabali)
 
 ```mermaid
 flowchart TD
@@ -269,37 +303,130 @@ flowchart TD
     Hiranyakashipu["Hiranyakashipu"] -->|"sibling of"| Hiranyaksha["Hiranyaksha"]
     Hiranyakashipu["Hiranyakashipu"] -->|"parent of"| Prahlada["Prahlada"]
     Hiranyakashipu["Hiranyakashipu"] -->|"rival of"| Narasimha["Narasimha"]
+    Hiranyakashipu["Hiranyakashipu"] -->|"rival of"| Narasimha["Narasimha"]
     Virochana["Virochana"] -->|"child of"| Prahlada["Prahlada"]
     Virochana["Virochana"] -->|"parent of"| Mahabali["Mahabali"]
 ```
 
-## Kashyapa, Nagas & Birds
+## Nagas & Birds
 
 ```mermaid
 flowchart TD
+    Kashyapa["Kashyapa"] -->|"child of"| Marichi["Marichi"]
+    Kashyapa["Kashyapa"] -->|"spouse of"| Aditi["Aditi"]
+    Kashyapa["Kashyapa"] -->|"spouse of"| Diti["Diti"]
+    Kashyapa["Kashyapa"] -->|"spouse of"| Danu["Danu"]
+    Kashyapa["Kashyapa"] -->|"spouse of"| Kadru["Kadru"]
+    Kashyapa["Kashyapa"] -->|"spouse of"| Vinata["Vinata"]
+    Kashyapa["Kashyapa"] -->|"parent of"| Indra["Indra"]
+    Kashyapa["Kashyapa"] -->|"parent of"| Surya["Surya"]
+    Kashyapa["Kashyapa"] -->|"parent of"| Varuna["Varuna"]
+    Kashyapa["Kashyapa"] -->|"parent of"| Vamana["Vamana"]
+    Marichi["Marichi"] -->|"child of"| Brahma["Brahma"]
+    Marichi["Marichi"] -->|"parent of"| Kashyapa["Kashyapa"]
+    Aditi["Aditi"] -->|"child of"| Daksha["Daksha"]
+    Aditi["Aditi"] -->|"parent of"| Indra["Indra"]
+    Aditi["Aditi"] -->|"parent of"| Surya["Surya"]
+    Diti["Diti"] -->|"child of"| Daksha["Daksha"]
+    Diti["Diti"] -->|"parent of"| Hiranyakashipu["Hiranyakashipu"]
+    Diti["Diti"] -->|"parent of"| Hiranyaksha["Hiranyaksha"]
+    Danu["Danu"] -->|"child of"| Daksha["Daksha"]
     Kadru["Kadru"] -->|"child of"| Daksha["Daksha"]
-    Kadru["Kadru"] -->|"spouse of"| Kashyapa["Kashyapa"]
     Kadru["Kadru"] -->|"parent of"| Vasuki["Vasuki"]
     Kadru["Kadru"] -->|"parent of"| Takshaka["Takshaka"]
     Kadru["Kadru"] -->|"parent of"| Ananta["Ananta"]
     Kadru["Kadru"] -->|"parent of"| Kaliya["Kaliya"]
     Kadru["Kadru"] -->|"parent of"| Elapatra["Elapatra"]
     Kadru["Kadru"] -->|"parent of"| Karkotaka["Karkotaka"]
+    Vinata["Vinata"] -->|"child of"| Daksha["Daksha"]
+    Vinata["Vinata"] -->|"parent of"| Garuda["Garuda"]
+    Vinata["Vinata"] -->|"parent of"| Aruna["Aruna"]
+    Indra["Indra"] -->|"child of"| Kashyapa["Kashyapa"]
+    Indra["Indra"] -->|"child of"| Aditi["Aditi"]
+    Indra["Indra"] -->|"rides"| Airavata["Airavata"]
+    Indra["Indra"] -->|"disciple of"| Brihaspati["Brihaspati"]
+    Indra["Indra"] -->|"parent of"| Arjuna["Arjuna"]
+    Indra["Indra"] -->|"parent of"| Vali["Vali"]
+    Surya["Surya"] -->|"child of"| Kashyapa["Kashyapa"]
+    Surya["Surya"] -->|"child of"| Aditi["Aditi"]
+    Surya["Surya"] -->|"parent of"| Karna["Karna"]
+    Surya["Surya"] -->|"parent of"| Sugriva["Sugriva"]
+    Surya["Surya"] -->|"parent of"| Yama["Yama"]
+    Surya["Surya"] -->|"parent of"| Shani["Shani"]
+    Surya["Surya"] -->|"parent of"| Vaivasvata["Vaivasvata"]
+    Varuna["Varuna"] -->|"child of"| Kashyapa["Kashyapa"]
+    Vamana["Vamana"] -->|"avatar of"| Vishnu["Vishnu"]
+    Vamana["Vamana"] -->|"child of"| Kashyapa["Kashyapa"]
+    Vamana["Vamana"] -->|"rival of"| Mahabali["Mahabali"]
 ```
 
-## Panchatantra Frame Story
+## Upanishadic Sages
 
 ```mermaid
 flowchart TD
-    Pingalaka["Pingalaka"] -->|"friend of"| Sanjivaka["Sanjivaka"]
-    Pingalaka["Pingalaka"] -->|"ally of"| Damanaka["Damanaka"]
-    Damanaka["Damanaka"] -->|"sibling of"| Karataka["Karataka"]
+    Uddalaka_Aruni["Uddalaka Aruni"] -->|"parent of"| Shvetaketu["Shvetaketu"]
+    Uddalaka_Aruni["Uddalaka Aruni"] -->|"guru of"| Shvetaketu["Shvetaketu"]
+    Shvetaketu["Shvetaketu"] -->|"child of"| Uddalaka_Aruni["Uddalaka Aruni"]
+    Shvetaketu["Shvetaketu"] -->|"disciple of"| Uddalaka_Aruni["Uddalaka Aruni"]
 ```
 
-## Ashta-Diggajas & Mates
+## Vahanas & Guardians
 
 ```mermaid
 flowchart TD
-    Airavata["Airavata"] -->|"mount of"| Indra["Indra"]
-    Airavata["Airavata"] -->|"spouse of"| Abhramu["Abhramu"]
+    Garuda["Garuda"] -->|"mount of"| Vishnu["Vishnu"]
+    Garuda["Garuda"] -->|"child of"| Vinata["Vinata"]
+    Garuda["Garuda"] -->|"rival of"| Takshaka["Takshaka"]
+    Vishnu["Vishnu"] -->|"spouse of"| Lakshmi["Lakshmi"]
+    Vishnu["Vishnu"] -->|"spouse of"| Bhudevi["Bhudevi"]
+    Vishnu["Vishnu"] -->|"rides"| Garuda["Garuda"]
+    Vishnu["Vishnu"] -->|"ally of"| Ananta["Ananta"]
+    Vishnu["Vishnu"] -->|"has avatar"| Matsya["Matsya"]
+    Vishnu["Vishnu"] -->|"has avatar"| Kurma["Kurma"]
+    Vishnu["Vishnu"] -->|"has avatar"| Varaha["Varaha"]
+    Vishnu["Vishnu"] -->|"has avatar"| Narasimha["Narasimha"]
+    Vishnu["Vishnu"] -->|"has avatar"| Vamana["Vamana"]
+    Vishnu["Vishnu"] -->|"has avatar"| Parashurama["Parashurama"]
+    Vishnu["Vishnu"] -->|"has avatar"| Rama["Rama"]
+    Vishnu["Vishnu"] -->|"has avatar"| Krishna["Krishna"]
+    Vishnu["Vishnu"] -->|"has avatar"| Kalki["Kalki"]
+    Vishnu["Vishnu"] -->|"has avatar"| Hayagriva["Hayagriva"]
+    Vishnu["Vishnu"] -->|"has avatar"| Mohini["Mohini"]
+    Vishnu["Vishnu"] -->|"has avatar"| Dhanvantari["Dhanvantari"]
+    Vishnu["Vishnu"] -->|"has avatar"| Hamsa["Hamsa"]
+    Vishnu["Vishnu"] -->|"has avatar"| Kapila["Kapila"]
+    Vishnu["Vishnu"] -->|"has avatar"| Dattatreya["Dattatreya"]
+    Vishnu["Vishnu"] -->|"ally of"| Nammalvar["Nammalvar"]
+    Vishnu["Vishnu"] -->|"ally of"| Andal["Andal"]
+    Vishnu["Vishnu"] -->|"ally of"| Periyalvar["Periyalvar"]
+    Vishnu["Vishnu"] -->|"ally of"| Kulasekhara["Kulasekhara"]
+    Vishnu["Vishnu"] -->|"ally of"| Thirumangai["Thirumangai"]
+    Vishnu["Vishnu"] -->|"ally of"| Shesha["Shesha"]
+    Vishnu["Vishnu"] -->|"ally of"| Dnyaneshwar["Dnyaneshwar"]
+    Vishnu["Vishnu"] -->|"ally of"| Sankardev["Sankardev"]
+    Vishnu["Vishnu"] -->|"has avatar"| Buddha["Buddha"]
+    Vinata["Vinata"] -->|"child of"| Daksha["Daksha"]
+    Vinata["Vinata"] -->|"spouse of"| Kashyapa["Kashyapa"]
+    Vinata["Vinata"] -->|"parent of"| Garuda["Garuda"]
+    Vinata["Vinata"] -->|"parent of"| Aruna["Aruna"]
+    Takshaka["Takshaka"] -->|"child of"| Kadru["Kadru"]
+    Takshaka["Takshaka"] -->|"rival of"| Parikshit["Parikshit"]
+    Takshaka["Takshaka"] -->|"ally of"| Puchchandaka["Puchchandaka"]
+    Takshaka["Takshaka"] -->|"ally of"| Mandalaka["Mandalaka"]
+    Takshaka["Takshaka"] -->|"ally of"| Pindasektri["Pindasektri"]
+    Takshaka["Takshaka"] -->|"ally of"| Ravenaka["Ravenaka"]
+    Takshaka["Takshaka"] -->|"ally of"| Uchochikha["Uchochikha"]
+    Takshaka["Takshaka"] -->|"ally of"| Carava["Carava"]
+    Takshaka["Takshaka"] -->|"ally of"| Bhangas["Bhangas"]
+    Takshaka["Takshaka"] -->|"ally of"| Vilwatejas["Vilwatejas"]
+    Takshaka["Takshaka"] -->|"ally of"| Virohana["Virohana"]
+    Takshaka["Takshaka"] -->|"ally of"| Sili["Sili"]
+    Takshaka["Takshaka"] -->|"ally of"| Salakara["Salakara"]
+    Takshaka["Takshaka"] -->|"ally of"| Muka["Muka"]
+    Takshaka["Takshaka"] -->|"ally of"| Sukumara["Sukumara"]
+    Takshaka["Takshaka"] -->|"ally of"| Pravepana["Pravepana"]
+    Takshaka["Takshaka"] -->|"ally of"| Mudgara["Mudgara"]
+    Takshaka["Takshaka"] -->|"ally of"| Sisuroman["Sisuroman"]
+    Takshaka["Takshaka"] -->|"ally of"| Suroman["Suroman"]
+    Takshaka["Takshaka"] -->|"ally of"| Mahahanu["Mahahanu"]
 ```

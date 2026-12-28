@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0 — 2026-12-28
+- **Major catalog expansion (`1,728` → `1,838` characters):** Added `110` missing core and attested figures via `scripts/add_core_and_missing.py`, including the Trimurti (`Brahma`, `Vishnu`, `Shiva`), Tridevi (`Saraswati`, `Lakshmi`, `Parvati`, `Durga`), `Hanuman`, `Rama`, `Sita`, `Krishna`, `Matsya`, `Kurma`, `Narasimha`, `Buddha`, `Indra`, `Yama`, `Vishvakarma`, `Ayyappan`, all **8 Ashtalakshmi**, `Tripura Sundari` & `Bhuvaneshvari` (completing all **10 Mahavidyas**), `Maheshvari` (completing all **8 Ashtamatrikas**), major Mahabharata/Ramayana figures (`Arjuna`, `Bhima`, `Yudhishthira`, `Kunti`, `Bhishma`, `Drona`, `Karna`, `Duryodhana`, `Gandhari`, `Ashwatthama`, `Ekalavya`, `Ravana`, `Kumbhakarna`, `Shabari`, `Jatayu`, `Savitri`, `Shibi`, `Dhruva`, `Sudama`), Upanishadic sages (`Nachiketa`, `Shvetaketu`, `Satyakama Jabala`, `Pravahana Jaivali`, `Upakosala`, `Bhrigu`), Puranic asuras & vahanas (`Hiranyakashipu`, `Prahlada`, `Mahishasura`, `Garuda`, `Nandi`, `Shesha`, `Vasuki`, `Gandaberunda`), and Bhakti acharyas & poets (`Adi Shankara`, `Vallabhacharya`, `Dnyaneshwar`, `Akkamahadevi`, `Basavanna`, `Allama Prabhu`, `Vidyapati`, `Narsinh Mehta`, `Sankardev`, etc.).
+- **Counts doubled/tripled:** `138` `scripture_verified` profiles (`+66`), `114` curated bios & deeds (`+55`), `167` Devanagari/localized entries (`+110`), `457` clean directed relationship edges linking `416` characters (reversed duplicate `avatar_of` edges cleaned).
+- **Zero-dependency fix:** Made `PIL` / `archetypes` import lazy inside `render_character_png(...)` so bare Python imports `mythology_library` with zero external packages.
+- **Regenerated `TREE.md` and `tree.html`** for `v0.4.0`.
+
 ## 0.3.0 — 2026-12-28
 - **Standalone sprite renderer:** Bundled `mythology_library.archetypes` so `render_character_png(...)` works completely standalone with zero Quixie dependency.
 - **Sprite fixes:** Removed duplicate back-right chakra on `Varaha` (now holds lotus + chakra) and suppressed stray human back hair behind `elephant`/`horse`/`boar` heads.

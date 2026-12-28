@@ -16,12 +16,15 @@ from mythology_library.__main__ import main as cli_main  # noqa: E402
 
 def test_catalog_stats_and_exact_sources() -> None:
     st = ml.stats()
-    assert st["total"] == 1728
-    assert st["scripture_verified"] >= 70
-    assert st["with_deeds"] >= 50
-    assert st["with_devanagari"] >= 50
+    assert st["total"] == 1838
+    assert st["scripture_verified"] >= 135
+    assert st["with_deeds"] >= 110
+    assert st["with_devanagari"] >= 165
     assert len(st["archetypes"]) == 13
     assert len(st["traditions"]) == 12
+
+    for nm in ("Krishna", "Rama", "Shiva", "Mahadev", "Vishnu", "Sita", "Hanuman", "Durga", "Gaja Lakshmi", "Tripura Sundari", "Adi Shankara", "Prahlada", "Nachiketa"):
+        assert ml.get_character(nm) is not None, f"Missing core figure: {nm}"
 
     assert "Periya Puranam" in ml.get_character("Thirumoolar").source
     assert "Divya Prabandham" in ml.get_character("Nammalvar").source
@@ -45,8 +48,8 @@ def test_alias_and_devanagari_lookup() -> None:
 
 def test_expanded_relationship_tree_and_paths() -> None:
     ts = ml.tree_stats()
-    assert ts["total_edges"] >= 390
-    assert ts["linked_characters"] >= 350
+    assert ts["total_edges"] >= 450
+    assert ts["linked_characters"] >= 410
 
     assert ml.find_connection("Abhimanyu", "Krishna")["hops"] == 2
     assert ml.find_connection("Lava", "Vishnu")["hops"] == 2
@@ -88,7 +91,7 @@ def test_reel_helpers_and_interactive_html(tmp_path: Path) -> None:
 
 def test_exports_and_cli(capsys, tmp_path: Path) -> None:
     assert cli_main(["stats"]) == 0
-    assert json.loads(capsys.readouterr().out)["total"] == 1728
+    assert json.loads(capsys.readouterr().out)["total"] == 1838
 
     assert cli_main(["prompt", "Varaha", "--style", "scroll"]) == 0
     assert "boar-headed" in capsys.readouterr().out.lower()

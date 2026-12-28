@@ -1,19 +1,19 @@
-# `hindu-mythology-characters` (`mythology_library`) — v0.3.0
+# `hindu-mythology-characters` (`mythology_library` / `mythopedia`) — v0.4.0
 
-Standalone Python package, **npm (JS/TS) package**, CLI (`mythlib`), dataset, **relationship tree**, **interactive HTML explorer**, and **reel-builder helpers** for **1,728 attested Indian mythological characters and creatures** from the Mahabharata, Ramayana, Vedas, Upanishads, Puranas, Devi traditions, Periya Puranam, and classical fables — designed for **animated reel generators, story tools, and educational apps**.
+Standalone Python package, **npm (JS/TS) package** (`mythopedia`), CLI (`mythlib`), dataset, **relationship tree**, **interactive HTML explorer**, and **reel-builder helpers** for **1,838 attested Indian mythological characters and creatures** from the Mahabharata, Ramayana, Vedas, Upanishads, Puranas, Devi traditions, Periya Puranam, and classical fables — designed for **animated reel generators, story tools, and educational apps**.
 
 - **Zero mandatory runtime dependencies** for querying, alias/Devanagari lookup, relationship tree traversal, shortest-path finding, Mermaid/HTML export, reel prompt/bundle helpers, and JSON/JSONL/CSV export.
-- **Standalone transparent sprite renderer** (`pip install -e ".[render]"`, Pillow only — no Quixie dependency).
-- **Interactive Tree Explorer:** Open **[tree.html](tree.html)** in any browser (zero-backend search, node inspector, and shortest-path finder across `374` linked characters).
+- **Standalone transparent sprite renderer** (`pip install -e ".[render]"`, Pillow only — lazily imported so bare Python stays zero-dep!).
+- **Interactive Tree Explorer:** Open **[tree.html](tree.html)** in any browser (zero-backend search, node inspector, and shortest-path finder across `416` linked characters).
 - **Visual Lineage Diagrams:** See **[TREE.md](TREE.md)** for rendered Mermaid family/lineage trees across Trimurti & Avatars, Shiva Family, Solar Dynasty/Ramayana, Lunar Dynasty/Mahabharata, Yadava/Krishna, Daitya/Prahlada → Mahabali, Kaurava brothers, Diggajas, and Nagas/Birds.
 
-> **Honest Status (`v0.3.0`):**
-> - `1,728` unique attested characters & creatures across `12` traditions and `13` structural archetypes.
-> - `72` marked `"scripture_verified"` (hand-audited iconography, attire, mounts & sources) and `59` with curated attested `bio` + `deeds`.
+> **Honest Status (`v0.4.0`):**
+> - `1,838` unique attested characters & creatures across `12` traditions and `13` structural archetypes — now including the full Trimurti, Tridevi, Dashavatara, **10 Mahavidyas**, **8 Ashtamatrikas**, **8 Ashtalakshmi**, major Ramayana/Mahabharata heroes, Upanishadic sages, Puranic asuras, vahanas, and classical Bhakti acharyas.
+> - `138` marked `"scripture_verified"` (hand-audited iconography, attire, mounts & sources) and `114` with curated attested `bio` + `deeds`.
 > - `310+` exact per-roster scriptural `source` citations (e.g., `Mahabharata, Adi Parva (Sambhava Parva)`, `Skanda Purana (Kashi Khanda)`, `Periya Puranam`, `Naalayira Divya Prabandham`, `Matanga Lila`).
-> - `57` major characters with Devanagari `name_hi`, `aliases`, and phonetic `pronunciation` hints.
-> - `1,656` marked `"tradition_default"` (`deeds: []` rather than invented text).
-> - `411` attested relationship edges linking `374` characters in the relationship tree.
+> - `167` characters with Devanagari `name_hi`, aliases, and phonetic pronunciation hints.
+> - `1,700` marked `"tradition_default"`.
+> - `457` attested relationship edges linking `416` characters in the relationship tree.
 
 ## Install
 
