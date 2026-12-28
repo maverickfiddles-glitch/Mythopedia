@@ -26,6 +26,17 @@ def test_catalog_stats_and_exact_sources() -> None:
     for nm in ("Krishna", "Rama", "Shiva", "Mahadev", "Vishnu", "Sita", "Hanuman", "Durga", "Gaja Lakshmi", "Tripura Sundari", "Adi Shankara", "Prahlada", "Nachiketa", "Venkateswara", "Meenakshi", "Annapurna", "Khandoba", "Mushika", "Shyama Dog", "Panasa", "Satabali", "Kevat"):
         assert ml.get_character(nm) is not None, f"Missing figure: {nm}"
 
+    # Verify v0.6.0 yuga / race / realm classification & race-based visual fallback
+    assert len(st["yugas"]) >= 5 and len(st["races"]) >= 15
+    assert st["appearance_sources"]["race_fallback"] >= 1000
+    vanaras = ml.list_characters(yuga="Treta Yuga", race="Vanara")
+    assert len(vanaras) >= 15
+    vikarna = ml.get_character("Vikarna")
+    assert vikarna.yuga == "Dvapara Yuga" and vikarna.race == "Manava" and vikarna.appearance_source == "race_fallback"
+    assert "headgear," not in vikarna.visual_description.lower()
+    pindaraka = ml.get_character("Pindaraka")
+    assert pindaraka.race == "Naga" and "serpent" in pindaraka.visual_description.lower()
+
     assert "Periya Puranam" in ml.get_character("Thirumoolar").source
     assert "Divya Prabandham" in ml.get_character("Nammalvar").source
     assert "Kashi Khanda" in ml.get_character("Simhamukhi").source
@@ -51,7 +62,12 @@ def test_expanded_relationship_tree_and_paths() -> None:
     assert ts["total_edges"] >= 490
     assert ts["linked_characters"] >= 450
 
-    assert ml.find_connection("Abhimanyu", "Krishna")["hops"] == 2
+    conn = ml.find_connection("Abhimanyu", "Krishna")
+    assert conn["hops"] == 2
+    assert "narrative" in conn and "Abhimanyu" in conn["narrative"]
+    assert conn["path"][0]["description"] and conn["path"][0]["relation_label"]
+    han_rels = [r for r in ml.get_relations("Hanuman") if r["to"] == "Rama"]
+    assert han_rels and "Sanjivani" in han_rels[0]["description"]
     assert ml.find_connection("Lava", "Vishnu")["hops"] == 2
     assert ml.find_connection("Mahabali", "Kashyapa")["hops"] == 2
     assert ml.find_connection("Barbarika", "Vayu")["hops"] == 3

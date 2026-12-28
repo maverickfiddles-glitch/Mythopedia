@@ -23,13 +23,18 @@ def build_tree_html(out_path: str | Path = "tree.html") -> Path:
             "id": nm,
             "name_hi": c.get("name_hi", ""),
             "tradition": c.get("tradition", "Core"),
+            "yuga": c.get("yuga", "Multiple Yugas"),
+            "race": c.get("race", "Manava"),
+            "realm": c.get("realm", "Martyaloka"),
             "archetype": c.get("archetype", ""),
             "species": c.get("species", "human"),
             "verified": c.get("verified_iconography", "tradition_default"),
+            "app_src": app.get("appearance_source", "race_fallback"),
             "source": app.get("source", ""),
             "mount": app.get("mount", ""),
             "attire": app.get("attire_desc", ""),
             "features": app.get("distinctive_features", ""),
+            "fallback": app.get("fallback_description", ""),
             "bio": c.get("bio", ""),
             "deeds": c.get("deeds", []),
             "aliases": c.get("aliases", []),
@@ -76,6 +81,10 @@ def build_tree_html(out_path: str | Path = "tree.html") -> Path:
   </div>
   <input id="search" placeholder="Search character, alias, or Devanagari..." />
   <select id="trad"><option value="">All traditions</option></select>
+  <div class="row">
+    <select id="yuga-sel"><option value="">All yugas</option></select>
+    <select id="race-sel"><option value="">All races</option></select>
+  </div>
   <div class="card">
     <div style="color:var(--gold-hi);font-weight:600;margin-bottom:6px">Find Connection (Shortest Path)</div>
     <div class="row">
@@ -101,13 +110,16 @@ const COLORS = {{
 }};
 const SYM = new Set(["spouse_of","sibling_of","ally_of","rival_of","friend_of"]);
 const INV = {{parent_of:"child_of",guru_of:"disciple_of",avatar_of:"has_avatar",mount_of:"rides",created_by:"created"}};
+const INV_LBL = {{parent_of:"Child of",guru_of:"Disciple of",avatar_of:"Has avatar / form",mount_of:"Rides (Vahana)",created_by:"Created"}};
 const nodeMap = new Map(DATA.nodes.map(n => [n.id, n]));
 const adj = new Map();
 DATA.nodes.forEach(n => adj.set(n.id, []));
 DATA.edges.forEach(e => {{
-  adj.get(e.from)?.push({{from:e.from, to:e.to, rel:e.relation, source:e.source}});
+  const lbl = e.relation_label || e.relation.replace(/_/g," ");
+  adj.get(e.from)?.push({{from:e.from, to:e.to, rel:e.relation, label:lbl, desc:e.description||"", yuga:e.yuga||"", source:e.source}});
   const rr = SYM.has(e.relation) ? e.relation : (INV[e.relation] || e.relation);
-  adj.get(e.to)?.push({{from:e.to, to:e.from, rel:rr, source:e.source}});
+  const rlbl = SYM.has(e.relation) ? lbl : (INV_LBL[e.relation] || rr.replace(/_/g," "));
+  adj.get(e.to)?.push({{from:e.to, to:e.from, rel:rr, label:rlbl, desc:e.description||"", yuga:e.yuga||"", source:e.source}});
 }});
 
 // Deterministic radial cluster layout by tradition (instant load, zero jitter)
@@ -129,6 +141,10 @@ gNames.forEach((g, gi) => {{
 document.getElementById("counts").textContent = `${{DATA.nodes.length}} linked characters · ${{DATA.edges.length}} attested edges`;
 const tradSel = document.getElementById("trad");
 gNames.forEach(g => {{ const o = document.createElement("option"); o.value = g; o.textContent = g; tradSel.appendChild(o); }});
+const yugaSel = document.getElementById("yuga-sel");
+[...new Set(DATA.nodes.map(n => n.yuga).filter(Boolean))].sort().forEach(y => {{ const o = document.createElement("option"); o.value = y; o.textContent = y; yugaSel.appendChild(o); }});
+const raceSel = document.getElementById("race-sel");
+[...new Set(DATA.nodes.map(n => n.race).filter(Boolean))].sort().forEach(r => {{ const o = document.createElement("option"); o.value = r; o.textContent = r; raceSel.appendChild(o); }});
 const dl = document.getElementById("node-list");
 DATA.nodes.forEach(n => {{ const o = document.createElement("option"); o.value = n.id; dl.appendChild(o); }});
 
@@ -147,11 +163,13 @@ function applyView() {{ svg.setAttribute("viewBox", `${{view.x}} ${{view.y}} ${{
 function render() {{
   svg.innerHTML = "";
   const q = document.getElementById("search").value.trim().toLowerCase();
-  const tf = tradSel.value;
+  const tf = tradSel.value, yf = yugaSel.value, rf = raceSel.value;
   const match = n => {{
     if (tf && n.tradition !== tf) return false;
+    if (yf && n.yuga !== yf) return false;
+    if (rf && n.race !== rf) return false;
     if (!q) return true;
-    return (n.id + " " + n.name_hi + " " + (n.aliases||[]).join(" ")).toLowerCase().includes(q);
+    return (n.id + " " + n.name_hi + " " + (n.race||"") + " " + (n.yuga||"") + " " + (n.realm||"") + " " + (n.aliases||[]).join(" ")).toLowerCase().includes(q);
   }};
   const vis = new Set(DATA.nodes.filter(match).map(n => n.id));
   const eLayer = el("g", {{}}, svg);
@@ -191,12 +209,13 @@ function inspect(id) {{
   const rels = adj.get(id) || [];
   const box = document.getElementById("inspector");
   const deeds = (n.deeds||[]).map(d => `<li>${{d}}</li>`).join("");
-  const relHtml = rels.map(r => `<div class="rel-item" onclick="inspect('${{r.to.replace(/'/g,"\\\\'")}}')"><b>${{r.rel.replace(/_/g," ")}}</b> → ${{r.to}}</div>`).join("");
+  const relHtml = rels.map(r => `<div class="rel-item" onclick="inspect('${{r.to.replace(/'/g,"\\\\'")}}')"><b>${{r.label}}</b> → ${{r.to}}${{r.yuga ? ` <span style="color:var(--muted);font-size:11px">(${{r.yuga}})</span>` : ""}}${{r.desc ? `<div style="color:var(--muted);font-size:11px;margin-top:2px">${{r.desc}}</div>` : ""}}</div>`).join("");
+  const visDesc = (n.app_src === "race_fallback" || !n.attire) && n.fallback ? n.fallback : n.attire;
   box.innerHTML = `
     <div style="font-size:17px;color:var(--gold-hi);font-family:Georgia,serif">${{n.id}} ${{n.name_hi ? `<span style="font-size:14px;color:var(--muted)">(${{n.name_hi}})</span>` : ""}}</div>
-    <div style="margin:6px 0"><span class="badge">${{n.tradition}}</span><span class="badge">${{n.archetype||n.species}}</span>${{n.verified==="scripture_verified"?'<span class="badge">verified</span>':""}}</div>
+    <div style="margin:6px 0"><span class="badge">${{n.tradition}}</span><span class="badge">${{n.yuga}}</span><span class="badge">${{n.race}}</span><span class="badge">${{n.realm}}</span>${{n.verified==="scripture_verified"?'<span class="badge">verified</span>':`<span class="badge">${{n.app_src}}</span>`}}</div>
     ${{n.bio ? `<p style="margin:6px 0">${{n.bio}}</p>` : ""}}
-    ${{n.attire ? `<div style="color:var(--muted);margin-top:4px"><b>Attire:</b> ${{n.attire}}</div>` : ""}}
+    ${{visDesc ? `<div style="color:var(--muted);margin-top:4px"><b>Appearance (${{n.app_src}}):</b> ${{visDesc}}</div>` : ""}}
     ${{n.mount ? `<div style="color:var(--muted)"><b>Mount:</b> ${{n.mount}}</div>` : ""}}
     ${{n.source ? `<div style="color:var(--muted)"><b>Source:</b> ${{n.source}}</div>` : ""}}
     ${{deeds ? `<div style="margin-top:6px"><b>Deeds:</b><ul class="deed">${{deeds}}</ul></div>` : ""}}
@@ -226,12 +245,15 @@ document.getElementById("find-btn").onclick = () => {{
   if (!found) {{ out.textContent = "No path found between these characters."; render(); return; }}
   pathNodes.add(aId);
   found.forEach(s => {{ pathNodes.add(s.to); pathEdges.add(`${{s.from}}|${{s.to}}`); }});
-  out.textContent = [aId].concat(found.map(s => `(${{s.rel.replace(/_/g," ")}}) ${{s.to}}`)).join(" → ");
+  out.innerHTML = `<div><b>${{found.length}} hop(s):</b> ${{[aId].concat(found.map(s => `[${{s.label}}] ${{s.to}}`)).join(" → ")}}</div>` +
+    found.filter(s => s.desc).map(s => `<div style="color:var(--muted);font-size:11px;margin-top:3px">• ${{s.desc}}</div>`).join("");
   render();
 }};
 
 document.getElementById("search").oninput = render;
 tradSel.onchange = render;
+yugaSel.onchange = render;
+raceSel.onchange = render;
 
 // Pan & zoom controls
 let dragging = false, sx = 0, sy = 0;

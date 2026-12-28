@@ -1,19 +1,18 @@
-# `hindu-mythology-characters` (`mythology_library` / `mythopedia`) — v0.5.0
+# `hindu-mythology-characters` (`mythology_library` / `mythopedia`) — v0.6.0
 
-Standalone Python package, **npm (JS/TS) package** (`mythopedia`), CLI (`mythlib`), dataset, **relationship tree**, **interactive HTML explorer**, and **reel-builder helpers** for **1,931 attested Indian mythological characters and creatures** from the Mahabharata, Ramayana, Vedas, Upanishads, Puranas, Devi traditions, Periya Puranam, and classical fables — designed for **animated reel generators, story tools, and educational apps**.
+Standalone Python package, **npm (JS/TS) package** (`mythopedia`), CLI (`mythlib`), dataset, **descriptive relationship graph**, **interactive HTML explorer** (filter by tradition, **yuga**, **race**, **realm**), **race-based visual fallback descriptions**, and **multi-source weekly discovery** for **1,931+ attested Indian mythological characters and creatures**.
 
-- **Zero mandatory runtime dependencies** for querying, alias/Devanagari lookup, relationship tree traversal, shortest-path finding, Mermaid/HTML export, reel prompt/bundle helpers, and JSON/JSONL/CSV export.
+- **Zero mandatory runtime dependencies** for querying, filtering by `yuga`/`race`/`realm`, alias/Devanagari lookup, explained relationship tree traversal, shortest-path narratives, Mermaid/HTML export, reel prompt/bundle helpers, and JSON/JSONL/CSV export.
 - **Standalone transparent sprite renderer** (`pip install -e ".[render]"`, Pillow only — lazily imported so bare Python stays zero-dep!).
-- **Interactive Tree Explorer:** Open **[tree.html](tree.html)** in any browser (zero-backend search, node inspector, and shortest-path finder across `457` linked characters).
-- **Visual Lineage Diagrams:** See **[TREE.md](TREE.md)** for rendered Mermaid family/lineage trees across Trimurti & Avatars, Shiva Family, Solar Dynasty/Ramayana & Vanara Sena, Lunar Dynasty/Mahabharata, Yadava/Krishna, Daitya/Prahlada → Mahabali, Kaurava brothers, Diggajas, and Nagas/Birds.
+- **Interactive Tree Explorer:** Open **[tree.html](tree.html)** in any browser (zero-backend search, **Yuga & Race filters**, node inspector with **race-fallback appearances**, explained relationship edges, and shortest-path narrative highlighter across `457` linked characters).
+- **Visual Lineage Diagrams:** See **[TREE.md](TREE.md)** for rendered Mermaid family/lineage trees.
 
-> **Honest Status (`v0.5.0`):**
-> - `1,931` unique attested characters & creatures across `12` traditions and `13` structural archetypes — spanning the Trimurti, Tridevi, Dashavatara, **10 Mahavidyas**, **8 Ashtamatrikas**, **8 Ashtalakshmi**, **Chausath (64) Yoginis**, major regional deities (`Venkateswara`, `Balabhadra`, `Khandoba`, `Meenakshi`, `Vishalakshi`, `Annapurna`), sacred rivers, major Ramayana/Mahabharata heroes, **Vanara Sena**, Asuras/Rakshasas, Upanishadic sages, mythical creatures & divine hounds, and classical Bhakti acharyas.
-> - `146` marked `"scripture_verified"` (hand-audited iconography, attire, mounts & sources) and `120` with curated attested `bio` + `deeds`.
-> - `310+` exact per-roster scriptural `source` citations (e.g., `Mahabharata, Adi Parva (Sambhava Parva)`, `Skanda Purana (Kashi Khanda)`, `Periya Puranam`, `Naalayira Divya Prabandham`, `Matanga Lila`).
-> - `260` characters with Devanagari `name_hi`, aliases, and phonetic pronunciation hints.
-> - `1,785` marked `"tradition_default"`.
-> - `498` attested relationship edges linking `457` characters in the relationship tree.
+> **Honest Status (`v0.6.0`):**
+> - `1,931` unique attested characters & creatures across `12` traditions, **`6` yuga tags**, **`19` Puranic/Vedic races**, **`15` realms**, and `13` structural archetypes.
+> - Appearance transparency (`appearance_source`): `146` `"scripture_verified"`, `129` `"tradition_default"`, and `1,656` clean `"race_fallback"` descriptions (never faking scripture citations!).
+> - `120` curated attested `bio` + `deeds` and `260` Devanagari (`name_hi`) entries.
+> - `498` attested relationship edges linking `457` characters — **every edge includes `relation_label`, plain-English `description`, `yuga`, and `source`**.
+> - Weekly automated **multi-source discovery** (`Wikidata SPARQL` + `Wikipedia Categories`) opens PRs for human review (`scripts/discover_new_characters.py`).
 
 ## Install
 

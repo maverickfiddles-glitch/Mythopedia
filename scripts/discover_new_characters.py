@@ -1,14 +1,16 @@
-"""Automated weekly discovery of attested Hindu mythological characters from Wikidata.
+"""Multi-source automated weekly discovery of Hindu mythological characters.
 
-Zero external dependencies (Python stdlib only). Queries live structured Wikidata
-entities with English Wikipedia sitelinks, strictly deduplicates against the
-existing catalog (name, aliases, Devanagari), rejects non-character noise
-(temples, films, books, lists, sculptures), and labels every new entry honestly
-as `verified_iconography: "tradition_default"` with its exact Wikidata/Wikipedia
-source URL for human review via Pull Request.
+Queries TWO independent structured public sources (zero external dependencies):
+  1. **Wikidata SPARQL** (structured deity/rakshasa/rishi/apsara/gandharva/vanara/epic QIDs)
+  2. **English Wikipedia Category API** (curated categories + REST summaries + Hindi links)
+
+Classifies every proposed entry honestly with `yuga`, `race`, `realm`, and a
+race-based visual fallback (`appearance_source: "race_fallback"`), deduplicates
+across ALL sources and the existing catalog (name, aliases, Devanagari), and
+writes a rich Markdown table for Pull Request review (never pushes directly to main).
 
 Usage:
-    python3 scripts/discover_new_characters.py --dry-run --limit 15
+    python3 scripts/discover_new_characters.py --dry-run --limit 20
     python3 scripts/discover_new_characters.py --limit 25 --report-path /tmp/report.md
 """
 
@@ -27,9 +29,20 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 DATA_PATH = ROOT / "src" / "mythology_library" / "data" / "mythology_characters.json"
 SPARQL_ENDPOINT = "https://query.wikidata.org/sparql"
-USER_AGENT = "MythopediaDiscoveryBot/0.5 (https://github.com/maverickfiddles-glitch/Mythopedia)"
+ENWIKI_API = "https://en.wikipedia.org/w/api.php"
+ENWIKI_SUMMARY = "https://en.wikipedia.org/api/rest_v1/page/summary/"
+USER_AGENT = "MythopediaDiscoveryBot/0.6 (https://github.com/maverickfiddles-glitch/Mythopedia)"
 
-# Live-verified Wikidata QIDs mapped to (default_tradition, default_archetype, default_role, default_headgear, default_prop)
+# Import shared race fallbacks cleanly when available
+sys.path.insert(0, str(ROOT / "scripts"))
+try:
+    from enrich_v060_taxonomy_and_graph import RACE_VISUAL_FALLBACKS, _infer_race, _infer_realm, _infer_yuga
+except Exception:
+    RACE_VISUAL_FALLBACKS = {}
+    _infer_race = lambda c: "Manava"  # noqa: E731
+    _infer_yuga = lambda c: "Multiple Yugas"  # noqa: E731
+    _infer_realm = lambda c, r: "Martyaloka"  # noqa: E731
+
 CLASS_QUERIES: list[tuple[str, str, str, str, str, str, str]] = [
     ("Q979507", "Puranas", "deity_cosmic", "deity", "mukut", "lotus", "Hindu deity"),
     ("Q1049467", "Asura", "asura_giant", "demon_king", "horns", "mace", "Rakshasa"),
@@ -38,6 +51,15 @@ CLASS_QUERIES: list[tuple[str, str, str, str, str, str, str]] = [
     ("Q1291498", "Celestial", "royal_monarch", "deity", "mukut", "veena", "Gandharva"),
     ("Q2321180", "Ramayana", "royal_monarch", "hero", "vanara", "mace", "Vanara"),
     ("Q19896979", "Mahabharata", "royal_monarch", "warrior", "mukut", "sword", "Mahabharata character"),
+    ("RAMAYANA", "Ramayana", "royal_monarch", "warrior", "mukut", "bow", "Ramayana character"),
+]
+
+WIKI_CATEGORIES: list[tuple[str, str, str, str, str, str, str]] = [
+    ("Category:Hindu_goddesses", "Devi", "deity_cosmic", "deity", "mukut", "lotus", "Hindu goddess"),
+    ("Category:Asuras", "Asura", "asura_giant", "demon_king", "horns", "mace", "Asura"),
+    ("Category:Vanaras", "Ramayana", "royal_monarch", "hero", "vanara", "mace", "Vanara"),
+    ("Category:Nagas", "Naga", "serpent_naga", "serpent", "none", "none", "Naga"),
+    ("Category:Vedic_deities", "Vedas", "deity_cosmic", "deity", "mukut", "lotus", "Vedic deity"),
 ]
 
 _BAD_LABEL_RE = re.compile(
@@ -55,7 +77,8 @@ _BAD_DESC_RE = re.compile(
     r"sculpture|statue|artwork|film|television|video game|novel|album|comic|manga|anime|species|"
     r"genus|plant|insect|asteroid|crater|company|village|town|city|commune|municipality|province|"
     r"district|politician|actor|actress|singer|footballer|cricketer|disambiguation|wikimedia list|"
-    r"chinese folk|japanese folk|shinto|korean|greek myth|norse myth|egyptian myth)\b",
+    r"chinese folk|japanese folk|shinto|korean|greek myth|norse myth|egyptian myth|buddhism|"
+    r"legendary place|fictional location)\b",
     re.IGNORECASE,
 )
 _FEMALE_HINT_RE = re.compile(r"\b(goddess|devi|mother|queen|princess|wife|daughter|apsara|female|consort|woman)\b", re.IGNORECASE)
@@ -66,6 +89,7 @@ _PALETTES = {
     "ascetic_sage": ([198, 146, 104], [224, 134, 48], [246, 232, 198]),
     "woman_grace": ([218, 168, 126], [186, 52, 68], [248, 208, 86]),
     "royal_monarch": ([198, 142, 98], [46, 94, 138], [242, 194, 72]),
+    "serpent_naga": ([68, 118, 92], [42, 92, 74], [236, 186, 68]),
 }
 
 
@@ -73,18 +97,14 @@ def _norm(text: str) -> str:
     return re.sub(r"[^a-z0-9\u0900-\u097f]+", "", (text or "").lower())
 
 
-def _sparql(query: str) -> list[dict[str, Any]]:
-    url = SPARQL_ENDPOINT + "?" + urllib.parse.urlencode({"query": query, "format": "json"})
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/sparql-results+json"})
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        return json.loads(resp.read().decode("utf-8")).get("results", {}).get("bindings", [])
+def _get_json(url: str, accept: str = "application/json") -> dict[str, Any]:
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": accept})
+    with urllib.request.urlopen(req, timeout=25) as resp:
+        return json.loads(resp.read().decode("utf-8"))
 
 
-def _fetch_candidates_for_class(qid: str, limit: int = 80) -> list[dict[str, str]]:
-    if qid == "RAMAYANA":
-        pattern = "?item wdt:P1441 wd:Q37293 ."
-    else:
-        pattern = f"?item wdt:P31 wd:{qid} ."
+def _fetch_wikidata(qid: str, limit: int = 80) -> list[dict[str, str]]:
+    pattern = "?item wdt:P1441 wd:Q37293 ." if qid == "RAMAYANA" else f"?item wdt:P31 wd:{qid} ."
     query = f"""
 SELECT DISTINCT ?item ?itemLabel ?itemDescription ?hiLabel ?enwiki WHERE {{
   {pattern}
@@ -97,24 +117,59 @@ SELECT DISTINCT ?item ?itemLabel ?itemDescription ?hiLabel ?enwiki WHERE {{
 }}
 LIMIT {limit}
 """
-    rows = _sparql(query)
+    url = SPARQL_ENDPOINT + "?" + urllib.parse.urlencode({"query": query, "format": "json"})
+    rows = _get_json(url, accept="application/sparql-results+json").get("results", {}).get("bindings", [])
     out = []
     for r in rows:
         item_uri = r["item"]["value"]
         hi_raw = re.sub(r"\s*\([^)]*\)\s*", " ", r.get("hiLabel", {}).get("value", "")).strip()
         hi = re.sub(r"\s+", " ", hi_raw) if re.search(r"[\u0900-\u097f]", hi_raw) else ""
         out.append({
-            "qid": item_uri.rsplit("/", 1)[-1],
+            "provider": "Wikidata",
+            "id": item_uri.rsplit("/", 1)[-1],
             "name": r["itemLabel"]["value"].strip(),
             "desc": r.get("itemDescription", {}).get("value", "").strip(),
             "hi": hi,
-            "enwiki": r["enwiki"]["value"].strip(),
+            "url": r["enwiki"]["value"].strip(),
         })
     return out
 
 
-def _clean_label(raw: str) -> str:
-    return re.sub(r"\s+", " ", raw).strip()
+def _fetch_wikipedia_category(category: str, limit: int = 40) -> list[dict[str, str]]:
+    params = {
+        "action": "query", "list": "categorymembers", "cmtitle": category,
+        "cmtype": "page", "cmlimit": str(limit), "format": "json",
+    }
+    url = ENWIKI_API + "?" + urllib.parse.urlencode(params)
+    members = _get_json(url).get("query", {}).get("categorymembers", [])
+    out = []
+    for m in members:
+        title = m.get("title", "").strip()
+        if not title or ":" in title:
+            continue
+        out.append({
+            "provider": "Wikipedia",
+            "id": category,
+            "name": title,
+            "desc": "",
+            "hi": "",
+            "url": f"https://en.wikipedia.org/wiki/{urllib.parse.quote(title.replace(' ', '_'))}",
+        })
+    return out
+
+
+def _hydrate_wiki_summary(cand: dict[str, str]) -> bool:
+    """Fetch Wikipedia REST extract for category hits lacking a description."""
+    if cand["desc"]:
+        return True
+    try:
+        slug = urllib.parse.quote(cand["name"].replace(" ", "_"))
+        data = _get_json(ENWIKI_SUMMARY + slug)
+        desc = (data.get("description") or data.get("extract") or "").strip()
+        cand["desc"] = re.sub(r"\s+", " ", desc)[:220]
+        return bool(cand["desc"])
+    except Exception:
+        return False
 
 
 def _is_good_candidate(name: str, desc: str) -> bool:
@@ -124,12 +179,8 @@ def _is_good_candidate(name: str, desc: str) -> bool:
         return False
     if _BAD_LABEL_RE.search(name):
         return False
-    if not desc or len(desc) < 4:
+    if desc and (_BAD_DESC_RE.search(desc) or not re.search(r"[A-Za-z]", desc)):
         return False
-    # Reject ASCII-only profane/vandalism labels and non-Devanagari Hindi vandalism
-    if _BAD_DESC_RE.search(desc):
-        return False
-    # Avoid plain QIDs or generic single words
     if re.fullmatch(r"Q\d+", name):
         return False
     return True
@@ -146,23 +197,22 @@ def _build_entry(
 ) -> dict[str, Any]:
     desc = cand["desc"]
     is_female = archetype == "woman_grace" or bool(_FEMALE_HINT_RE.search(desc))
-    if is_female and archetype not in ("deity_cosmic", "woman_grace", "asura_giant"):
+    if is_female and archetype not in ("deity_cosmic", "woman_grace", "asura_giant", "serpent_naga"):
         archetype = "woman_grace"
         headgear = "veil"
         prop = "lotus"
         if role in ("warrior", "king", "hero"):
             role = "queen"
     skin, robe, trim = _PALETTES.get(archetype, _PALETTES["royal_monarch"])
-    # Subtle deterministic robe hue variation per character name
     digest = hashlib.sha256(cand["name"].encode("utf-8")).digest()
     robe_v = [max(24, min(235, robe[i] + (digest[i] % 33) - 16)) for i in range(3)]
-    src = f"Wikidata ({cand['qid']}) / {cand['enwiki']}"
-    return {
+    src = f"{cand['provider']} ({cand['id']}) / {cand['url']}"
+    rec = {
         "name": cand["name"],
-        "tradition": tradition if not (is_female and kind_label == "Hindu deity") else "Devi",
+        "tradition": "Devi" if (is_female and kind_label in ("Hindu deity", "Hindu goddess")) else tradition,
         "archetype": archetype,
         "role": role,
-        "species": "human",
+        "species": "serpent" if archetype == "serpent_naga" else "human",
         "is_female": is_female,
         "arms": 4 if archetype == "deity_cosmic" else 2,
         "headgear": headgear,
@@ -179,9 +229,11 @@ def _build_entry(
         "verified_iconography": "tradition_default",
         "appearance": {
             "attire_desc": "",
-            "distinctive_features": desc or f"Attested {kind_label} indexed via Wikidata.",
+            "distinctive_features": desc or f"Attested {kind_label} indexed via {cand['provider']}.",
             "mount": "",
             "source": src,
+            "appearance_source": "race_fallback",
+            "fallback_description": "",
         },
         "bio": desc,
         "deeds": [],
@@ -189,30 +241,38 @@ def _build_entry(
         "aliases": [],
         "pronunciation": "",
     }
+    race = _infer_race(rec)
+    rec["race"] = race
+    rec["yuga"] = _infer_yuga(rec)
+    rec["realm"] = _infer_realm(rec, race)
+    rec["appearance"]["fallback_description"] = RACE_VISUAL_FALLBACKS.get(race, "")
+    return rec
 
 
 def _write_report(path: Path, proposed: list[dict[str, Any]]) -> None:
     lines = [
-        "### Weekly Auto-Discovered Candidate Characters (Review Before Merge)",
+        "### Weekly Multi-Source Character Discovery (Review Before Merge)",
         "",
-        f"Found **{len(proposed)}** new unique attested candidates from Wikidata (all marked `tradition_default` until hand-audited).",
+        f"Found **{len(proposed)}** unique attested candidates across **Wikidata SPARQL** and **Wikipedia Categories** (all marked `tradition_default` / `race_fallback` until hand-audited).",
         "",
-        "| Name | Devanagari | Tradition | Archetype | Description | Source |",
-        "| --- | --- | --- | --- | --- | --- |",
+        "| Name | Devanagari | Yuga | Race | Realm | Tradition | Source |",
+        "| --- | --- | --- | --- | --- | --- | --- |",
     ]
     for c in proposed:
         src = c["appearance"]["source"].replace("|", "/")
-        bio = (c.get("bio") or "").replace("|", "/").replace("\n", " ")[:90]
-        lines.append(f"| **{c['name']}** | {c.get('name_hi') or '—'} | {c['tradition']} | `{c['archetype']}` | {bio} | {src} |")
+        lines.append(
+            f"| **{c['name']}** | {c.get('name_hi') or '—'} | {c['yuga']} | {c['race']} | "
+            f"{c['realm']} | {c['tradition']} | {src} |"
+        )
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Discover new Hindu mythological characters via Wikidata SPARQL.")
-    parser.add_argument("--limit", type=int, default=25, help="Maximum new characters to propose per run.")
-    parser.add_argument("--dry-run", action="store_true", help="Print candidates without modifying catalog JSON.")
-    parser.add_argument("--report-path", type=str, default="", help="Optional Markdown summary output path.")
+    parser = argparse.ArgumentParser(description="Multi-source discovery via Wikidata + Wikipedia categories.")
+    parser.add_argument("--limit", type=int, default=25, help="Max new characters to propose per run.")
+    parser.add_argument("--dry-run", action="store_true", help="Print proposed candidates without modifying JSON.")
+    parser.add_argument("--report-path", type=str, default="", help="Optional Markdown report path for PR body.")
     args = parser.parse_args()
 
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
@@ -226,44 +286,55 @@ def main() -> int:
             seen_norm.add(_norm(al))
 
     proposed: list[dict[str, Any]] = []
-    queries = [*CLASS_QUERIES, ("RAMAYANA", "Ramayana", "royal_monarch", "warrior", "mukut", "bow", "Ramayana character")]
-    per_class_cap = max(2, (args.limit + len(queries) - 1) // len(queries))
+    sources: list[tuple[str, str, str, str, str, str, str, str]] = [
+        *[("wikidata", *q) for q in CLASS_QUERIES],
+        *[("wikipedia", *q) for q in WIKI_CATEGORIES],
+    ]
+    per_source_cap = max(2, (args.limit + len(sources) - 1) // len(sources))
 
-    for qid, trad, arch, role, hg, prop, kind_label in queries:
+    for kind, key, trad, arch, role, hg, prop, label in sources:
         if len(proposed) >= args.limit:
             break
         try:
-            rows = _fetch_candidates_for_class(qid, limit=100)
+            rows = _fetch_wikidata(key, limit=80) if kind == "wikidata" else _fetch_wikipedia_category(key, limit=40)
         except Exception as exc:
-            print(f"[warn] SPARQL query failed for {kind_label} ({qid}): {exc}", file=sys.stderr)
+            print(f"[warn] {kind} fetch failed for {key}: {exc}", file=sys.stderr)
             continue
         added_here = 0
         for cand in rows:
-            if len(proposed) >= args.limit or added_here >= per_class_cap:
+            if len(proposed) >= args.limit or added_here >= per_source_cap:
                 break
-            name = _clean_label(cand["name"])
-            cand["name"] = name
-            # Require valid label/desc AND Latin text in English description (blocks vandalism)
-            if not _is_good_candidate(name, cand["desc"]) or not re.search(r"[A-Za-z]", cand["desc"]):
+            cand["name"] = re.sub(r"\s+", " ", cand["name"]).strip()
+            if not _is_good_candidate(cand["name"], cand["desc"]):
                 continue
-            nk = _norm(name)
+            nk = _norm(cand["name"])
             if not nk or nk in seen_norm:
                 continue
             if cand["hi"] and _norm(cand["hi"]) in seen_norm:
                 continue
+            if kind == "wikipedia":
+                if not _hydrate_wiki_summary(cand):
+                    continue
+                if not _is_good_candidate(cand["name"], cand["desc"]):
+                    continue
+            elif not cand["desc"] or len(cand["desc"]) < 4:
+                continue
             seen_norm.add(nk)
             if cand["hi"]:
                 seen_norm.add(_norm(cand["hi"]))
-            proposed.append(_build_entry(cand, trad, arch, role, hg, prop, kind_label))
+            proposed.append(_build_entry(cand, trad, arch, role, hg, prop, label))
             added_here += 1
 
     if args.report_path:
         _write_report(Path(args.report_path), proposed)
 
     if args.dry_run:
-        print(f"[dry-run] Would add {len(proposed)} new characters:")
+        print(f"[dry-run] Would add {len(proposed)} new characters across Wikidata + Wikipedia:")
         for c in proposed:
-            print(f"  + {c['name']:24} | {c['tradition']:11} | {c['archetype']:13} | hi={c['name_hi'] or '-'} | {c['bio'][:65]}")
+            print(
+                f"  + {c['name']:22} | {c['yuga']:14} | {c['race']:11} | "
+                f"{c['realm']:11} | {c['appearance']['source'].split(' / ')[0]}"
+            )
         return 0
 
     if not proposed:
@@ -277,7 +348,7 @@ def main() -> int:
         1 for c in chars if c.get("verified_iconography") == "scripture_verified"
     )
     DATA_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Added {len(proposed)} new candidates (total={len(chars)}, localized={data['localized_count']}).")
+    print(f"Added {len(proposed)} new candidates (total={len(chars)}).")
     return 0
 
 

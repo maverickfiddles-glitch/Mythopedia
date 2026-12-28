@@ -22,6 +22,16 @@ test("ESM and CJS expose identical stats and exact sources", () => {
   for (const nm of ["Krishna", "Rama", "Shiva", "Mahadev", "Vishnu", "Sita", "Hanuman", "Durga", "Gaja Lakshmi", "Tripura Sundari", "Adi Shankara", "Venkateswara", "Meenakshi", "Annapurna", "Mushika", "Panasa", "Kevat"]) {
     assert.ok(esm.getCharacter(nm), `Missing core figure: ${nm}`);
   }
+  assert.ok(Object.keys(st.yugas).length >= 5);
+  assert.ok(Object.keys(st.races).length >= 15);
+  assert.ok(esm.listCharacters({ yuga: "Treta Yuga", race: "Vanara" }).length >= 15);
+  const vikarna = esm.getCharacter("Vikarna");
+  assert.equal(vikarna.yuga, "Dvapara Yuga");
+  assert.equal(vikarna.appearance_source, "race_fallback");
+  assert.doesNotMatch(vikarna.visual_description.toLowerCase(), /headgear,/);
+  const pindaraka = esm.getCharacter("Pindaraka");
+  assert.equal(pindaraka.race, "Naga");
+  assert.match(pindaraka.visual_description.toLowerCase(), /serpent/);
 
   assert.match(esm.getCharacter("Thirumoolar").source, /Periya Puranam/);
   assert.match(esm.getCharacter("Vikarna").source, /Sambhava Parva/);
@@ -45,7 +55,12 @@ test("relationship tree, shortest paths, and Mermaid export", () => {
   assert.ok(ts.total_edges >= 490);
   assert.ok(ts.linked_characters >= 450);
 
-  assert.equal(esm.findConnection("Abhimanyu", "Krishna").hops, 2);
+  const conn = esm.findConnection("Abhimanyu", "Krishna");
+  assert.equal(conn.hops, 2);
+  assert.match(conn.narrative, /Abhimanyu/);
+  assert.ok(conn.path[0].description && conn.path[0].relation_label);
+  const hanRels = esm.getRelations("Hanuman").filter((r) => r.to === "Rama");
+  assert.ok(hanRels.length > 0 && /Sanjivani/.test(hanRels[0].description));
   assert.equal(esm.findConnection("Mahabali", "Kashyapa").hops, 2);
   assert.equal(esm.findConnection("Jalasandha", "Gandhari").hops, 2);
   assert.equal(esm.findConnection("Abhramu", "Indra").hops, 2);

@@ -45,21 +45,38 @@ class CharacterRecord:
     name_hi: str = ""
     aliases: tuple[str, ...] = field(default_factory=tuple)
     pronunciation: str = ""
+    yuga: str = "Multiple Yugas"
+    race: str = "Manava"
+    realm: str = "Martyaloka"
+    appearance_source: str = "race_fallback"
+    fallback_description: str = ""
 
     @property
     def visual_description(self) -> str:
-        """Ready-to-use visual description prompt for animated reel generators."""
+        """Ready-to-use visual description prompt for animated reel generators.
+
+        Uses scripture-verified attire/features when available; automatically falls
+        back to the character's respectful race-based iconographic description when
+        individual scripture details are not yet curated.
+        """
         parts = [self.name]
+        if self.race and self.race != "Manava":
+            parts.append(self.race)
         if self.is_female:
             parts.append("female")
         if self.arms >= 4:
             parts.append(f"{self.arms}-armed")
         if self.species != "human":
             parts.append(self.species)
-        if self.distinctive_features:
-            parts.append(self.distinctive_features)
-        if self.attire_desc:
-            parts.append(self.attire_desc)
+        if self.appearance_source == "race_fallback" and self.fallback_description:
+            parts.append(self.fallback_description)
+        else:
+            if self.distinctive_features:
+                parts.append(self.distinctive_features)
+            if self.attire_desc:
+                parts.append(self.attire_desc)
+            if not (self.distinctive_features or self.attire_desc) and self.fallback_description:
+                parts.append(self.fallback_description)
         if self.mount:
             parts.append(f"mount: {self.mount}")
         return "; ".join(p for p in parts if p)
@@ -119,6 +136,11 @@ def _load_records() -> tuple[CharacterRecord, ...]:
                 name_hi=str(e.get("name_hi", "")),
                 aliases=tuple(str(x) for x in (e.get("aliases") or ())),
                 pronunciation=str(e.get("pronunciation", "")),
+                yuga=str(e.get("yuga", "Multiple Yugas")),
+                race=str(e.get("race", "Manava")),
+                realm=str(e.get("realm", "Martyaloka")),
+                appearance_source=str(app.get("appearance_source", "race_fallback")),
+                fallback_description=str(app.get("fallback_description", "")),
             )
         )
     return tuple(out)
@@ -150,23 +172,35 @@ def list_characters(
     tradition: str | None = None,
     archetype: str | None = None,
     species: str | None = None,
+    yuga: str | None = None,
+    race: str | None = None,
+    realm: str | None = None,
     is_female: bool | None = None,
     verified_only: bool = False,
     limit: int | None = None,
     offset: int = 0,
 ) -> list[CharacterRecord]:
-    """Filter and paginate characters."""
+    """Filter and paginate characters by tradition, yuga, race, realm, archetype, or species."""
     recs = _load_records()
     out: list[CharacterRecord] = []
     trad_l = tradition.lower() if tradition else None
     arch_l = archetype.lower() if archetype else None
     sp_l = species.lower() if species else None
+    yuga_l = yuga.lower() if yuga else None
+    race_l = race.lower() if race else None
+    realm_l = realm.lower() if realm else None
     for r in recs:
         if trad_l and r.tradition.lower() != trad_l:
             continue
         if arch_l and r.archetype.lower() != arch_l:
             continue
         if sp_l and r.species.lower() != sp_l:
+            continue
+        if yuga_l and r.yuga.lower() != yuga_l:
+            continue
+        if race_l and r.race.lower() != race_l:
+            continue
+        if realm_l and r.realm.lower() != realm_l:
             continue
         if is_female is not None and r.is_female != is_female:
             continue
@@ -191,8 +225,9 @@ def search_characters(query: str, *, verified_only: bool = False, limit: int = 2
             continue
         name_l = r.name.lower()
         hay = " ".join((
-            name_l, r.name_hi, " ".join(r.aliases), r.tradition, r.archetype, r.role,
-            r.species, r.attire_desc, r.distinctive_features, r.mount, r.source, r.bio, " ".join(r.deeds),
+            name_l, r.name_hi, " ".join(r.aliases), r.tradition, r.yuga, r.race, r.realm,
+            r.archetype, r.role, r.species, r.attire_desc, r.distinctive_features,
+            r.fallback_description, r.mount, r.source, r.bio, " ".join(r.deeds),
         )).lower()
         if q in hay:
             score = 0 if name_l == q else (1 if name_l.startswith(q) else (2 if q in name_l else 3))
@@ -236,11 +271,15 @@ def resolve_cast(story_title: str, script: str, scene_text: str = "") -> list[Ch
 
 
 def stats() -> dict[str, Any]:
-    """Summary counts across the catalog."""
+    """Summary counts across the catalog including yuga, race, realm & appearance sources."""
     recs = _load_records()
     by_trad: dict[str, int] = {}
     by_arch: dict[str, int] = {}
     by_sp: dict[str, int] = {}
+    by_yuga: dict[str, int] = {}
+    by_race: dict[str, int] = {}
+    by_realm: dict[str, int] = {}
+    by_app_src: dict[str, int] = {}
     verified = 0
     with_deeds = 0
     localized = 0
@@ -248,6 +287,10 @@ def stats() -> dict[str, Any]:
         by_trad[r.tradition] = by_trad.get(r.tradition, 0) + 1
         by_arch[r.archetype] = by_arch.get(r.archetype, 0) + 1
         by_sp[r.species] = by_sp.get(r.species, 0) + 1
+        by_yuga[r.yuga] = by_yuga.get(r.yuga, 0) + 1
+        by_race[r.race] = by_race.get(r.race, 0) + 1
+        by_realm[r.realm] = by_realm.get(r.realm, 0) + 1
+        by_app_src[r.appearance_source] = by_app_src.get(r.appearance_source, 0) + 1
         if r.verified_iconography == "scripture_verified":
             verified += 1
         if r.deeds:
@@ -261,6 +304,10 @@ def stats() -> dict[str, Any]:
         "with_deeds": with_deeds,
         "with_devanagari": localized,
         "traditions": dict(sorted(by_trad.items())),
+        "yugas": dict(sorted(by_yuga.items())),
+        "races": dict(sorted(by_race.items())),
+        "realms": dict(sorted(by_realm.items())),
+        "appearance_sources": dict(sorted(by_app_src.items())),
         "archetypes": dict(sorted(by_arch.items())),
         "species": dict(sorted(by_sp.items())),
     }
@@ -281,10 +328,10 @@ def export_catalog(out_path: str | Path, *, fmt: str = "json", verified_only: bo
         target.write_text("\n".join(lines) + "\n", encoding="utf-8")
     elif fmt == "csv":
         cols = [
-            "name", "name_hi", "aliases", "pronunciation", "tradition", "archetype", "role",
-            "species", "is_female", "arms", "headgear", "prop", "facial", "expression",
-            "hair_style", "pose", "scale", "verified_iconography", "visual_description",
-            "mount", "source", "bio", "deeds",
+            "name", "name_hi", "aliases", "pronunciation", "tradition", "yuga", "race", "realm",
+            "archetype", "role", "species", "is_female", "arms", "headgear", "prop", "facial",
+            "expression", "hair_style", "pose", "scale", "verified_iconography", "appearance_source",
+            "visual_description", "mount", "source", "bio", "deeds",
         ]
         with target.open("w", encoding="utf-8", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=cols)

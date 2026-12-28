@@ -9,6 +9,7 @@ import sys
 from mythology_library.catalog import (
     export_catalog,
     get_character,
+    list_characters,
     search_characters,
     stats,
 )
@@ -37,6 +38,15 @@ def main(argv: list[str] | None = None) -> int:
     p_srch.add_argument("query")
     p_srch.add_argument("--verified-only", action="store_true")
     p_srch.add_argument("--limit", type=int, default=15)
+
+    p_lst = sub.add_parser("list", help="Filter characters by yuga, race, realm, tradition, or archetype")
+    p_lst.add_argument("--tradition")
+    p_lst.add_argument("--yuga")
+    p_lst.add_argument("--race")
+    p_lst.add_argument("--realm")
+    p_lst.add_argument("--archetype")
+    p_lst.add_argument("--verified-only", action="store_true")
+    p_lst.add_argument("--limit", type=int, default=25)
 
     p_exp = sub.add_parser("export", help="Export catalog to json, jsonl, or csv")
     p_exp.add_argument("--format", dest="fmt", choices=("json", "jsonl", "csv"), default="json")
@@ -87,6 +97,13 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.cmd == "search":
         hits = search_characters(args.query, verified_only=args.verified_only, limit=args.limit)
+        print(json.dumps([r.to_dict() for r in hits], indent=2, ensure_ascii=False))
+        return 0
+    if args.cmd == "list":
+        hits = list_characters(
+            tradition=args.tradition, yuga=args.yuga, race=args.race, realm=args.realm,
+            archetype=args.archetype, verified_only=args.verified_only, limit=args.limit,
+        )
         print(json.dumps([r.to_dict() for r in hits], indent=2, ensure_ascii=False))
         return 0
     if args.cmd == "export":

@@ -21,6 +21,14 @@ const INVERSE_LABELS = {
   created_by: "created",
 };
 
+const INVERSE_DISPLAY = {
+  parent_of: "Child of",
+  guru_of: "Disciple of",
+  avatar_of: "Has avatar / form",
+  mount_of: "Rides (Vahana)",
+  created_by: "Created",
+};
+
 const STYLE_PREFIXES = {
   miniature:
     "Ornate Indian Pahari/Rajasthani miniature painting, warm antique parchment grain, gold leaf trim, respectful traditional iconography",
@@ -46,11 +54,19 @@ const BIOME_RULES = [
 
 function buildVisualDescription(c) {
   const parts = [c.name];
+  if (c.race && c.race !== "Manava") parts.push(c.race);
   if (c.is_female) parts.push("female");
   if (c.arms >= 4) parts.push(`${c.arms}-armed`);
   if (c.species !== "human") parts.push(c.species);
-  if (c.distinctive_features) parts.push(c.distinctive_features);
-  if (c.attire_desc) parts.push(c.attire_desc);
+  if (c.appearance_source === "race_fallback" && c.fallback_description) {
+    parts.push(c.fallback_description);
+  } else {
+    if (c.distinctive_features) parts.push(c.distinctive_features);
+    if (c.attire_desc) parts.push(c.attire_desc);
+    if (!c.distinctive_features && !c.attire_desc && c.fallback_description) {
+      parts.push(c.fallback_description);
+    }
+  }
   if (c.mount) parts.push(`mount: ${c.mount}`);
   return parts.filter(Boolean).join("; ");
 }
@@ -86,6 +102,11 @@ function normalizeCharacter(e) {
     name_hi: String(e.name_hi || ""),
     aliases: Array.isArray(e.aliases) ? e.aliases.map(String) : [],
     pronunciation: String(e.pronunciation || ""),
+    yuga: String(e.yuga || "Multiple Yugas"),
+    race: String(e.race || "Manava"),
+    realm: String(e.realm || "Martyaloka"),
+    appearance_source: String(app.appearance_source || "race_fallback"),
+    fallback_description: String(app.fallback_description || ""),
   };
   rec.visual_description = buildVisualDescription(rec);
   return Object.freeze(rec);
@@ -110,7 +131,10 @@ function createMythologyLibrary(raw) {
   const edges = (raw.relations || []).map((e) => ({
     from: String(e.from),
     relation: String(e.relation),
+    relation_label: String(e.relation_label || String(e.relation).replace(/_/g, " ")),
     to: String(e.to),
+    description: String(e.description || ""),
+    yuga: String(e.yuga || ""),
     source: String(e.source || ""),
   }));
 
@@ -137,17 +161,26 @@ function createMythologyLibrary(raw) {
     pushAdj(e.from.toLowerCase(), {
       from: e.from,
       relation: e.relation,
+      relation_label: e.relation_label,
       to: e.to,
+      description: e.description,
+      yuga: e.yuga,
       source: e.source,
       direction: "outgoing",
     });
     const revRel = SYMMETRIC_RELATIONS.has(e.relation)
       ? e.relation
       : INVERSE_LABELS[e.relation] || `inverse_${e.relation}`;
+    const revLbl = SYMMETRIC_RELATIONS.has(e.relation)
+      ? e.relation_label
+      : INVERSE_DISPLAY[e.relation] || revRel.replace(/_/g, " ");
     pushAdj(e.to.toLowerCase(), {
       from: e.to,
       relation: revRel,
+      relation_label: revLbl,
       to: e.from,
+      description: e.description,
+      yuga: e.yuga,
       source: e.source,
       direction: "incoming",
     });
@@ -162,6 +195,9 @@ function createMythologyLibrary(raw) {
   function listCharacters(opts = {}) {
     const {
       tradition,
+      yuga,
+      race,
+      realm,
       archetype,
       species,
       is_female,
@@ -170,10 +206,16 @@ function createMythologyLibrary(raw) {
       offset = 0,
     } = opts;
     const tradL = tradition ? String(tradition).toLowerCase() : null;
+    const yugaL = yuga ? String(yuga).toLowerCase() : null;
+    const raceL = race ? String(race).toLowerCase() : null;
+    const realmL = realm ? String(realm).toLowerCase() : null;
     const archL = archetype ? String(archetype).toLowerCase() : null;
     const spL = species ? String(species).toLowerCase() : null;
     let out = records.filter((r) => {
       if (tradL && r.tradition.toLowerCase() !== tradL) return false;
+      if (yugaL && r.yuga.toLowerCase() !== yugaL) return false;
+      if (raceL && r.race.toLowerCase() !== raceL) return false;
+      if (realmL && r.realm.toLowerCase() !== realmL) return false;
       if (archL && r.archetype.toLowerCase() !== archL) return false;
       if (spL && r.species.toLowerCase() !== spL) return false;
       if (typeof is_female === "boolean" && r.is_female !== is_female) return false;
@@ -198,11 +240,15 @@ function createMythologyLibrary(raw) {
         r.name_hi,
         r.aliases.join(" "),
         r.tradition,
+        r.yuga,
+        r.race,
+        r.realm,
         r.archetype,
         r.role,
         r.species,
         r.attire_desc,
         r.distinctive_features,
+        r.fallback_description,
         r.mount,
         r.source,
         r.bio,
@@ -259,6 +305,10 @@ function createMythologyLibrary(raw) {
 
   function stats() {
     const traditions = {};
+    const yugas = {};
+    const races = {};
+    const realms = {};
+    const appearance_sources = {};
     const archetypes = {};
     const species = {};
     let verified = 0;
@@ -266,6 +316,10 @@ function createMythologyLibrary(raw) {
     let withDevanagari = 0;
     for (const r of records) {
       traditions[r.tradition] = (traditions[r.tradition] || 0) + 1;
+      yugas[r.yuga] = (yugas[r.yuga] || 0) + 1;
+      races[r.race] = (races[r.race] || 0) + 1;
+      realms[r.realm] = (realms[r.realm] || 0) + 1;
+      appearance_sources[r.appearance_source] = (appearance_sources[r.appearance_source] || 0) + 1;
       archetypes[r.archetype] = (archetypes[r.archetype] || 0) + 1;
       species[r.species] = (species[r.species] || 0) + 1;
       if (r.verified_iconography === "scripture_verified") verified += 1;
@@ -279,6 +333,10 @@ function createMythologyLibrary(raw) {
       with_deeds: withDeeds,
       with_devanagari: withDevanagari,
       traditions: sortObjectKeys(traditions),
+      yugas: sortObjectKeys(yugas),
+      races: sortObjectKeys(races),
+      realms: sortObjectKeys(realms),
+      appearance_sources: sortObjectKeys(appearance_sources),
       archetypes: sortObjectKeys(archetypes),
       species: sortObjectKeys(species),
     };
@@ -331,13 +389,13 @@ function createMythologyLibrary(raw) {
           const ek = `${fromL}|${e.relation}|${nxtL}`;
           if (!seenEdges.has(ek)) {
             seenEdges.add(ek);
-            treeEdges.push({ from: e.from, relation: e.relation, to: e.to, source: e.source });
+            treeEdges.push({ from: e.from, relation: e.relation, relation_label: e.relation_label, to: e.to, description: e.description, yuga: e.yuga, source: e.source });
           }
         } else if (!seenEdges.has(canonKey) && !seenEdges.has(invKey)) {
           const ek = `${nxtL}|${e.relation}|${fromL}`;
           if (!seenEdges.has(ek)) {
             seenEdges.add(ek);
-            treeEdges.push({ from: e.from, relation: e.relation, to: e.to, source: e.source });
+            treeEdges.push({ from: e.from, relation: e.relation, relation_label: e.relation_label, to: e.to, description: e.description, yuga: e.yuga, source: e.source });
           }
         }
         if (!visited.has(nxtL)) {
@@ -372,15 +430,19 @@ function createMythologyLibrary(raw) {
       for (const e of adj.get(cur) || []) {
         const nxt = e.to.toLowerCase();
         if (visited.has(nxt)) continue;
-        const step = { from: e.from, relation: e.relation, to: e.to, source: e.source };
+        const step = { from: e.from, relation: e.relation, relation_label: e.relation_label, to: e.to, description: e.description, yuga: e.yuga, source: e.source };
         const newPath = [...path, step];
         if (nxt === tKey) {
+          const fromName = adj.get(sKey)[0].from;
+          const toName = adj.get(tKey)[0].from;
+          const narrative = [fromName, ...newPath.map((s) => `[${s.relation_label}] ${s.to}`)].join(" → ");
           return {
             found: true,
-            from: adj.get(sKey)[0].from,
-            to: adj.get(tKey)[0].from,
+            from: fromName,
+            to: toName,
             hops: newPath.length,
             path: newPath,
+            narrative,
           };
         }
         visited.add(nxt);
@@ -395,7 +457,7 @@ function createMythologyLibrary(raw) {
     const lines = ["flowchart TD"];
     const sanitize = (s) => s.replace(/[^A-Za-z0-9]/g, "_");
     for (const e of tree.edges) {
-      const label = e.relation.replace(/_/g, " ");
+      const label = e.relation_label || e.relation.replace(/_/g, " ");
       lines.push(`    ${sanitize(e.from)}["${e.from}"] -->|"${label}"| ${sanitize(e.to)}["${e.to}"]`);
     }
     return lines.join("\n");

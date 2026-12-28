@@ -38,6 +38,19 @@ switch (cmd) {
       }),
     );
     break;
+  case "list":
+    printJson(
+      lib.listCharacters({
+        tradition: getFlag("--tradition"),
+        yuga: getFlag("--yuga"),
+        race: getFlag("--race"),
+        realm: getFlag("--realm"),
+        archetype: getFlag("--archetype"),
+        verifiedOnly: hasFlag("--verified-only"),
+        limit: Number(getFlag("--limit", "25")),
+      }),
+    );
+    break;
   case "relations":
     printJson(lib.getRelations(args[0] || "", { relation: getFlag("--relation") }));
     break;
@@ -77,6 +90,7 @@ switch (cmd) {
         "  stats",
         "  get <name>",
         "  search <query> [--limit N] [--verified-only]",
+        "  list [--tradition T] [--yuga Y] [--race R] [--realm L] [--limit N]",
         "  relations <name> [--relation TYPE]",
         "  tree <name> [--depth N] [--mermaid]",
         "  path <from> <to>",

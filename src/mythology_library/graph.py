@@ -22,6 +22,13 @@ INVERSE_LABELS = {
     "mount_of": "rides",
     "created_by": "created",
 }
+INVERSE_DISPLAY = {
+    "parent_of": "Child of",
+    "guru_of": "Disciple of",
+    "avatar_of": "Has avatar / form",
+    "mount_of": "Rides (Vahana)",
+    "created_by": "Created",
+}
 
 
 @lru_cache(maxsize=1)
@@ -32,7 +39,10 @@ def _load_edges() -> tuple[dict[str, str], ...]:
         out.append({
             "from": str(e["from"]),
             "relation": str(e["relation"]),
+            "relation_label": str(e.get("relation_label", e["relation"].replace("_", " ").title())),
             "to": str(e["to"]),
+            "description": str(e.get("description", "")),
+            "yuga": str(e.get("yuga", "")),
             "source": str(e.get("source", "")),
         })
     return tuple(out)
@@ -43,9 +53,17 @@ def _adjacency() -> dict[str, list[dict[str, str]]]:
     adj: dict[str, list[dict[str, str]]] = {}
     for e in _load_edges():
         a, rel, b, src = e["from"], e["relation"], e["to"], e["source"]
-        adj.setdefault(a.lower(), []).append({"from": a, "relation": rel, "to": b, "source": src, "direction": "outgoing"})
+        lbl, desc, yuga = e["relation_label"], e["description"], e["yuga"]
+        adj.setdefault(a.lower(), []).append({
+            "from": a, "relation": rel, "relation_label": lbl, "to": b,
+            "description": desc, "yuga": yuga, "source": src, "direction": "outgoing",
+        })
         rev_rel = rel if rel in SYMMETRIC_RELATIONS else INVERSE_LABELS.get(rel, f"inverse_{rel}")
-        adj.setdefault(b.lower(), []).append({"from": b, "relation": rev_rel, "to": a, "source": src, "direction": "incoming"})
+        rev_lbl = lbl if rel in SYMMETRIC_RELATIONS else INVERSE_DISPLAY.get(rel, rev_rel.replace("_", " ").title())
+        adj.setdefault(b.lower(), []).append({
+            "from": b, "relation": rev_rel, "relation_label": rev_lbl, "to": a,
+            "description": desc, "yuga": yuga, "source": src, "direction": "incoming",
+        })
     return adj
 
 
@@ -106,12 +124,18 @@ def get_family_tree(
                 ek = (e["from"].lower(), e["relation"], nxt_key)
                 if ek not in seen_edges:
                     seen_edges.add(ek)
-                    edges.append({"from": e["from"], "relation": e["relation"], "to": e["to"], "source": e["source"]})
+                    edges.append({
+                        "from": e["from"], "relation": e["relation"], "relation_label": e["relation_label"],
+                        "to": e["to"], "description": e["description"], "yuga": e["yuga"], "source": e["source"],
+                    })
             elif canon_pair not in seen_edges and inv_pair not in seen_edges:
                 ek = (nxt_key, e["relation"], e["from"].lower())
                 if ek not in seen_edges:
                     seen_edges.add(ek)
-                    edges.append({"from": e["from"], "relation": e["relation"], "to": e["to"], "source": e["source"]})
+                    edges.append({
+                        "from": e["from"], "relation": e["relation"], "relation_label": e["relation_label"],
+                        "to": e["to"], "description": e["description"], "yuga": e["yuga"], "source": e["source"],
+                    })
             if nxt_key not in visited:
                 visited[nxt_key] = d + 1
                 nodes.append(e["to"])
@@ -148,10 +172,21 @@ def find_connection(source_name: str, target_name: str, *, max_depth: int = 8) -
             nxt = e["to"].lower()
             if nxt in visited:
                 continue
-            step = {"from": e["from"], "relation": e["relation"], "to": e["to"], "source": e["source"]}
+            step = {
+                "from": e["from"], "relation": e["relation"], "relation_label": e["relation_label"],
+                "to": e["to"], "description": e["description"], "yuga": e["yuga"], "source": e["source"],
+            }
             new_path = path + [step]
             if nxt == t_key:
-                return {"found": True, "from": adj[s_key][0]["from"], "to": adj[t_key][0]["from"], "hops": len(new_path), "path": new_path}
+                from_name = adj[s_key][0]["from"]
+                to_name = adj[t_key][0]["from"]
+                narrative = " → ".join(
+                    [from_name] + [f"[{s['relation_label']}] {s['to']}" for s in new_path]
+                )
+                return {
+                    "found": True, "from": from_name, "to": to_name,
+                    "hops": len(new_path), "path": new_path, "narrative": narrative,
+                }
             visited.add(nxt)
             q.append((nxt, new_path))
 
@@ -165,7 +200,7 @@ def export_tree_mermaid(root: str, *, depth: int = 2) -> str:
     for idx, e in enumerate(tree["edges"]):
         a_id = "".join(ch if ch.isalnum() else "_" for ch in e["from"])
         b_id = "".join(ch if ch.isalnum() else "_" for ch in e["to"])
-        label = e["relation"].replace("_", " ")
+        label = e.get("relation_label") or e["relation"].replace("_", " ")
         lines.append(f'    {a_id}["{e["from"]}"] -->|"{label}"| {b_id}["{e["to"]}"]')
     return "\n".join(lines)
 

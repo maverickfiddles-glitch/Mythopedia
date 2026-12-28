@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.0 — 2026-12-28
+- **Full Yuga, Race & Realm taxonomy (`1,931` characters):** Classified every entry with `yuga` (`Satya Yuga`, `Treta Yuga`, `Dvapara Yuga`, `Kali Yuga`, `Timeless`, `Multiple Yugas`), `race` (`19` authentic classes including `Deva`, `Devi`, `Asura`, `Daitya`, `Danava`, `Rakshasa`, `Vanara`, `Riksha`, `Naga`, `Yaksha`, `Gandharva`, `Apsara`, `Kinnara`, `Vidyadhara`, `Rishi`, `Bhakta / Acharya`, `Manava`, `Divya Pashu`, `Vetala`), and `realm` (`Vaikuntha`, `Kailasa`, `Svarga`, `Patala`, `Lanka`, `Ayodhya`, `Kishkindha`, `Hastinapura`, `Indraprastha`, `Dwaraka`, `Vrindavana`, `Kashi`, `Madurai`, `Tirumala`, `Martyaloka`).
+- **Race-based visual fallback system:** Added respectful iconographic fallbacks for all `19` races (`appearance.fallback_description` + honest `appearance_source`: `scripture_verified` | `tradition_default` | `race_fallback`). `visual_description` automatically uses race fallbacks whenever an entry lacks scripture-specific attire text (removing all boilerplate tokens).
+- **Detailed, explained relationship graph (`498` edges):** Every edge now carries a human-readable `relation_label`, plain-English `description`, `yuga`, and `source` citation. `find_connection` / `findConnection` now return a readable `narrative` string.
+- **Interactive `tree.html` upgrade:** Added **Yuga** and **Race** filter dropdowns, realm/race/yuga/source badges, race-fallback appearance display, and full per-edge explanations in both the node inspector and shortest-path panel.
+- **Multi-source weekly discovery:** Upgraded `scripts/discover_new_characters.py` to scan **both Wikidata SPARQL and English Wikipedia Categories** (with REST summaries) and auto-classify candidates with `yuga`, `race`, `realm`, and race-fallback visuals.
+- **CLI & API parity:** Added `list` filtering by `--yuga`, `--race`, `--realm` in both Python (`mythlib`) and JS/TS (`mythopedia@0.6.0`).
+
 ## 0.5.0 — 2026-12-28
 - **Grand expansion across all 6 categories (`1,838` → `1,931` characters):** Added `93` unique attested figures via `scripts/add_v050_grand_catalog.py`:
   - **Gods & Deities:** `Dhata`, `Vivasvan`, `Dhara`, `Ahas`, `Anala`, `Ekapada`, `Harana`, `Ishvara`, `Balabhadra`, `Venkateswara`, `Khandoba`, `Nara`.

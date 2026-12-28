@@ -32,19 +32,30 @@ export interface CharacterRecord {
   readonly name_hi: string;
   readonly aliases: readonly string[];
   readonly pronunciation: string;
+  readonly yuga: string;
+  readonly race: string;
+  readonly realm: string;
+  readonly appearance_source: "scripture_verified" | "tradition_default" | "race_fallback" | string;
+  readonly fallback_description: string;
   readonly visual_description: string;
 }
 
 export interface RelationEdge {
   from: string;
   relation: string;
+  relation_label: string;
   to: string;
+  description: string;
+  yuga: string;
   source: string;
   direction?: "outgoing" | "incoming";
 }
 
 export interface ListOptions {
   tradition?: string;
+  yuga?: string;
+  race?: string;
+  realm?: string;
   archetype?: string;
   species?: string;
   is_female?: boolean;
@@ -65,6 +76,10 @@ export interface CatalogStats {
   with_deeds: number;
   with_devanagari: number;
   traditions: Record<string, number>;
+  yugas: Record<string, number>;
+  races: Record<string, number>;
+  realms: Record<string, number>;
+  appearance_sources: Record<string, number>;
   archetypes: Record<string, number>;
   species: Record<string, number>;
 }
@@ -83,6 +98,7 @@ export interface ConnectionResult {
   to: string;
   hops: number;
   path: RelationEdge[];
+  narrative?: string;
 }
 
 export interface TreeStats {
