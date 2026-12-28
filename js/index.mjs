@@ -13,6 +13,7 @@ export const {
   treeStats,
   getPrompt,
   getEpisodeBundle,
+  renderCharacterSvg,
   createMythologyLibrary,
   rawCatalog,
 } = cjs;

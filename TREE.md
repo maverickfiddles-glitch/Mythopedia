@@ -1,23 +1,23 @@
 # Hindu Mythology Character Relationship Tree
 
-Generated directly from `mythology_library.export_tree_mermaid(...)` — **457 linked characters** and **498 explained attested relationships**.
+Generated directly from `mythology_library.export_tree_mermaid(...)` — **508 linked characters** and **552 explained attested relationships**.
 
-For an interactive pan/zoom explorer with **Yuga/Race filters**, race-fallback appearances, and full relationship explanations, open **[tree.html](tree.html)** in any browser.
+Open the **[live interactive explorer](https://maverickfiddles-glitch.github.io/Mythopedia/)** (or **[tree.html](tree.html)**) for Yuga Timeline layout, 1/2-hop Focus mode, Realm/Yuga/Race filters, shareable URLs & SVG export.
 
 ### Relationship Types
 
 | Relation | Edges |
 | --- | ---: |
-| `ally_of` | 94 |
-| `avatar_of` | 35 |
+| `ally_of` | 136 |
+| `avatar_of` | 38 |
 | `created_by` | 1 |
-| `friend_of` | 4 |
+| `friend_of` | 5 |
 | `guru_of` | 17 |
 | `mount_of` | 4 |
-| `parent_of` | 236 |
+| `parent_of` | 241 |
 | `rival_of` | 23 |
-| `sibling_of` | 23 |
-| `spouse_of` | 61 |
+| `sibling_of` | 25 |
+| `spouse_of` | 62 |
 
 ## Vishnu & Avatars
 
@@ -53,6 +53,7 @@ flowchart TD
     Vishnu["Vishnu"] -->|"Has avatar / form"| Buddha["Buddha"]
     Vishnu["Vishnu"] -->|"Consort / Spouse of"| Niladevi["Niladevi"]
     Vishnu["Vishnu"] -->|"Has avatar / form"| Venkateswara["Venkateswara"]
+    Vishnu["Vishnu"] -->|"Devoted Ally / Associate of"| Ramanuja["Ramanuja"]
 ```
 
 ## Shiva Family & Retinue
@@ -83,6 +84,9 @@ flowchart TD
     Shiva["Shiva"] -->|"Devoted Ally / Associate of"| Basavanna["Basavanna"]
     Shiva["Shiva"] -->|"Devoted Ally / Associate of"| Allama_Prabhu["Allama Prabhu"]
     Shiva["Shiva"] -->|"Has avatar / form"| Khandoba["Khandoba"]
+    Shiva["Shiva"] -->|"Has avatar / form"| Ekapada["Ekapada"]
+    Shiva["Shiva"] -->|"Has avatar / form"| Harana["Harana"]
+    Shiva["Shiva"] -->|"Has avatar / form"| Ishvara["Ishvara"]
 ```
 
 ## Devi & Ashtalakshmi
@@ -126,6 +130,8 @@ flowchart TD
     Rama["Rama"] -->|"Rival / Adversary of"| Ravana["Ravana"]
     Rama["Rama"] -->|"Devoted Ally / Associate of"| Sharayu["Sharayu"]
     Rama["Rama"] -->|"Devoted Ally / Associate of"| Kevat["Kevat"]
+    Rama["Rama"] -->|"Close Friend of"| Sugriva["Sugriva"]
+    Rama["Rama"] -->|"Devoted Ally / Associate of"| Tulsidas["Tulsidas"]
     Vishnu["Vishnu"] -->|"Consort / Spouse of"| Lakshmi["Lakshmi"]
     Vishnu["Vishnu"] -->|"Consort / Spouse of"| Bhudevi["Bhudevi"]
     Vishnu["Vishnu"] -->|"Rides (Vahana)"| Garuda["Garuda"]
@@ -156,6 +162,7 @@ flowchart TD
     Vishnu["Vishnu"] -->|"Has avatar / form"| Buddha["Buddha"]
     Vishnu["Vishnu"] -->|"Consort / Spouse of"| Niladevi["Niladevi"]
     Vishnu["Vishnu"] -->|"Has avatar / form"| Venkateswara["Venkateswara"]
+    Vishnu["Vishnu"] -->|"Devoted Ally / Associate of"| Ramanuja["Ramanuja"]
     Dasharatha["Dasharatha"] -->|"Child of"| Aja["Aja"]
     Dasharatha["Dasharatha"] -->|"Consort / Spouse of"| Kausalya["Kausalya"]
     Dasharatha["Dasharatha"] -->|"Consort / Spouse of"| Kaikeyi["Kaikeyi"]
@@ -211,7 +218,9 @@ flowchart TD
     Sugriva["Sugriva"] -->|"Devoted Ally / Associate of"| Durmukha_Vanara["Durmukha Vanara"]
     Sugriva["Sugriva"] -->|"Devoted Ally / Associate of"| Mahabala["Mahabala"]
     Sugriva["Sugriva"] -->|"Devoted Ally / Associate of"| Supatali["Supatali"]
+    Sugriva["Sugriva"] -->|"Sibling of"| Vali["Vali"]
     Vibhishana["Vibhishana"] -->|"Child of"| Vishrava["Vishrava"]
+    Vibhishana["Vibhishana"] -->|"Sibling of"| Ravana["Ravana"]
     Ravana["Ravana"] -->|"Child of"| Vishrava["Vishrava"]
     Ravana["Ravana"] -->|"Consort / Spouse of"| Mandodari["Mandodari"]
     Ravana["Ravana"] -->|"Parent of"| Indrajit["Indrajit"]
@@ -250,6 +259,8 @@ flowchart TD
     Sugriva["Sugriva"] -->|"Devoted Ally / Associate of"| Durmukha_Vanara["Durmukha Vanara"]
     Sugriva["Sugriva"] -->|"Devoted Ally / Associate of"| Mahabala["Mahabala"]
     Sugriva["Sugriva"] -->|"Devoted Ally / Associate of"| Supatali["Supatali"]
+    Sugriva["Sugriva"] -->|"Close Friend of"| Rama["Rama"]
+    Sugriva["Sugriva"] -->|"Sibling of"| Vali["Vali"]
 ```
 
 ## Lunar Dynasty & Mahabharata
@@ -273,6 +284,8 @@ flowchart TD
     Indra["Indra"] -->|"Disciple of"| Brihaspati["Brihaspati"]
     Indra["Indra"] -->|"Parent of"| Arjuna["Arjuna"]
     Indra["Indra"] -->|"Parent of"| Vali["Vali"]
+    Indra["Indra"] -->|"Devoted Ally / Associate of"| Dhara["Dhara"]
+    Indra["Indra"] -->|"Devoted Ally / Associate of"| Ahas["Ahas"]
     Kunti["Kunti"] -->|"Consort / Spouse of"| Pandu["Pandu"]
     Kunti["Kunti"] -->|"Parent of"| Karna["Karna"]
     Kunti["Kunti"] -->|"Parent of"| Yudhishthira["Yudhishthira"]
@@ -322,6 +335,11 @@ flowchart TD
     Krishna["Krishna"] -->|"Consort / Spouse of"| Nagnajiti["Nagnajiti"]
     Krishna["Krishna"] -->|"Consort / Spouse of"| Bhadra["Bhadra"]
     Krishna["Krishna"] -->|"Devoted Ally / Associate of"| Narsinh_Mehta["Narsinh Mehta"]
+    Krishna["Krishna"] -->|"Devoted Ally / Associate of"| Radha["Radha"]
+    Krishna["Krishna"] -->|"Devoted Ally / Associate of"| Madhvacharya["Madhvacharya"]
+    Krishna["Krishna"] -->|"Devoted Ally / Associate of"| Chaitanya["Chaitanya"]
+    Krishna["Krishna"] -->|"Devoted Ally / Associate of"| Mirabai["Mirabai"]
+    Krishna["Krishna"] -->|"Devoted Ally / Associate of"| Vallabhacharya["Vallabhacharya"]
 ```
 
 ## Yadava & Krishna Lineage
@@ -348,6 +366,11 @@ flowchart TD
     Krishna["Krishna"] -->|"Consort / Spouse of"| Nagnajiti["Nagnajiti"]
     Krishna["Krishna"] -->|"Consort / Spouse of"| Bhadra["Bhadra"]
     Krishna["Krishna"] -->|"Devoted Ally / Associate of"| Narsinh_Mehta["Narsinh Mehta"]
+    Krishna["Krishna"] -->|"Devoted Ally / Associate of"| Radha["Radha"]
+    Krishna["Krishna"] -->|"Devoted Ally / Associate of"| Madhvacharya["Madhvacharya"]
+    Krishna["Krishna"] -->|"Devoted Ally / Associate of"| Chaitanya["Chaitanya"]
+    Krishna["Krishna"] -->|"Devoted Ally / Associate of"| Mirabai["Mirabai"]
+    Krishna["Krishna"] -->|"Devoted Ally / Associate of"| Vallabhacharya["Vallabhacharya"]
 ```
 
 ## Daitya Lineage (Prahlada → Mahabali)
@@ -379,6 +402,8 @@ flowchart TD
     Kashyapa["Kashyapa"] -->|"Parent of"| Surya["Surya"]
     Kashyapa["Kashyapa"] -->|"Parent of"| Varuna["Varuna"]
     Kashyapa["Kashyapa"] -->|"Parent of"| Vamana["Vamana"]
+    Kashyapa["Kashyapa"] -->|"Parent of"| Dhata["Dhata"]
+    Kashyapa["Kashyapa"] -->|"Parent of"| Vivasvan["Vivasvan"]
     Marichi["Marichi"] -->|"Child of"| Brahma["Brahma"]
     Marichi["Marichi"] -->|"Parent of"| Kashyapa["Kashyapa"]
     Aditi["Aditi"] -->|"Child of"| Daksha["Daksha"]
@@ -404,6 +429,8 @@ flowchart TD
     Indra["Indra"] -->|"Disciple of"| Brihaspati["Brihaspati"]
     Indra["Indra"] -->|"Parent of"| Arjuna["Arjuna"]
     Indra["Indra"] -->|"Parent of"| Vali["Vali"]
+    Indra["Indra"] -->|"Devoted Ally / Associate of"| Dhara["Dhara"]
+    Indra["Indra"] -->|"Devoted Ally / Associate of"| Ahas["Ahas"]
     Surya["Surya"] -->|"Child of"| Kashyapa["Kashyapa"]
     Surya["Surya"] -->|"Child of"| Aditi["Aditi"]
     Surya["Surya"] -->|"Parent of"| Karna["Karna"]
@@ -415,6 +442,10 @@ flowchart TD
     Vamana["Vamana"] -->|"Avatar / Form of"| Vishnu["Vishnu"]
     Vamana["Vamana"] -->|"Child of"| Kashyapa["Kashyapa"]
     Vamana["Vamana"] -->|"Rival / Adversary of"| Mahabali["Mahabali"]
+    Dhata["Dhata"] -->|"Child of"| Kashyapa["Kashyapa"]
+    Vivasvan["Vivasvan"] -->|"Child of"| Kashyapa["Kashyapa"]
+    Vivasvan["Vivasvan"] -->|"Parent of"| Yama["Yama"]
+    Vivasvan["Vivasvan"] -->|"Parent of"| Manu["Manu"]
 ```
 
 ## Upanishadic Sages
@@ -438,4 +469,5 @@ flowchart TD
     Yama["Yama"] -->|"Rival / Adversary of"| Savitri["Savitri"]
     Yama["Yama"] -->|"Devoted Ally / Associate of"| Shyama_Dog["Shyama Dog"]
     Yama["Yama"] -->|"Devoted Ally / Associate of"| Sabala_Dog["Sabala Dog"]
+    Yama["Yama"] -->|"Child of"| Vivasvan["Vivasvan"]
 ```

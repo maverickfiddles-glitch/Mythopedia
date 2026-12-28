@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.7.0 — 2026-12-28
+- **Data depth & IAST diacritics (`scripts/enrich_v070_depth_and_graph.py`):** Promoted **`30`** more major figures to `"scripture_verified"` (`146` → **`176`**) covering Ashta-Dikpalas, Navagrahas, Panchakanya, Saptarishis, core Ramayana/Mahabharata kin, and Bhakti acharyas (`147` curated bios/deeds, `284` Devanagari names, `39` `name_iast` diacritics with pronunciation hints & IAST-aware lookup).
+- **Deeper relationship graph (`498` → `552` edges, `457` → `508` linked):** Linked the Saptarishis to Brahma, Adityas/Vasus/Rudras to Kashyapa/Agni/Shiva/Indra, Panchakanya & epic kin, all `32` Chausath Yoginis to Durga, and Bhakti guru-shishya lineages — with rich plain-English edge narratives.
+- **Zero-dep browser/Node SVG sprite renderer:** Added `js/svg.cjs` exporting `renderCharacterSvg(name, opts)` + CLI `mythlib svg <name>` for web/React/Remotion apps.
+- **Python sprite polish:** Added radiant **prabhamandala halos** behind `deity_cosmic` figures (mirrored in both `Mythopedia` and `Quixie`).
+- **Interactive `tree.html` upgrade:** Added **Tradition vs Yuga Timeline** layout toggle, **Focus ego-network (1-hop / 2-hop)**, **`Realm` filter dropdown**, **shareable `#Name` & `#path=A,B` URL hashes**, **IAST + pronunciation + aliases** in the inspector, and **Export SVG** download.
+- **Stricter multi-source discovery:** Required explicit Hindu/Vedic/Puranic/epic context keywords in descriptions (blocks `Yeti` / `Ketumati` / cryptid / Buddhist noise before Monday PR review).
+- **README badges** added for CI, GitHub Pages live explorer, MIT License, character count & relationship count.
+
 ## 0.6.0 — 2026-12-28
 - **Full Yuga, Race & Realm taxonomy (`1,931` characters):** Classified every entry with `yuga` (`Satya Yuga`, `Treta Yuga`, `Dvapara Yuga`, `Kali Yuga`, `Timeless`, `Multiple Yugas`), `race` (`19` authentic classes including `Deva`, `Devi`, `Asura`, `Daitya`, `Danava`, `Rakshasa`, `Vanara`, `Riksha`, `Naga`, `Yaksha`, `Gandharva`, `Apsara`, `Kinnara`, `Vidyadhara`, `Rishi`, `Bhakta / Acharya`, `Manava`, `Divya Pashu`, `Vetala`), and `realm` (`Vaikuntha`, `Kailasa`, `Svarga`, `Patala`, `Lanka`, `Ayodhya`, `Kishkindha`, `Hastinapura`, `Indraprastha`, `Dwaraka`, `Vrindavana`, `Kashi`, `Madurai`, `Tirumala`, `Martyaloka`).
 - **Race-based visual fallback system:** Added respectful iconographic fallbacks for all `19` races (`appearance.fallback_description` + honest `appearance_source`: `scripture_verified` | `tradition_default` | `race_fallback`). `visual_description` automatically uses race fallbacks whenever an entry lacks scripture-specific attire text (removing all boilerplate tokens).

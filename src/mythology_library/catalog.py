@@ -43,6 +43,7 @@ class CharacterRecord:
     bio: str = ""
     deeds: tuple[str, ...] = field(default_factory=tuple)
     name_hi: str = ""
+    name_iast: str = ""
     aliases: tuple[str, ...] = field(default_factory=tuple)
     pronunciation: str = ""
     yuga: str = "Multiple Yugas"
@@ -134,6 +135,7 @@ def _load_records() -> tuple[CharacterRecord, ...]:
                 bio=str(e.get("bio", "")),
                 deeds=tuple(str(x) for x in (e.get("deeds") or ())),
                 name_hi=str(e.get("name_hi", "")),
+                name_iast=str(e.get("name_iast", "")),
                 aliases=tuple(str(x) for x in (e.get("aliases") or ())),
                 pronunciation=str(e.get("pronunciation", "")),
                 yuga=str(e.get("yuga", "Multiple Yugas")),
@@ -153,6 +155,8 @@ def _index_by_name() -> dict[str, CharacterRecord]:
         idx[r.name.lower()] = r
         if r.name_hi:
             idx[r.name_hi] = r
+        if r.name_iast:
+            idx.setdefault(r.name_iast.lower(), r)
         for al in r.aliases:
             idx.setdefault(al.lower(), r)
     return idx
@@ -225,7 +229,7 @@ def search_characters(query: str, *, verified_only: bool = False, limit: int = 2
             continue
         name_l = r.name.lower()
         hay = " ".join((
-            name_l, r.name_hi, " ".join(r.aliases), r.tradition, r.yuga, r.race, r.realm,
+            name_l, r.name_hi, r.name_iast, " ".join(r.aliases), r.tradition, r.yuga, r.race, r.realm,
             r.archetype, r.role, r.species, r.attire_desc, r.distinctive_features,
             r.fallback_description, r.mount, r.source, r.bio, " ".join(r.deeds),
         )).lower()

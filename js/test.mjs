@@ -12,12 +12,13 @@ const cjs = require("./index.cjs");
 test("ESM and CJS expose identical stats and exact sources", () => {
   const st = esm.stats();
   assert.ok(st.total >= 1931);
-  assert.ok(st.scripture_verified >= 145);
-  assert.ok(st.with_deeds >= 118);
-  assert.ok(st.with_devanagari >= 255);
+  assert.ok(st.scripture_verified >= 175);
+  assert.ok(st.with_deeds >= 145);
+  assert.ok(st.with_devanagari >= 280);
   assert.equal(Object.keys(st.archetypes).length, 13);
   assert.equal(Object.keys(st.traditions).length, 12);
   assert.deepEqual(cjs.stats(), st);
+  assert.equal(esm.getCharacter("Vasiṣṭha").name, "Vasishtha");
 
   for (const nm of ["Krishna", "Rama", "Shiva", "Mahadev", "Vishnu", "Sita", "Hanuman", "Durga", "Gaja Lakshmi", "Tripura Sundari", "Adi Shankara", "Venkateswara", "Meenakshi", "Annapurna", "Mushika", "Panasa", "Kevat"]) {
     assert.ok(esm.getCharacter(nm), `Missing core figure: ${nm}`);
@@ -52,8 +53,8 @@ test("alias and Devanagari lookup plus resolveCast", () => {
 
 test("relationship tree, shortest paths, and Mermaid export", () => {
   const ts = esm.treeStats();
-  assert.ok(ts.total_edges >= 490);
-  assert.ok(ts.linked_characters >= 450);
+  assert.ok(ts.total_edges >= 550);
+  assert.ok(ts.linked_characters >= 505);
 
   const conn = esm.findConnection("Abhimanyu", "Krishna");
   assert.equal(conn.hops, 2);
@@ -97,6 +98,17 @@ test("CLI runs stats and prompt cleanly", () => {
   const statsOut = JSON.parse(execFileSync(process.execPath, [cli, "stats"], { encoding: "utf8" }));
   assert.ok(statsOut.total >= 1931);
   assert.ok(statsOut.tree.total_edges >= 490);
+
+  const svg = esm.renderCharacterSvg("Vishnu", { width: 320, height: 420 });
+  assert.match(svg, /^<svg xmlns=/);
+  assert.match(svg, /Vishnu/);
+  const nagaSvg = esm.renderCharacterSvg("Vasuki");
+  assert.match(nagaSvg, /<svg /);
+  const dogSvg = esm.renderCharacterSvg("Shyama Dog");
+  assert.match(dogSvg, /<svg /);
+
+  const svgCli = execFileSync(process.execPath, [cli, "svg", "Rama"], { encoding: "utf8" });
+  assert.match(svgCli, /^<svg /);
 
   const promptOut = execFileSync(process.execPath, [cli, "prompt", "Varaha", "--style", "scroll"], {
     encoding: "utf8",

@@ -81,6 +81,15 @@ switch (cmd) {
       }),
     );
     break;
+  case "svg":
+    process.stdout.write(
+      lib.renderCharacterSvg(args[0] || "", {
+        width: Number(getFlag("--width", "360")),
+        height: Number(getFlag("--height", "480")),
+        background: getFlag("--bg", "transparent"),
+      }) + "\n",
+    );
+    break;
   default:
     process.stdout.write(
       [
@@ -96,6 +105,7 @@ switch (cmd) {
         "  path <from> <to>",
         "  prompt <name> [--style miniature|cinematic|scroll|3d] [--action TEXT]",
         "  bundle <title> <script> [--style STYLE]",
+        "  svg <name> [--width N] [--height N] [--bg COLOR]",
       ].join("\n") + "\n",
     );
     process.exit(cmd ? 1 : 0);

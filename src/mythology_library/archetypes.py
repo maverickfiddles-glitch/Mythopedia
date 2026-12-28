@@ -515,6 +515,18 @@ def draw_archetype_character(
     cy = floor_y - (54.0 if is_meditate else 174.0) * s
     lean = (f * 14 * s) if arch == "hero_archer" else ((f * 12 * s) if arch == "elder_woman" else 0.0)
 
+    # Subtle radiant prabhamandala halo behind cosmic deities
+    if arch == "deity_cosmic" and not silhouette:
+        halo_y = cy - 178.0 * s
+        hr = 88.0 * s
+        d.ellipse([cx - hr, halo_y - hr, cx + hr, halo_y + hr], fill=(255, 224, 128, 38), outline=GOLD, width=max(2, int(4 * s)))
+        for ang_i in range(12):
+            a = math.radians(ang_i * 30.0)
+            d.line([
+                (cx + math.cos(a) * (hr - 6 * s), halo_y + math.sin(a) * (hr - 6 * s)),
+                (cx + math.cos(a) * (hr + 10 * s), halo_y + math.sin(a) * (hr + 10 * s)),
+            ], fill=GOLD_HI, width=max(2, int(3 * s)))
+
     # Flowing cape / royal uttariya
     if sheet.has_cape or arch in ("royal_monarch", "deity_cosmic", "asura_giant"):
         d.polygon([

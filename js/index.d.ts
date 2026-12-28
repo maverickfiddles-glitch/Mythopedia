@@ -30,6 +30,7 @@ export interface CharacterRecord {
   readonly bio: string;
   readonly deeds: readonly string[];
   readonly name_hi: string;
+  readonly name_iast: string;
   readonly aliases: readonly string[];
   readonly pronunciation: string;
   readonly yuga: string;
@@ -129,6 +130,7 @@ export interface MythologyLibrary {
   treeStats(): TreeStats;
   getPrompt(character: string | CharacterRecord, opts?: { style?: PromptStyle; action?: string }): string;
   getEpisodeBundle(title: string, script: string, opts?: { style?: PromptStyle }): EpisodeBundle;
+  renderCharacterSvg(character: string | CharacterRecord, opts?: { width?: number; height?: number; background?: string; halo?: boolean }): string;
 }
 
 export const getCharacter: MythologyLibrary["getCharacter"];
@@ -143,6 +145,7 @@ export const exportTreeMermaid: MythologyLibrary["exportTreeMermaid"];
 export const treeStats: MythologyLibrary["treeStats"];
 export const getPrompt: MythologyLibrary["getPrompt"];
 export const getEpisodeBundle: MythologyLibrary["getEpisodeBundle"];
+export const renderCharacterSvg: MythologyLibrary["renderCharacterSvg"];
 
 export function createMythologyLibrary(raw: { characters: unknown[]; relations: unknown[] }): MythologyLibrary;
 export const rawCatalog: { characters: unknown[]; relations: unknown[]; [key: string]: unknown };

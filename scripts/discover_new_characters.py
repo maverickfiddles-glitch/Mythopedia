@@ -77,8 +77,14 @@ _BAD_DESC_RE = re.compile(
     r"sculpture|statue|artwork|film|television|video game|novel|album|comic|manga|anime|species|"
     r"genus|plant|insect|asteroid|crater|company|village|town|city|commune|municipality|province|"
     r"district|politician|actor|actress|singer|footballer|cricketer|disambiguation|wikimedia list|"
-    r"chinese folk|japanese folk|shinto|korean|greek myth|norse myth|egyptian myth|buddhism|"
-    r"legendary place|fictional location)\b",
+    r"chinese folk|japanese folk|shinto|korean|greek myth|norse myth|egyptian myth|buddhism|buddhist|"
+    r"legendary place|fictional location|ape-like creature|cryptid|bigfoot|himalayan folklore)\b",
+    re.IGNORECASE,
+)
+_HINDU_CONTEXT_RE = re.compile(
+    r"\b(hindu|vedic|puran|sanskrit|mahabharata|ramayana|shiva|vishnu|brahma|devi|krishna|rama|"
+    r"hanuman|shani|indra|surya|asura|daitya|danava|rakshasa|vanara|naga|apsara|gandharva|rishi|"
+    r"sage|goddess|deity|god of|goddess of|consort of|son of|daughter of|epic)\b",
     re.IGNORECASE,
 )
 _FEMALE_HINT_RE = re.compile(r"\b(goddess|devi|mother|queen|princess|wife|daughter|apsara|female|consort|woman)\b", re.IGNORECASE)
@@ -179,7 +185,7 @@ def _is_good_candidate(name: str, desc: str) -> bool:
         return False
     if _BAD_LABEL_RE.search(name):
         return False
-    if desc and (_BAD_DESC_RE.search(desc) or not re.search(r"[A-Za-z]", desc)):
+    if desc and (_BAD_DESC_RE.search(desc) or not re.search(r"[A-Za-z]", desc) or not _HINDU_CONTEXT_RE.search(desc)):
         return False
     if re.fullmatch(r"Q\d+", name):
         return False

@@ -100,6 +100,7 @@ function normalizeCharacter(e) {
     bio: String(e.bio || ""),
     deeds: Array.isArray(e.deeds) ? e.deeds.map(String) : [],
     name_hi: String(e.name_hi || ""),
+    name_iast: String(e.name_iast || ""),
     aliases: Array.isArray(e.aliases) ? e.aliases.map(String) : [],
     pronunciation: String(e.pronunciation || ""),
     yuga: String(e.yuga || "Multiple Yugas"),
@@ -142,6 +143,7 @@ function createMythologyLibrary(raw) {
   for (const r of records) {
     index.set(r.name.toLowerCase(), r);
     if (r.name_hi) index.set(r.name_hi, r);
+    if (r.name_iast && !index.has(r.name_iast.toLowerCase())) index.set(r.name_iast.toLowerCase(), r);
     for (const al of r.aliases) {
       const k = al.toLowerCase();
       if (!index.has(k)) index.set(k, r);
@@ -238,6 +240,7 @@ function createMythologyLibrary(raw) {
       const hay = [
         nameL,
         r.name_hi,
+        r.name_iast,
         r.aliases.join(" "),
         r.tradition,
         r.yuga,

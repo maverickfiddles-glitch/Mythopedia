@@ -1,18 +1,23 @@
-# `hindu-mythology-characters` (`mythology_library` / `mythopedia`) — v0.6.0
+# `Mythopedia` (`hindu-mythology-characters` / `mythology_library`) — v0.7.0
 
-Standalone Python package, **npm (JS/TS) package** (`mythopedia`), CLI (`mythlib`), dataset, **descriptive relationship graph**, **interactive HTML explorer** (filter by tradition, **yuga**, **race**, **realm**), **race-based visual fallback descriptions**, and **multi-source weekly discovery** for **1,931+ attested Indian mythological characters and creatures**.
+[![CI](https://github.com/maverickfiddles-glitch/Mythopedia/actions/workflows/ci.yml/badge.svg)](https://github.com/maverickfiddles-glitch/Mythopedia/actions/workflows/ci.yml)
+[![Live Tree Explorer](https://img.shields.io/badge/Tree%20Explorer-GitHub%20Pages-e0ae3e)](https://maverickfiddles-glitch.github.io/Mythopedia/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-a62632.svg)](LICENSE)
+![Characters](https://img.shields.io/badge/characters-1%2C931-4a82c9)
+![Edges](https://img.shields.io/badge/relationships-552-4ba67f)
 
-- **Zero mandatory runtime dependencies** for querying, filtering by `yuga`/`race`/`realm`, alias/Devanagari lookup, explained relationship tree traversal, shortest-path narratives, Mermaid/HTML export, reel prompt/bundle helpers, and JSON/JSONL/CSV export.
-- **Standalone transparent sprite renderer** (`pip install -e ".[render]"`, Pillow only — lazily imported so bare Python stays zero-dep!).
-- **Interactive Tree Explorer:** Open **[tree.html](tree.html)** in any browser (zero-backend search, **Yuga & Race filters**, node inspector with **race-fallback appearances**, explained relationship edges, and shortest-path narrative highlighter across `457` linked characters).
+Standalone Python package, **zero-dep npm (JS/TS) package** (`mythopedia`) with **built-in SVG sprite rendering**, CLI (`mythlib`), dataset, **explained relationship graph**, **interactive HTML explorer**, **race-based visual fallbacks**, and **multi-source weekly discovery** for **1,931+ attested Indian mythological characters and creatures**.
+
+- **Zero mandatory runtime dependencies** for querying, filtering by `yuga`/`race`/`realm`, alias/IAST/Devanagari lookup, explained relationship tree traversal, shortest-path narratives, Mermaid/HTML export, SVG sprite rendering (JS/TS), reel prompt/bundle helpers, and JSON/JSONL/CSV export.
+- **Interactive Tree Explorer:** **[Open live](https://maverickfiddles-glitch.github.io/Mythopedia/)** or open **[tree.html](tree.html)** locally — includes **Tradition vs Yuga Timeline layout**, **1-hop / 2-hop Focus mode**, **Tradition / Yuga / Race / Realm filters**, **shareable `#Name` & `#path=A,B` URLs**, **IAST + pronunciation**, **explained edges**, and **Export SVG**.
 - **Visual Lineage Diagrams:** See **[TREE.md](TREE.md)** for rendered Mermaid family/lineage trees.
 
-> **Honest Status (`v0.6.0`):**
+> **Honest Status (`v0.7.0`):**
 > - `1,931` unique attested characters & creatures across `12` traditions, **`6` yuga tags**, **`19` Puranic/Vedic races**, **`15` realms**, and `13` structural archetypes.
-> - Appearance transparency (`appearance_source`): `146` `"scripture_verified"`, `129` `"tradition_default"`, and `1,656` clean `"race_fallback"` descriptions (never faking scripture citations!).
-> - `120` curated attested `bio` + `deeds` and `260` Devanagari (`name_hi`) entries.
-> - `498` attested relationship edges linking `457` characters — **every edge includes `relation_label`, plain-English `description`, `yuga`, and `source`**.
-> - Weekly automated **multi-source discovery** (`Wikidata SPARQL` + `Wikipedia Categories`) opens PRs for human review (`scripts/discover_new_characters.py`).
+> - Appearance transparency (`appearance_source`): **`176` `"scripture_verified"`**, **`129` `"tradition_default"`**, and **`1,626` `"race_fallback"`** descriptions.
+> - **`147`** curated attested `bio` + `deeds`, **`284`** Devanagari (`name_hi`), and **`39`** IAST (`name_iast`) entries.
+> - **`552` explained relationship edges linking `508` characters** (every edge carries `relation_label`, plain-English `description`, `yuga`, and `source`).
+> - Weekly automated **multi-source discovery** (`Wikidata SPARQL` + `Wikipedia Categories`) requires explicit Hindu/epic context keywords and opens PRs for human review (`scripts/discover_new_characters.py`).
 
 ## Install
 
@@ -132,18 +137,21 @@ import {
 const h = getCharacter("Hayagriva"); // also accepts aliases & Devanagari: getCharacter("घोषा")
 console.log(h.visual_description, h.name_hi, h.pronunciation);
 
-const conn = findConnection("Abhimanyu", "Krishna"); // 2 hops
+const conn = findConnection("Abhimanyu", "Krishna"); // 2 hops + narrative
 const prompt = getPrompt("Varaha", { style: "cinematic", action: "lifting the Earth" });
 const bundle = getEpisodeBundle("Mahabali & Vamana", "King Mahabali welcomed Vamana.");
+const svg = renderCharacterSvg("Vishnu", { width: 360, height: 480 }); // zero-dep SVG sprite!
 ```
 
 ```bash
 # CLI via npm/npx
 npx mythlib stats
+npx mythlib list --yuga "Treta Yuga" --race Vanara
+npx mythlib svg Vishnu > vishnu.svg
 npx mythlib prompt Varaha --style scroll
 ```
 
-*(Note: transparent PNG sprite rendering via Pillow is Python-only. To publish to the public npm registry, run `npm login && npm publish`.)*
+*(Transparent PNG sprite rendering via Pillow is Python-only; scalable **SVG** sprite rendering works natively in JS/TS & browsers via `renderCharacterSvg`. To publish to the public npm registry, run `npm login && npm publish`.)*
 
 ## Notes on Sprite Rendering
 
