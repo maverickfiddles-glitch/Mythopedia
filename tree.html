@@ -413,7 +413,6 @@
         <button class="tbtn" data-layout="yuga">Yuga Timeline</button>
         <button class="tbtn" data-layout="ego">Radial Focus</button>
         <button class="tbtn" id="spin-btn" title="Toggle 3D auto-rotation">Spin</button>
-        <button class="tbtn active" id="faces-btn" title="Toggle face medallions / glowing orbs">Faces</button>
         <div class="tsep"></div>
         <button class="tbtn" data-hops="0">All</button>
         <button class="tbtn" data-hops="1">1-Hop</button>
@@ -815,8 +814,7 @@ let view = {x:-1350, y:-1000, w:2700, h:2000};
 let animPos = new Map();
 let targetPos = new Map();
 let morphRaf = 0, camRaf = 0;
-let G3D = null, nodes3d = [], links3d = [], showFaces3d = true;
-const faceTexCache = new Map();
+let G3D = null, nodes3d = [], links3d = [];
 const curPos = id => animPos.get(id) || targetPos.get(id) || {x:0,y:0};
 
 // Layout calculators
@@ -875,143 +873,6 @@ function computeEgoPos(root) {
 
 function easeOutExpo(t) { return t >= 1 ? 1 : 1 - Math.pow(2, -10 * t); }
 
-// --- Crisp 128x128 Canvas Face Medallion Texture Generator (cached!) ---
-function getFaceTexture(n, isHi) {
-  const key = n.id + (isHi ? "|hi" : "");
-  if (faceTexCache.has(key)) return faceTexCache.get(key);
-  const T = window.THREE;
-  const sz = 256, c = document.createElement("canvas");
-  c.width = sz; c.height = sz;
-  const ctx = c.getContext("2d");
-  ctx.scale(2, 2);
-  const cx = 64, cy = 64, r = 56;
-  const sk = Array.isArray(n.skin) ? `rgb(${n.skin[0]},${n.skin[1]},${n.skin[2]})` : "#c8966a";
-  const rb = Array.isArray(n.robe) ? `rgb(${n.robe[0]},${n.robe[1]},${n.robe[2]})` : "#b22c34";
-  const ringCol = isHi ? "#ffe699" : (TRAD_COLORS[n.tradition] || "#dfa93b");
-
-  // Outer glowing medallion ring + dark inner plate
-  ctx.save();
-  if (isHi) { ctx.shadowColor = "#ffe699"; ctx.shadowBlur = 14; }
-  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
-  ctx.fillStyle = "#161114"; ctx.fill();
-  ctx.lineWidth = isHi ? 7 : 5; ctx.strokeStyle = ringCol; ctx.stroke();
-  ctx.restore();
-
-  // Clip portrait interior cleanly
-  ctx.save();
-  ctx.beginPath(); ctx.arc(cx, cy, r - 4, 0, Math.PI * 2); ctx.clip();
-
-  const hg = n.headgear || "none", sp = n.species || "human", rc = n.race || "";
-  if (sp === "serpent" || n.archetype === "serpent_naga") {
-    // Flared cobra hood + Nagamani jewel
-    ctx.fillStyle = rb; ctx.strokeStyle = "#dfa93b"; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.ellipse(cx, cy + 4, 38, 34, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = "#b22c34"; ctx.beginPath(); ctx.arc(cx, cy - 12, 8, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#ffe699"; ctx.beginPath(); ctx.arc(cx - 12, cy + 10, 4.5, 0, Math.PI * 2); ctx.arc(cx + 12, cy + 10, 4.5, 0, Math.PI * 2); ctx.fill();
-  } else if (sp === "eagle" || sp === "peacock" || sp === "swan" || sp === "dove" || n.archetype === "beast_bird") {
-    // Bird head + hooked golden beak
-    ctx.fillStyle = rb; ctx.strokeStyle = "#120d0c"; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.arc(cx - 6, cy + 2, 26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = "#ffe699";
-    ctx.beginPath(); ctx.moveTo(cx + 14, cy - 8); ctx.lineTo(cx + 42, cy + 4); ctx.lineTo(cx + 14, cy + 14); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = "#120d0c"; ctx.beginPath(); ctx.arc(cx + 4, cy - 4, 4.5, 0, Math.PI * 2); ctx.fill();
-  } else if (sp === "dog") {
-    // Hound face + pointed ears + muzzle
-    ctx.fillStyle = rb; ctx.strokeStyle = "#dfa93b"; ctx.lineWidth = 2.5;
-    ctx.beginPath(); ctx.moveTo(cx - 24, cy - 6); ctx.lineTo(cx - 16, cy - 38); ctx.lineTo(cx - 2, cy - 14); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(cx + 24, cy - 6); ctx.lineTo(cx + 16, cy - 38); ctx.lineTo(cx + 2, cy - 14); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.arc(cx, cy + 6, 26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = "#f5ebd6"; ctx.beginPath(); ctx.arc(cx - 10, cy, 3.8, 0, Math.PI * 2); ctx.arc(cx + 10, cy, 3.8, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#120d0c"; ctx.beginPath(); ctx.ellipse(cx, cy + 16, 7, 5, 0, 0, Math.PI * 2); ctx.fill();
-  } else if (sp === "bull" || sp === "buffalo") {
-    // Bull/buffalo horns + calm face
-    ctx.strokeStyle = "#faf0d6"; ctx.lineWidth = 7; ctx.lineCap = "round";
-    ctx.beginPath(); ctx.moveTo(cx - 14, cy - 12); ctx.quadraticCurveTo(cx - 42, cy - 34, cx - 26, cy - 46); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(cx + 14, cy - 12); ctx.quadraticCurveTo(cx + 42, cy - 34, cx + 26, cy - 46); ctx.stroke();
-    ctx.fillStyle = rb; ctx.strokeStyle = "#120d0c"; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.arc(cx, cy + 8, 28, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = "#120d0c"; ctx.beginPath(); ctx.arc(cx - 10, cy + 2, 4, 0, Math.PI * 2); ctx.arc(cx + 10, cy + 2, 4, 0, Math.PI * 2); ctx.fill();
-  } else if (sp === "fish" || sp === "tortoise") {
-    ctx.fillStyle = rb; ctx.strokeStyle = "#ffe699"; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.ellipse(cx, cy + 2, 34, 22, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = "#faf0d6"; ctx.beginPath(); ctx.arc(cx + 14, cy - 4, 5, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#120d0c"; ctx.beginPath(); ctx.arc(cx + 15, cy - 4, 2.5, 0, Math.PI * 2); ctx.fill();
-  } else {
-    // Humanoid / Deva / Devi / Rishi / Vanara / Rakshasa / Elephant / Lion / Horse / Boar face
-    if (hg === "lion_mane") {
-      ctx.fillStyle = "#c68026"; ctx.beginPath(); ctx.arc(cx, cy + 4, 42, 0, Math.PI * 2); ctx.fill();
-    }
-    if (hg === "elephant") {
-      ctx.fillStyle = sk; ctx.strokeStyle = "#120d0c"; ctx.lineWidth = 2.5;
-      ctx.beginPath(); ctx.ellipse(cx - 32, cy + 6, 18, 22, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.beginPath(); ctx.ellipse(cx + 32, cy + 6, 18, 22, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    }
-    if (hg === "horns") {
-      ctx.strokeStyle = "#faf0d6"; ctx.lineWidth = 7; ctx.lineCap = "round";
-      ctx.beginPath(); ctx.moveTo(cx - 18, cy - 10); ctx.quadraticCurveTo(cx - 42, cy - 34, cx - 28, cy - 48); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(cx + 18, cy - 10); ctx.quadraticCurveTo(cx + 42, cy - 34, cx + 28, cy - 48); ctx.stroke();
-    }
-    if (hg === "vanara" || rc === "Vanara") {
-      ctx.fillStyle = sk; ctx.beginPath(); ctx.arc(cx - 28, cy + 4, 10, 0, Math.PI * 2); ctx.arc(cx + 28, cy + 4, 10, 0, Math.PI * 2); ctx.fill();
-    }
-    // Base head
-    ctx.fillStyle = sk; ctx.strokeStyle = "#120d0c"; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.arc(cx, cy + 8, 28, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    // Headgear crown / jata / veil
-    if (hg === "mukut" || hg === "ten_crown") {
-      ctx.fillStyle = "#dfa93b"; ctx.beginPath(); ctx.moveTo(cx - 24, cy - 12); ctx.lineTo(cx, cy - 48); ctx.lineTo(cx + 24, cy - 12); ctx.closePath(); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = "#b22c34"; ctx.beginPath(); ctx.arc(cx, cy - 18, 4.5, 0, Math.PI * 2); ctx.fill();
-    } else if (hg === "jata") {
-      ctx.fillStyle = n.facial === "beard_white" ? "#f5ebd6" : "#221814";
-      ctx.beginPath(); ctx.arc(cx, cy - 22, 18, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      if (n.id === "Shiva") {
-        ctx.strokeStyle = "#f5ebd6"; ctx.lineWidth = 4;
-        ctx.beginPath(); ctx.arc(cx + 8, cy - 26, 9, -1.2, 1.4); ctx.stroke();
-      }
-    }
-    // Eyes, tilak/bindi, smile or elephant trunk
-    if (hg === "elephant") {
-      ctx.strokeStyle = "#120d0c"; ctx.lineWidth = 14; ctx.lineCap = "round";
-      ctx.beginPath(); ctx.moveTo(cx, cy + 12); ctx.quadraticCurveTo(cx + 6, cy + 36, cx + 22, cy + 34); ctx.stroke();
-      ctx.strokeStyle = sk; ctx.lineWidth = 9; ctx.stroke();
-    } else if (hg === "boar" || hg === "horse") {
-      ctx.fillStyle = sk; ctx.beginPath(); ctx.ellipse(cx + 12, cy + 16, 18, 10, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      if (hg === "boar") {
-        ctx.strokeStyle = "#faf0d6"; ctx.lineWidth = 4;
-        ctx.beginPath(); ctx.moveTo(cx + 16, cy + 20); ctx.lineTo(cx + 26, cy + 8); ctx.stroke();
-      }
-    } else {
-      ctx.fillStyle = "#120d0c";
-      ctx.beginPath(); ctx.arc(cx - 10, cy + 6, 3.8, 0, Math.PI * 2); ctx.arc(cx + 10, cy + 6, 3.8, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = n.is_female ? "#9b222c" : "#120d0c"; ctx.lineWidth = 2.6;
-      ctx.beginPath(); ctx.arc(cx, cy + 15, 9, 0.2, Math.PI - 0.2); ctx.stroke();
-      if (n.race === "Deva" || n.race === "Devi" || n.role === "sage" || n.is_female) {
-        ctx.fillStyle = "#b22c34";
-        ctx.beginPath(); ctx.arc(cx, cy - 6, 3.2, 0, Math.PI * 2); ctx.fill();
-      }
-    }
-  }
-  ctx.restore();
-
-  const tex = new T.CanvasTexture(c);
-  tex.needsUpdate = true;
-  faceTexCache.set(key, tex);
-  return tex;
-}
-
-function makeNode3DObject(n) {
-  if (!showFaces3d || !window.THREE) return false;
-  const T = window.THREE;
-  const isHi = selected === n.id || pathNodes.has(n.id);
-  const mat = new T.SpriteMaterial({ map: getFaceTexture(n, isHi), transparent: true, depthWrite: false });
-  const sp = new T.Sprite(mat);
-  const deg = (adj.get(n.id) || []).length;
-  const base = Math.min(26, 10 + Math.sqrt(deg) * 3.0);
-  const sz = isHi ? base * 1.45 : base;
-  sp.scale.set(sz, sz, 1);
-  return sp;
-}
-
 // --- 3D Celestial Sphere Graph (`3d-force-graph@1.73.4`) ---
 function linkNodeId(v) { return (v && typeof v === "object") ? v.id : v; }
 function init3D() {
@@ -1032,7 +893,6 @@ function init3D() {
     })
     .nodeVal(n => 1 + (adj.get(n.id)?.length || 0) / 4)
     .nodeResolution(24)
-    .nodeThreeObject(n => makeNode3DObject(n))
     .nodeLabel(n => { const deg = (adj.get(n.id)||[]).length; return `<div style="padding:6px 9px;border-radius:8px;background:rgba(14,11,10,0.92);border:1px solid #dfa93b;color:#f5ebd6;font-family:system-ui,sans-serif;font-size:12px;line-height:1.35">
       <b style="color:#ffe699;font-size:13px">${n.id}</b>${n.name_hi ? ` <span style="color:#bfa98a">(${n.name_hi})</span>` : ""}
       <div style="color:#bfa98a;font-size:11px">${n.yuga} · ${n.race} · ${deg} ${deg === 1 ? "link" : "links"}</div>
@@ -1126,7 +986,6 @@ function refresh3D() {
     .backgroundColor(document.body.classList.contains("light") ? "#f3ead6" : "#0b0a1f")
     .nodeVisibility(n => visSet.has(n.id))
     .linkVisibility(l => activeRelTypes.has(l.relation) && visSet.has(linkNodeId(l.from)) && visSet.has(linkNodeId(l.to)))
-    .nodeThreeObject(n => makeNode3DObject(n))
     .nodeColor(G3D.nodeColor())
     .linkColor(G3D.linkColor())
     .linkWidth(G3D.linkWidth())
@@ -1138,7 +997,6 @@ function syncModeClass() {
   document.body.classList.toggle("mode-3d", is3d);
   document.getElementById("minimap-wrap").style.display = is3d ? "none" : "";
   document.getElementById("spin-btn").style.display = is3d ? "" : "none";
-  document.getElementById("faces-btn").style.display = is3d ? "" : "none";
   if (is3d) {
     const elGlobe = document.getElementById("globe");
     if (elGlobe && elGlobe.clientWidth > 0) G3D.width(elGlobe.clientWidth).height(elGlobe.clientHeight);
@@ -1710,11 +1568,6 @@ document.getElementById("spin-btn").onclick = e => {
   const c = G3D.controls();
   c.autoRotate = !c.autoRotate;
   e.target.classList.toggle("active", c.autoRotate);
-};
-document.getElementById("faces-btn").onclick = e => {
-  showFaces3d = !showFaces3d;
-  e.target.classList.toggle("active", showFaces3d);
-  refresh3D();
 };
 document.querySelectorAll("[data-hops]").forEach(b => b.onclick = () => {
   focusHops = Number(b.dataset.hops);
