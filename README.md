@@ -1,6 +1,6 @@
 # `hindu-mythology-characters` (`mythology_library`) — v0.3.0
 
-Standalone Python package, CLI (`mythlib`), dataset, **relationship tree**, **interactive HTML explorer**, and **reel-builder helpers** for **1,728 attested Indian mythological characters and creatures** from the Mahabharata, Ramayana, Vedas, Upanishads, Puranas, Devi traditions, Periya Puranam, and classical fables — designed for **animated reel generators, story tools, and educational apps**.
+Standalone Python package, **npm (JS/TS) package**, CLI (`mythlib`), dataset, **relationship tree**, **interactive HTML explorer**, and **reel-builder helpers** for **1,728 attested Indian mythological characters and creatures** from the Mahabharata, Ramayana, Vedas, Upanishads, Puranas, Devi traditions, Periya Puranam, and classical fables — designed for **animated reel generators, story tools, and educational apps**.
 
 - **Zero mandatory runtime dependencies** for querying, alias/Devanagari lookup, relationship tree traversal, shortest-path finding, Mermaid/HTML export, reel prompt/bundle helpers, and JSON/JSONL/CSV export.
 - **Standalone transparent sprite renderer** (`pip install -e ".[render]"`, Pillow only — no Quixie dependency).
@@ -102,8 +102,49 @@ mythlib export --format csv -o characters.csv
 ## Run Tests
 
 ```bash
+# Python
 pytest -q
+
+# Node.js / npm
+npm test
 ```
+
+## JavaScript / TypeScript (npm)
+
+Works directly in Node.js (18+), Bun, Deno, and bundlers with **zero runtime dependencies**, dual **ESM + CommonJS**, and bundled TypeScript `.d.ts` definitions sharing the same `mythology_characters.json`:
+
+```bash
+# Install directly from GitHub
+npm install github:maverickfiddles-glitch/Mythopedia
+```
+
+```js
+import {
+  getCharacter,
+  searchCharacters,
+  resolveCast,
+  getFamilyTree,
+  findConnection,
+  exportTreeMermaid,
+  getPrompt,
+  getEpisodeBundle,
+} from "hindu-mythology-characters";
+
+const h = getCharacter("Hayagriva"); // also accepts aliases & Devanagari: getCharacter("घोषा")
+console.log(h.visual_description, h.name_hi, h.pronunciation);
+
+const conn = findConnection("Abhimanyu", "Krishna"); // 2 hops
+const prompt = getPrompt("Varaha", { style: "cinematic", action: "lifting the Earth" });
+const bundle = getEpisodeBundle("Mahabali & Vamana", "King Mahabali welcomed Vamana.");
+```
+
+```bash
+# CLI via npm/npx
+npx mythlib stats
+npx mythlib prompt Varaha --style scroll
+```
+
+*(Note: transparent PNG sprite rendering via Pillow is Python-only. To publish to the public npm registry, run `npm login && npm publish`.)*
 
 ## Notes on Sprite Rendering
 

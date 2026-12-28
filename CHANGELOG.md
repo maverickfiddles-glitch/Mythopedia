@@ -8,6 +8,7 @@
 - **Expanded relationship tree:** Added Kaurava siblings, Sarpa Satra Nagas, Ashta-Diggaja mates, Solar/Lunar dynasty links, Nayanar/Alvar links (`400+` total attested edges).
 - **Reel builder helpers:** Added `get_prompt(name, style=...)` and `get_episode_bundle(title, script)`.
 - **Interactive `tree.html`:** Added zero-backend single-file pan/zoom graph explorer with search, tradition filter, node inspector & shortest-path highlighter (`mythlib build-tree-html`).
+- **JavaScript / TypeScript npm package:** Added zero-dependency dual ESM/CJS package (`js/index.mjs`, `js/index.cjs`, `js/core.cjs`, `js/index.d.ts`, `js/cli.mjs`) sharing the single `mythology_characters.json` source of truth, plus Node tests (`npm test`) and CI job (`test-node`).
 - **Release readiness:** Added GitHub Actions CI, `CONTRIBUTING.md`, and `CHANGELOG.md`.
 
 ## 0.2.0 — 2026-12-28
