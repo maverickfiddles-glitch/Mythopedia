@@ -108,6 +108,12 @@ function normalizeCharacter(e) {
     realm: String(e.realm || "Martyaloka"),
     appearance_source: String(app.appearance_source || "race_fallback"),
     fallback_description: String(app.fallback_description || ""),
+    weapons: Array.isArray(e.weapons) ? e.weapons.map(String) : [],
+    boons: Array.isArray(e.boons) ? e.boons.map(String) : [],
+    curses: Array.isArray(e.curses) ? e.curses.map(String) : [],
+    festivals: Array.isArray(e.festivals) ? e.festivals.map(String) : [],
+    symbolism: String(e.symbolism || ""),
+    reference_url: String(e.reference_url || ""),
   };
   rec.visual_description = buildVisualDescription(rec);
   return Object.freeze(rec);

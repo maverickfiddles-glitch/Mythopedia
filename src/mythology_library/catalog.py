@@ -51,6 +51,12 @@ class CharacterRecord:
     realm: str = "Martyaloka"
     appearance_source: str = "race_fallback"
     fallback_description: str = ""
+    weapons: tuple[str, ...] = field(default_factory=tuple)
+    boons: tuple[str, ...] = field(default_factory=tuple)
+    curses: tuple[str, ...] = field(default_factory=tuple)
+    festivals: tuple[str, ...] = field(default_factory=tuple)
+    symbolism: str = ""
+    reference_url: str = ""
 
     @property
     def visual_description(self) -> str:
@@ -89,6 +95,10 @@ class CharacterRecord:
         d["trim"] = list(self.trim)
         d["deeds"] = list(self.deeds)
         d["aliases"] = list(self.aliases)
+        d["weapons"] = list(self.weapons)
+        d["boons"] = list(self.boons)
+        d["curses"] = list(self.curses)
+        d["festivals"] = list(self.festivals)
         d["visual_description"] = self.visual_description
         return d
 
@@ -143,6 +153,12 @@ def _load_records() -> tuple[CharacterRecord, ...]:
                 realm=str(e.get("realm", "Martyaloka")),
                 appearance_source=str(app.get("appearance_source", "race_fallback")),
                 fallback_description=str(app.get("fallback_description", "")),
+                weapons=tuple(str(x) for x in (e.get("weapons") or ())),
+                boons=tuple(str(x) for x in (e.get("boons") or ())),
+                curses=tuple(str(x) for x in (e.get("curses") or ())),
+                festivals=tuple(str(x) for x in (e.get("festivals") or ())),
+                symbolism=str(e.get("symbolism", "")),
+                reference_url=str(e.get("reference_url", "")),
             )
         )
     return tuple(out)

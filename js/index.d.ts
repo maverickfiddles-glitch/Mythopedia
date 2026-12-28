@@ -38,6 +38,12 @@ export interface CharacterRecord {
   readonly realm: string;
   readonly appearance_source: "scripture_verified" | "tradition_default" | "race_fallback" | string;
   readonly fallback_description: string;
+  readonly weapons: readonly string[];
+  readonly boons: readonly string[];
+  readonly curses: readonly string[];
+  readonly festivals: readonly string[];
+  readonly symbolism: string;
+  readonly reference_url: string;
   readonly visual_description: string;
 }
 

@@ -80,6 +80,11 @@ test("reel helpers: getPrompt and getEpisodeBundle", () => {
   assert.match(pr.toLowerCase(), /rescuing the sacred vedas/);
   assert.match(pr, /9:16/);
 
+  const kr = esm.getCharacter("Krishna");
+  assert.ok(kr.weapons.includes("Sudarshana Chakra"));
+  assert.ok(kr.festivals.includes("Janmashtami"));
+  assert.match(kr.reference_url, /^https:\/\//);
+
   const bundle = esm.getEpisodeBundle(
     "Mahabali & Vamana",
     "King Mahabali welcomed the short Brahmin boy Vamana inside his courtyard.",

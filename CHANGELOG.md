@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.8.0 — 2026-12-28
+- **Storytelling metadata (`scripts/enrich_v080_storytelling.py`):** Added `weapons[]`, `boons[]`, `curses[]`, `festivals[]`, `symbolism`, and verified `reference_url` links for `49` iconic figures (normalized schema across all `1,931` entries in both Python & JS/TS APIs).
+- **3-Tab Living Encyclopedia (`tree.html`):**
+  - **Tree tab:** Directional arrowheads (`marker-end`), edge hover tooltips (`<title>`), Tradition vs Yuga Timeline, 1/2-hop Focus mode, **Export SVG & Export PNG**.
+  - **Directory tab:** Search & filter **ALL `1,931` characters** (not just linked graph nodes) with paginated cards & **live inline SVG sprites**.
+  - **Script → Cast tab:** Paste any English or Hindi script to resolve cast, display SVG sprites, show relationships, infer biome hint & copy prompts.
+  - **Inspector upgrades:** Live SVG sprite preview, **Copy Prompt**, **Download SVG**, clickable `reference_url`, and storytelling badges (`weapons`, `boons`, `curses`, `festivals`, `symbolism`).
+  - **Polish:** Dark / Parchment Light theme toggle, mobile responsive drawer, `/` search & `Esc` reset shortcuts. Reuses `js/svg.cjs` directly (zero duplicate SVG code!).
+- **First tagged GitHub Release (`v0.8.0`)** attaching `.whl`, `.tar.gz`, `.tgz`, and `tree.html`.
+
 ## 0.7.0 — 2026-12-28
 - **Data depth & IAST diacritics (`scripts/enrich_v070_depth_and_graph.py`):** Promoted **`30`** more major figures to `"scripture_verified"` (`146` → **`176`**) covering Ashta-Dikpalas, Navagrahas, Panchakanya, Saptarishis, core Ramayana/Mahabharata kin, and Bhakti acharyas (`147` curated bios/deeds, `284` Devanagari names, `39` `name_iast` diacritics with pronunciation hints & IAST-aware lookup).
 - **Deeper relationship graph (`498` → `552` edges, `457` → `508` linked):** Linked the Saptarishis to Brahma, Adityas/Vasus/Rudras to Kashyapa/Agni/Shiva/Indra, Panchakanya & epic kin, all `32` Chausath Yoginis to Durga, and Bhakti guru-shishya lineages — with rich plain-English edge narratives.
