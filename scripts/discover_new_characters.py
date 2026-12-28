@@ -54,7 +54,8 @@ _BAD_DESC_RE = re.compile(
     r"\b(forms of|various forms|verious forms|types of|group of|temple|shrine|festival|painting|"
     r"sculpture|statue|artwork|film|television|video game|novel|album|comic|manga|anime|species|"
     r"genus|plant|insect|asteroid|crater|company|village|town|city|commune|municipality|province|"
-    r"district|politician|actor|actress|singer|footballer|cricketer|disambiguation|wikimedia list)\b",
+    r"district|politician|actor|actress|singer|footballer|cricketer|disambiguation|wikimedia list|"
+    r"chinese folk|japanese folk|shinto|korean|greek myth|norse myth|egyptian myth)\b",
     re.IGNORECASE,
 )
 _FEMALE_HINT_RE = re.compile(r"\b(goddess|devi|mother|queen|princess|wife|daughter|apsara|female|consort|woman)\b", re.IGNORECASE)
@@ -100,8 +101,8 @@ LIMIT {limit}
     out = []
     for r in rows:
         item_uri = r["item"]["value"]
-        hi_raw = r.get("hiLabel", {}).get("value", "").strip()
-        hi = hi_raw if re.search(r"[\u0900-\u097f]", hi_raw) else ""
+        hi_raw = re.sub(r"\s*\([^)]*\)\s*", " ", r.get("hiLabel", {}).get("value", "")).strip()
+        hi = re.sub(r"\s+", " ", hi_raw) if re.search(r"[\u0900-\u097f]", hi_raw) else ""
         out.append({
             "qid": item_uri.rsplit("/", 1)[-1],
             "name": r["itemLabel"]["value"].strip(),
@@ -123,7 +124,10 @@ def _is_good_candidate(name: str, desc: str) -> bool:
         return False
     if _BAD_LABEL_RE.search(name):
         return False
-    if desc and _BAD_DESC_RE.search(desc):
+    if not desc or len(desc) < 4:
+        return False
+    # Reject ASCII-only profane/vandalism labels and non-Devanagari Hindi vandalism
+    if _BAD_DESC_RE.search(desc):
         return False
     # Avoid plain QIDs or generic single words
     if re.fullmatch(r"Q\d+", name):
@@ -239,7 +243,8 @@ def main() -> int:
                 break
             name = _clean_label(cand["name"])
             cand["name"] = name
-            if not _is_good_candidate(name, cand["desc"]):
+            # Require valid label/desc AND Latin text in English description (blocks vandalism)
+            if not _is_good_candidate(name, cand["desc"]) or not re.search(r"[A-Za-z]", cand["desc"]):
                 continue
             nk = _norm(name)
             if not nk or nk in seen_norm:
