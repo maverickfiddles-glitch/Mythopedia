@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0 — 2026-12-28
+- **Zero dangling relation endpoints (`1,938` exact characters everywhere):** Added the `7` missing attested entries referenced in `relations[]` (`Anjana Elephant`, `Ayu`, `Markandeya`, `Supratika Elephant`, `Thirumangai`, `Urvashi`, `Vamana Elephant` — with `Markandeya` & `Urvashi` promoted to `scripture_verified`, bringing verified profiles to **`178`**), fixed stale `"Kansa"` prose → `"Kamsa"`, and added a **strict dangling-edge CI gate** in `.github/workflows/ci.yml`.
+- **Huge payload compression (`-42.6%` JSON):** Deduplicated repeated `fallback_description` strings into the single top-level `race_visual_fallbacks` map (resolved at runtime in Python `catalog.py`, JS `js/core.cjs`, and `tree.html`).
+- **Compare mode & Bookmarks (`localStorage`):** Side-by-side **Compare Characters** modal showing both SVG sprites, metadata, weapons, festivals, deeds, AND automatic shortest lineage path between them, plus **`★` Saved bookmarks** in Inspector & Directory.
+- **3D Starfield & 2D Collision Polish:** Added subtle golden celestial starfield in the 3D sphere (when Three.js is exposed), staggered Radial Focus arc labels, and wider Yuga Timeline row spacing.
+- **Synced `v1.0.0` JSON back into Quixie.**
+
 ## 0.9.0 — 2026-12-28
 - **3D Celestial Sphere Graph (`3d-force-graph@1.73.4`):** Default interactive **3D Sphere** view pulling all `506` linked characters onto a rotating radius-`320` sphere (`#0b0a1f` cosmic dark / `#f3ead6` parchment light), with smooth orbit camera fly-to, rich node/link hover tooltips, live directional light particles streaming along selected & traced shortest-path edges, live filter/legend reactivity, auto-rotate `Spin` toggle, and graceful offline fallback to the 2D SVG Constellation.
 - **Complete 2D Graph Atlas UX Revamp:**

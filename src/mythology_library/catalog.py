@@ -114,9 +114,11 @@ def _data_path() -> Path:
 @lru_cache(maxsize=1)
 def _load_records() -> tuple[CharacterRecord, ...]:
     raw = json.loads(_data_path().read_text(encoding="utf-8"))
+    fallbacks: dict[str, str] = raw.get("race_visual_fallbacks") or {}
     out: list[CharacterRecord] = []
     for e in raw.get("characters", []):
         app = e.get("appearance") or {}
+        race = str(e.get("race", "Manava"))
         out.append(
             CharacterRecord(
                 name=str(e["name"]),
@@ -152,7 +154,7 @@ def _load_records() -> tuple[CharacterRecord, ...]:
                 race=str(e.get("race", "Manava")),
                 realm=str(e.get("realm", "Martyaloka")),
                 appearance_source=str(app.get("appearance_source", "race_fallback")),
-                fallback_description=str(app.get("fallback_description", "")),
+                fallback_description=str(app.get("fallback_description") or fallbacks.get(race, "")),
                 weapons=tuple(str(x) for x in (e.get("weapons") or ())),
                 boons=tuple(str(x) for x in (e.get("boons") or ())),
                 curses=tuple(str(x) for x in (e.get("curses") or ())),

@@ -1,17 +1,18 @@
-# `Mythopedia` (`hindu-mythology-characters` / `mythology_library`) — v0.9.0
+# `Mythopedia` (`hindu-mythology-characters` / `mythology_library`) — v1.0.0
 
 [![CI](https://github.com/maverickfiddles-glitch/Mythopedia/actions/workflows/ci.yml/badge.svg)](https://github.com/maverickfiddles-glitch/Mythopedia/actions/workflows/ci.yml)
-[![Live Encyclopedia](https://img.shields.io/badge/Live%20Encyclopedia-GitHub%20Pages-e0ae3e)](https://maverickfiddles-glitch.github.io/Mythopedia/)
+[![Live Encyclopedia](https://img.shields.io/badge/Live%20Atlas-GitHub%20Pages-e0ae3e)](https://maverickfiddles-glitch.github.io/Mythopedia/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-a62632.svg)](LICENSE)
-![Characters](https://img.shields.io/badge/characters-1%2C931-4a82c9)
-![Edges](https://img.shields.io/badge/relationships-552-4ba67f)
+![Characters](https://img.shields.io/badge/characters-1%2C938-4a82c9)
+![Edges](https://img.shields.io/badge/relationships-550-4ba67f)
+![Dangling](https://img.shields.io/badge/dangling%20edges-0-45a882)
 
 Standalone Python package, **zero-dep npm (JS/TS) package** (`mythopedia`) with **built-in SVG sprite rendering**, CLI (`mythlib`), dataset, **explained relationship graph**, **3-tab interactive Encyclopedia & Tree web app**, **storytelling fields** (`weapons`, `boons`, `curses`, `festivals`, `symbolism`, clickable `reference_url`), **race-based visual fallbacks**, and **multi-source weekly discovery** for **1,931+ attested Indian mythological characters and creatures**.
 
 - **Zero mandatory runtime dependencies** for querying, filtering by `yuga`/`race`/`realm`, alias/IAST/Devanagari lookup, explained relationship tree traversal, shortest-path narratives, Mermaid/HTML export, SVG sprite rendering (JS/TS), reel prompt/bundle helpers, and JSON/JSONL/CSV export.
 - **Interactive 3-Tab Encyclopedia:** **[Open live](https://maverickfiddles-glitch.github.io/Mythopedia/)** or open **[tree.html](tree.html)** locally:
   - **Tree:** Tradition vs Yuga Timeline layout, 1/2-hop Focus mode, **directional arrowheads**, edge hover tooltips, shareable `#Name` & `#path=A,B` URLs, **Export SVG & Export PNG**.
-  - **Directory (`1,931`):** Browse & filter **every** character with live inline SVG sprites, Copy Prompt, Download SVG, storytelling metadata & clickable source links.
+  - **Directory (`1,938`):** Browse & filter **every** character with live inline SVG sprites, **★ Saved bookmarks**, Copy Prompt, Download SVG, storytelling metadata & clickable source links.
   - **Script → Cast:** Paste any English/Hindi script to detect cast, render sprites, show tree connections, infer biome hint, and copy reel prompts.
   - **UX:** Dark / Parchment Light theme toggle, mobile responsive drawer, `/` search & `Esc` reset shortcuts.
 - **Visual Lineage Diagrams:** See **[TREE.md](TREE.md)** for rendered Mermaid family/lineage trees.

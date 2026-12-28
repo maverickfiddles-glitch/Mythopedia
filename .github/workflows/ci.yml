@@ -31,6 +31,9 @@ jobs:
           assert len(names) == len(set(names)), 'Duplicate character names detected!'
           edge_keys = [(e['from'].lower(), e['relation'], e['to'].lower()) for e in rels]
           assert len(edge_keys) == len(set(edge_keys)), 'Duplicate relation edges detected!'
+          name_set = set(names)
+          dangling = sorted(({e['from'].lower() for e in rels} | {e['to'].lower() for e in rels}) - name_set)
+          assert not dangling, f'Dangling relation endpoints: {dangling}'
           for c in chars:
               assert c.get('name') and c.get('tradition') and c.get('archetype')
               assert len(c.get('skin', [])) == 3 and len(c.get('robe', [])) == 3 and len(c.get('trim', [])) == 3

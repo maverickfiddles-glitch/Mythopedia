@@ -80,6 +80,12 @@ test("reel helpers: getPrompt and getEpisodeBundle", () => {
   assert.match(pr.toLowerCase(), /rescuing the sacred vedas/);
   assert.match(pr, /9:16/);
 
+  const mark = esm.getCharacter("Markandeya");
+  assert.ok(mark && mark.verified_iconography === "scripture_verified");
+  const urv = esm.getCharacter("Urvashi");
+  assert.ok(urv && urv.name_iast === "Urvaśī");
+  assert.equal(esm.getCharacter("Pindaraka").fallback_description.toLowerCase().includes("serpent"), true);
+
   const kr = esm.getCharacter("Krishna");
   assert.ok(kr.weapons.includes("Sudarshana Chakra"));
   assert.ok(kr.festivals.includes("Janmashtami"));

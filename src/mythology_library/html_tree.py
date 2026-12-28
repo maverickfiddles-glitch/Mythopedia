@@ -75,7 +75,6 @@ def build_tree_html(out_path: str | Path = "tree.html") -> Path:
             "mount": app.get("mount", ""),
             "attire": app.get("attire_desc", ""),
             "features": app.get("distinctive_features", ""),
-            "fallback": app.get("fallback_description", ""),
             "bio": c.get("bio", ""),
             "deeds": c.get("deeds", []),
             "aliases": c.get("aliases", []),
@@ -103,7 +102,11 @@ def build_tree_html(out_path: str | Path = "tree.html") -> Path:
                 "festivals": [], "symbolism": "", "ref_url": "", "linked": True,
             })
 
-    payload = json.dumps({"chars": all_chars, "edges": rels}, ensure_ascii=False)
+    payload = json.dumps({
+        "chars": all_chars,
+        "edges": rels,
+        "fallbacks": raw.get("race_visual_fallbacks", {}),
+    }, ensure_ascii=False, separators=(",", ":"))
     svg_js = _inline_svg_renderer_js()
 
     html = f"""<!doctype html>
@@ -360,11 +363,20 @@ def build_tree_html(out_path: str | Path = "tree.html") -> Path:
   }}
   #cmd-backdrop.open {{ display: flex; animation: fadeIn 150ms var(--ease); }}
   @keyframes fadeIn {{ from {{ opacity: 0; }} to {{ opacity: 1; }} }}
-  #cmd-box {{
+  #cmd-box, #cmp-box {{
     width: min(560px, 92vw); background: var(--panel-solid); border: 1px solid var(--gold);
     border-radius: 14px; box-shadow: 0 28px 68px rgba(0, 0, 0, 0.62); overflow: hidden;
     animation: cmdPop 200ms var(--ease);
   }}
+  #cmp-backdrop {{
+    position: fixed; inset: 0; background: rgba(6, 4, 4, 0.66); backdrop-filter: blur(6px);
+    display: none; align-items: center; justify-content: center; padding: 18px; z-index: 62;
+  }}
+  #cmp-backdrop.open {{ display: flex; animation: fadeIn 150ms var(--ease); }}
+  #cmp-box {{ width: min(820px, 95vw); max-height: 88vh; overflow-y: auto; padding: 18px; }}
+  .cmp-grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }}
+  .cmp-col {{ background: var(--card); border: 1px solid var(--line-subtle); border-radius: 12px; padding: 12px; font-size: 12px; line-height: 1.5; }}
+  @media (max-width: 680px) {{ .cmp-grid {{ grid-template-columns: 1fr; }} }}
   @keyframes cmdPop {{ from {{ opacity: 0; transform: translateY(-10px) scale(0.97); }} to {{ opacity: 1; transform: translateY(0) scale(1); }} }}
   #cmd-input {{ border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 14px 16px; font-size: 15px; background: transparent; }}
   #cmd-results {{ max-height: 360px; overflow-y: auto; padding: 6px; }}
@@ -427,6 +439,7 @@ def build_tree_html(out_path: str | Path = "tree.html") -> Path:
     <span class="cmd-lbl" id="cmd-lbl">Search characters…</span>
     <span class="kbd">⌘K</span>
   </button>
+  <button class="icon-btn" id="cmp-open-btn" title="Compare two characters">Compare</button>
   <button class="icon-btn" id="theme-btn" aria-label="Toggle theme" title="Toggle Dark / Parchment Light">
     <svg id="theme-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
   </button>
@@ -519,7 +532,7 @@ def build_tree_html(out_path: str | Path = "tree.html") -> Path:
       <select id="dir-trad" style="max-width:160px"><option value="">All traditions</option></select>
       <select id="dir-yuga" style="max-width:155px"><option value="">All yugas</option></select>
       <select id="dir-race" style="max-width:155px"><option value="">All races</option></select>
-      <select id="dir-ver" style="max-width:165px"><option value="">All statuses</option><option value="scripture_verified">Scripture verified</option><option value="race_fallback">Race fallback</option></select>
+      <select id="dir-ver" style="max-width:165px"><option value="">All statuses</option><option value="scripture_verified">Scripture verified</option><option value="race_fallback">Race fallback</option><option value="__saved__">★ Saved bookmarks</option></select>
       <span class="stat-line" id="dir-count"></span>
     </div>
     <div class="grid" id="dir-grid"></div>
@@ -556,6 +569,24 @@ def build_tree_html(out_path: str | Path = "tree.html") -> Path:
   <div id="cmd-box">
     <input id="cmd-input" placeholder="Jump to any character (Krishna, Vasiṣṭha, हनुमान, Varaha)…" />
     <div id="cmd-results"></div>
+  </div>
+</div>
+
+<!-- Side-by-Side Compare Modal -->
+<div id="cmp-backdrop" role="dialog" aria-modal="true" aria-label="Compare two characters">
+  <div id="cmp-box">
+    <div class="rail-head" style="margin-bottom:10px">
+      <div style="font-family:var(--font-display);font-size:24px;font-weight:700;color:var(--gold-hi)">Compare Characters</div>
+      <button class="icon-btn" id="cmp-close" style="height:28px;padding:0 9px" aria-label="Close compare">✕</button>
+    </div>
+    <div class="row">
+      <input id="cmp-a" placeholder="First character (e.g. Rama)" list="all-char-list" value="Rama" />
+      <input id="cmp-b" placeholder="Second character (e.g. Krishna)" list="all-char-list" value="Krishna" />
+      <button class="btn" id="cmp-run" style="max-width:130px">Compare</button>
+    </div>
+    <datalist id="all-char-list"></datalist>
+    <div id="cmp-path" class="group-box" style="margin-top:10px;font-size:12px"></div>
+    <div class="cmp-grid" id="cmp-grid"></div>
   </div>
 </div>
 
@@ -650,9 +681,9 @@ function computeYugaPos() {{
   linkedNodes.forEach(n => (yGroups[n.yuga || "Multiple Yugas"] ||= []).push(n));
   YUGA_ORDER.forEach((yg, ci) => {{
     const arr = (yGroups[yg] || []).slice().sort((a,b) => (adj.get(b.id)||[]).length - (adj.get(a.id)||[]).length);
-    const xBase = (ci - 2.5) * 440;
+    const xBase = (ci - 2.5) * 460;
     arr.forEach((n, i) => {{
-      map.set(n.id, {{x: xBase + ((i % 3) - 1) * 124, y: -740 + Math.floor(i / 3) * 72}});
+      map.set(n.id, {{x: xBase + ((i % 3) - 1) * 130, y: -740 + Math.floor(i / 3) * 82}});
     }});
   }});
   return map;
@@ -752,6 +783,24 @@ function init3D() {{
     c.autoRotateSpeed = 0.6;
     c.addEventListener("start", () => {{ c.autoRotate = false; document.getElementById("spin-btn")?.classList.remove("active"); }});
   }}
+  // Add subtle celestial starfield using bundled Three.js when exposed by scene
+  try {{
+    const scene = G3D.scene && G3D.scene();
+    if (scene && window.THREE) {{
+      const T = window.THREE, cnt = 1200, posArr = new Float32Array(cnt * 3);
+      for (let i = 0; i < cnt; i++) {{
+        const r = 900 + Math.random() * 1100;
+        const th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1);
+        posArr[i*3] = r * Math.sin(ph) * Math.cos(th);
+        posArr[i*3+1] = r * Math.sin(ph) * Math.sin(th);
+        posArr[i*3+2] = r * Math.cos(ph);
+      }}
+      const geo = new T.BufferGeometry();
+      geo.setAttribute("position", new T.BufferAttribute(posArr, 3));
+      const mat = new T.PointsMaterial({{ color: 0xffe699, size: 2.2, transparent: true, opacity: 0.45 }});
+      scene.add(new T.Points(geo, mat));
+    }}
+  }} catch {{}}
   window.addEventListener("resize", () => {{
     if (G3D && elGlobe.clientWidth > 0) G3D.width(elGlobe.clientWidth).height(elGlobe.clientHeight);
   }});
@@ -858,6 +907,13 @@ fillSel("race-sel", rcList); fillSel("dir-race", rcList);
 fillSel("realm-sel", rlList);
 const dl = document.getElementById("node-list");
 linkedNodes.forEach(n => {{ const o = document.createElement("option"); o.value = n.id; dl.appendChild(o); }});
+const allDl = document.getElementById("all-char-list");
+DATA.chars.forEach(n => {{ const o = document.createElement("option"); o.value = n.id; allDl.appendChild(o); }});
+
+const BM_KEY = "mythopedia_bookmarks_v1";
+const bookmarks = new Set(JSON.parse(localStorage.getItem(BM_KEY) || "[]"));
+function saveBookmarks() {{ try {{ localStorage.setItem(BM_KEY, JSON.stringify([...bookmarks])); }} catch {{}} }}
+function getFallback(c) {{ return (DATA.fallbacks && DATA.fallbacks[c.race]) || ""; }}
 
 const legendEl = document.getElementById("legend");
 Object.entries(REL_STYLE).forEach(([rel, st]) => {{
@@ -874,7 +930,8 @@ Object.entries(REL_STYLE).forEach(([rel, st]) => {{
 
 // Helpers
 function makePrompt(c, style = "scroll") {{
-  const vis = (c.app_src === "race_fallback" || !c.attire) && c.fallback ? c.fallback : [c.features, c.attire].filter(Boolean).join("; ");
+  const fb = getFallback(c);
+  const vis = (c.app_src === "race_fallback" || !c.attire) && fb ? fb : [c.features, c.attire].filter(Boolean).join("; ");
   return [STYLE_PREFIX[style] || STYLE_PREFIX.scroll, `${{c.id}}${{c.race !== "Manava" ? "; " + c.race : ""}}${{vis ? "; " + vis : ""}}`, "vertical 9:16 portrait composition, no text, no watermarks"].filter(Boolean).join(". ") + ".";
 }}
 function copyText(txt, btn) {{
@@ -898,7 +955,8 @@ function matchFilter(n, prefix = "") {{
   if (yf && n.yuga !== yf) return false;
   if (rf && n.race !== rf) return false;
   if (lf && n.realm !== lf) return false;
-  if (vf && n.app_src !== vf && n.verified !== vf) return false;
+  if (vf === "__saved__" && !bookmarks.has(n.id)) return false;
+  if (vf && vf !== "__saved__" && n.app_src !== vf && n.verified !== vf) return false;
   if (!q) return true;
   return (n.id + " " + n.name_hi + " " + n.name_iast + " " + n.race + " " + n.yuga + " " + n.realm + " " + (n.aliases||[]).join(" ") + " " + (n.bio||"")).toLowerCase().includes(q);
 }}
@@ -997,7 +1055,8 @@ function renderTree() {{
     const tt = el("title", {{}}, p);
     tt.textContent = `${{e.from}} → [${{e.relation_label || e.relation}}] → ${{e.to}}${{e.yuga ? " ("+e.yuga+")" : ""}}${{e.description ? "\\n"+e.description : ""}}`;
     if (isP || (isAct && (layout === "ego" || focusHops === 1))) {{
-      const lb = el("text", {{x:mx, y:my - 4, "text-anchor":"middle", class:"edge-arc-label"}}, lblL);
+      const tShift = (idx % 2 === 0 ? -1 : 1) * 10;
+      const lb = el("text", {{x:mx, y:my + tShift, "text-anchor":"middle", class:"edge-arc-label"}}, lblL);
       lb.textContent = st.label || e.relation;
     }}
   }});
@@ -1080,9 +1139,11 @@ function inspect(id, recenter = true) {{
   history.replaceState(null, "", "#" + encodeURIComponent(id));
   const box = document.getElementById("inspector");
   const rels = (adj.get(id) || []).filter(r => activeRelTypes.has(r.rawRel));
-  const visDesc = (n.app_src === "race_fallback" || !n.attire) && n.fallback ? n.fallback : n.attire;
+  const fb = getFallback(n);
+  const visDesc = (n.app_src === "race_fallback" || !n.attire) && fb ? fb : n.attire;
   const meta = [n.name_iast, n.pron ? `/${{n.pron}}/` : "", (n.aliases||[]).length ? `aka ${{n.aliases.join(", ")}}` : ""].filter(Boolean).join(" · ");
   const kv = (l, arr) => arr && arr.length ? `<div style="margin-top:5px;font-size:12px"><b>${{l}}:</b> ${{arr.join(", ")}}</div>` : "";
+  const isBm = bookmarks.has(id);
   const promptText = makePrompt(n, "scroll");
   box.innerHTML = `
     <div class="insp-head">
@@ -1090,13 +1151,17 @@ function inspect(id, recenter = true) {{
         <div class="insp-name">${{n.id}}</div>
         ${{n.name_hi ? `<div class="insp-hi">${{n.name_hi}}</div>` : ""}}
       </div>
-      <button class="icon-btn" id="insp-close" style="height:28px;padding:0 8px" aria-label="Close inspector">✕</button>
+      <div style="display:flex;gap:4px">
+        <button class="icon-btn" id="bm-btn" style="height:28px;padding:0 8px" title="Bookmark character" aria-label="Bookmark">${{isBm ? "★" : "☆"}}</button>
+        <button class="icon-btn" id="insp-close" style="height:28px;padding:0 8px" aria-label="Close inspector">✕</button>
+      </div>
     </div>
     ${{meta ? `<div class="insp-meta">${{meta}}</div>` : ""}}
     <div class="sprite-stage">${{renderCharacterSvg(n, {{width:260, height:340}})}}</div>
     <div class="row" style="margin-bottom:8px">
       <button class="btn sec" id="copy-pr-btn">Copy Prompt</button>
-      <button class="btn sec" id="dl-svg-btn">Download SVG</button>
+      <button class="btn sec" id="dl-svg-btn">SVG</button>
+      <button class="btn sec" id="insp-cmp-btn">Compare</button>
     </div>
     <div>
       <span class="chip gold">${{n.tradition}}</span><span class="chip">${{n.yuga}}</span>
@@ -1120,6 +1185,12 @@ function inspect(id, recenter = true) {{
     }}).join("") || '<div class="stat-line">No attested links in graph yet.</div>'}}
   `;
   box.classList.add("open");
+  document.getElementById("bm-btn").onclick = e => {{
+    if (bookmarks.has(id)) {{ bookmarks.delete(id); e.target.textContent = "☆"; }}
+    else {{ bookmarks.add(id); e.target.textContent = "★"; }}
+    saveBookmarks();
+  }};
+  document.getElementById("insp-cmp-btn").onclick = () => openCompare(id, selected === "Krishna" ? "Arjuna" : "Krishna");
   document.getElementById("insp-close").onclick = () => {{ box.classList.remove("open"); selected = null; renderTree(); refresh3D(); }};
   document.getElementById("copy-pr-btn").onclick = e => copyText(promptText, e.target);
   document.getElementById("dl-svg-btn").onclick = () => downloadSvgChar(id);
@@ -1251,6 +1322,50 @@ cmdInp.onkeydown = e => {{
   if (e.key === "Enter" && cmdHits[cmdIdx]) {{ closeCmd(); openCharFromDir(cmdHits[cmdIdx].id); }}
 }};
 cmdBg.onclick = e => {{ if (e.target === cmdBg) closeCmd(); }};
+
+// Side-by-side Compare modal
+const cmpBg = document.getElementById("cmp-backdrop");
+function openCompare(aName, bName) {{
+  if (aName) document.getElementById("cmp-a").value = aName;
+  if (bName) document.getElementById("cmp-b").value = bName;
+  cmpBg.classList.add("open");
+  runCompare();
+}}
+function findCharAny(nm) {{ return nameIdx.get(String(nm||"").trim().toLowerCase()) || charMap.get(String(nm||"").trim()) || null; }}
+function runCompare() {{
+  const ca = findCharAny(document.getElementById("cmp-a").value);
+  const cb = findCharAny(document.getElementById("cmp-b").value);
+  const grid = document.getElementById("cmp-grid"), pBox = document.getElementById("cmp-path");
+  if (!ca || !cb) {{ grid.innerHTML = ""; pBox.textContent = "Choose two valid catalog characters to compare."; return; }}
+  // BFS path between ca & cb
+  let pathText = "Not directly connected in the relationship graph yet.";
+  if (adj.has(ca.id) && adj.has(cb.id)) {{
+    const q = [[ca.id, []]], seen = new Set([ca.id]); let found = null;
+    while (q.length) {{
+      const [cur, path] = q.shift();
+      if (cur === cb.id) {{ found = path; break; }}
+      for (const r of (adj.get(cur)||[])) if (!seen.has(r.to)) {{ seen.add(r.to); q.push([r.to, path.concat([r])]); }}
+    }}
+    if (found) pathText = `<b>Connection (${{found.length}} ${{found.length===1?"hop":"hops"}}):</b> ` + [ca.id].concat(found.map(s => `[${{s.label}}] ${{s.to}}`)).join(" → ");
+  }}
+  pBox.innerHTML = pathText;
+  const colHtml = c => `
+    <div class="cmp-col">
+      <div class="sprite-box" style="height:140px">${{renderCharacterSvg(c, {{width:160,height:210}})}}</div>
+      <div style="font-family:var(--font-display);font-size:21px;font-weight:700;color:var(--gold-hi)">${{c.id}} ${{c.name_hi ? `<span style="font-size:13px;color:var(--muted)">(${{c.name_hi}})</span>` : ""}}</div>
+      <div style="margin:5px 0"><span class="chip gold">${{c.tradition}}</span><span class="chip">${{c.yuga}}</span><span class="chip">${{c.race}}</span><span class="chip">${{c.realm}}</span></div>
+      ${{c.bio ? `<p style="margin:5px 0">${{c.bio}}</p>` : ""}}
+      <div><b>Mount:</b> ${{c.mount || "—"}}</div>
+      <div><b>Weapons:</b> ${{(c.weapons||[]).join(", ") || "—"}}</div>
+      <div><b>Festivals:</b> ${{(c.festivals||[]).join(", ") || "—"}}</div>
+      <div><b>Links:</b> ${{(adj.get(c.id)||[]).length}} · <b>Deeds:</b> ${{(c.deeds||[]).length}}</div>
+    </div>`;
+  grid.innerHTML = colHtml(ca) + colHtml(cb);
+}}
+document.getElementById("cmp-open-btn").onclick = () => openCompare();
+document.getElementById("cmp-close").onclick = () => cmpBg.classList.remove("open");
+document.getElementById("cmp-run").onclick = runCompare;
+cmpBg.onclick = e => {{ if (e.target === cmpBg) cmpBg.classList.remove("open"); }};
 
 // Tabs & controls
 function switchTab(id) {{

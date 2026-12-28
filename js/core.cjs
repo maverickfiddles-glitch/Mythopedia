@@ -71,8 +71,9 @@ function buildVisualDescription(c) {
   return parts.filter(Boolean).join("; ");
 }
 
-function normalizeCharacter(e) {
+function normalizeCharacter(e, fallbacks = {}) {
   const app = e.appearance || {};
+  const race = String(e.race || "Manava");
   const rec = {
     name: String(e.name),
     tradition: String(e.tradition || ""),
@@ -107,7 +108,7 @@ function normalizeCharacter(e) {
     race: String(e.race || "Manava"),
     realm: String(e.realm || "Martyaloka"),
     appearance_source: String(app.appearance_source || "race_fallback"),
-    fallback_description: String(app.fallback_description || ""),
+    fallback_description: String(app.fallback_description || fallbacks[race] || ""),
     weapons: Array.isArray(e.weapons) ? e.weapons.map(String) : [],
     boons: Array.isArray(e.boons) ? e.boons.map(String) : [],
     curses: Array.isArray(e.curses) ? e.curses.map(String) : [],
@@ -134,7 +135,8 @@ function inferBiomeHint(text) {
 }
 
 function createMythologyLibrary(raw) {
-  const records = (raw.characters || []).map(normalizeCharacter);
+  const fallbacks = raw.race_visual_fallbacks || {};
+  const records = (raw.characters || []).map((e) => normalizeCharacter(e, fallbacks));
   const edges = (raw.relations || []).map((e) => ({
     from: String(e.from),
     relation: String(e.relation),

@@ -105,7 +105,12 @@ def test_reel_helpers_and_interactive_html(tmp_path: Path) -> None:
     content = html_out.read_text(encoding="utf-8")
     assert "<!doctype html>" in content.lower() and "Hayagriva" in content and "Find Connection" in content
     assert "Yuga Timeline" in content and "Radial Focus" in content and "Export SVG" in content and "Export PNG" in content and "realm-sel" in content
-    assert "Script → Cast" in content and "renderCharacterSvg" in content and "theme-btn" in content and "cmd-backdrop" in content and "minimap" in content and "3d-force-graph@1.73.4" in content
+    assert "Script → Cast" in content and "renderCharacterSvg" in content and "theme-btn" in content and "cmd-backdrop" in content and "minimap" in content and "3d-force-graph@1.73.4" in content and "cmp-backdrop" in content
+    assert ml.stats()["total"] == 1938
+    # Confirm zero dangling relation endpoints in raw catalog JSON
+    raw_d = json.loads((Path(__file__).resolve().parent.parent / "src" / "mythology_library" / "data" / "mythology_characters.json").read_text(encoding="utf-8"))
+    names_l = {c["name"].lower() for c in raw_d["characters"]}
+    assert not (({e["from"].lower() for e in raw_d["relations"]} | {e["to"].lower() for e in raw_d["relations"]}) - names_l)
     kr = ml.get_character("Krishna")
     assert "Sudarshana Chakra" in kr.weapons and "Janmashtami" in kr.festivals and kr.reference_url.startswith("https://")
 
