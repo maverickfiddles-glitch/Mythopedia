@@ -1,21 +1,23 @@
 # Hindu Mythology Character Relationship Tree
 
-Generated directly from `mythology_library.export_tree_mermaid(...)` — **214 linked characters** and **264 attested relationships**.
+Generated directly from `mythology_library.export_tree_mermaid(...)` — **374 linked characters** and **411 attested relationships**.
+
+For an interactive pan/zoom explorer with search and shortest-path highlighting, open **[tree.html](tree.html)** in any browser.
 
 ### Relationship Types
 
 | Relation | Edges |
 | --- | ---: |
-| `ally_of` | 10 |
+| `ally_of` | 56 |
 | `avatar_of` | 18 |
 | `created_by` | 1 |
 | `friend_of` | 4 |
 | `guru_of` | 13 |
 | `mount_of` | 3 |
-| `parent_of` | 136 |
+| `parent_of` | 230 |
 | `rival_of` | 16 |
 | `sibling_of` | 16 |
-| `spouse_of` | 47 |
+| `spouse_of` | 54 |
 
 ## Vishnu & Avatars
 
@@ -40,6 +42,11 @@ flowchart TD
     Vishnu["Vishnu"] -->|"has avatar"| Hamsa["Hamsa"]
     Vishnu["Vishnu"] -->|"has avatar"| Kapila["Kapila"]
     Vishnu["Vishnu"] -->|"has avatar"| Dattatreya["Dattatreya"]
+    Vishnu["Vishnu"] -->|"ally of"| Nammalvar["Nammalvar"]
+    Vishnu["Vishnu"] -->|"ally of"| Andal["Andal"]
+    Vishnu["Vishnu"] -->|"ally of"| Periyalvar["Periyalvar"]
+    Vishnu["Vishnu"] -->|"ally of"| Kulasekhara["Kulasekhara"]
+    Vishnu["Vishnu"] -->|"ally of"| Thirumangai["Thirumangai"]
 ```
 
 ## Shiva Family & Retinue
@@ -56,6 +63,13 @@ flowchart TD
     Shiva["Shiva"] -->|"has avatar"| Kirata["Kirata"]
     Shiva["Shiva"] -->|"created"| Virabhadra["Virabhadra"]
     Shiva["Shiva"] -->|"ally of"| Markandeya["Markandeya"]
+    Shiva["Shiva"] -->|"ally of"| Appar["Appar"]
+    Shiva["Shiva"] -->|"ally of"| Sundarar["Sundarar"]
+    Shiva["Shiva"] -->|"ally of"| Sambandar["Sambandar"]
+    Shiva["Shiva"] -->|"ally of"| Thirumoolar["Thirumoolar"]
+    Shiva["Shiva"] -->|"ally of"| Nandanar["Nandanar"]
+    Shiva["Shiva"] -->|"ally of"| Karaikkal["Karaikkal"]
+    Shiva["Shiva"] -->|"ally of"| Chandeshvara["Chandeshvara"]
     Sati["Sati"] -->|"child of"| Daksha["Daksha"]
     Parvati["Parvati"] -->|"parent of"| Gajanana["Gajanana"]
     Parvati["Parvati"] -->|"parent of"| Kartikeya["Kartikeya"]
@@ -114,6 +128,7 @@ flowchart TD
     Bharata["Bharata"] -->|"child of"| Dasharatha["Dasharatha"]
     Bharata["Bharata"] -->|"child of"| Kaikeyi["Kaikeyi"]
     Bharata["Bharata"] -->|"child of"| Dushyanta["Dushyanta"]
+    Bharata["Bharata"] -->|"parent of"| Bhumanyu["Bhumanyu"]
     Lakshmana["Lakshmana"] -->|"child of"| Dasharatha["Dasharatha"]
     Lakshmana["Lakshmana"] -->|"child of"| Sumitra["Sumitra"]
     Lakshmana["Lakshmana"] -->|"spouse of"| Urmila["Urmila"]
@@ -150,6 +165,78 @@ flowchart TD
     Dhritarashtra["Dhritarashtra"] -->|"parent of"| Dushala["Dushala"]
     Dhritarashtra["Dhritarashtra"] -->|"parent of"| Yuyutsu["Yuyutsu"]
     Dhritarashtra["Dhritarashtra"] -->|"ally of"| Sanjaya["Sanjaya"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Sarasana["Sarasana"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Bhimavala["Bhimavala"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Somakitri["Somakitri"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Kundabhedin["Kundabhedin"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Balavardhana["Balavardhana"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Vivitsu["Vivitsu"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Visalaksha["Visalaksha"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Mahavahu["Mahavahu"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Chitraksha["Chitraksha"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Upanandaka["Upanandaka"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Kanakaya["Kanakaya"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Dhirgharoma["Dhirgharoma"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Urnanabha["Urnanabha"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Dirghavahu["Dirghavahu"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Dridhavarman["Dridhavarman"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Agrayayin["Agrayayin"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Dridhayudha["Dridhayudha"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Bhimavega["Bhimavega"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Durdharsha["Durdharsha"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Vivinsati["Vivinsati"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Ayovahu["Ayovahu"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Kavachin["Kavachin"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Dhirghalochana["Dhirghalochana"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Sada["Sada"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Sala["Sala"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Durvigaha["Durvigaha"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Sunabha["Sunabha"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Suvak["Suvak"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Kundasayin["Kundasayin"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Upachitra["Upachitra"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Suhasta["Suhasta"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Ugra["Ugra"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Satyasandha["Satyasandha"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Dhanurdhara["Dhanurdhara"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Satwa["Satwa"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Krathana["Krathana"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Vikatanana["Vikatanana"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Vyudhoru["Vyudhoru"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Dridhasandha["Dridhasandha"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Adityaketu["Adityaketu"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Vahvashin["Vahvashin"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Kundadhara["Kundadhara"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Abhaya["Abhaya"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Viravi["Viravi"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Viravahu["Viravahu"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Pramatha["Pramatha"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Kunda["Kunda"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Kundasi["Kundasi"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Chitravana["Chitravana"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Dushkarna["Dushkarna"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Vatavega["Vatavega"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Dridharatha["Dridharatha"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Alolupa["Alolupa"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Senani["Senani"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Saha["Saha"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Nagadatta["Nagadatta"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Bhimaratha["Bhimaratha"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Suvahu["Suvahu"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Durmada["Durmada"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Chitranga["Chitranga"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Anudara["Anudara"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Dridhahasta["Dridhahasta"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Raudrakarman["Raudrakarman"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Anadhrishya["Anadhrishya"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Jalasandha["Jalasandha"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Dridhakshatra["Dridhakshatra"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Charuchitra["Charuchitra"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Suvarchas["Suvarchas"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Dushpradharshana["Dushpradharshana"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Virajas["Virajas"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Duradhara["Duradhara"]
+    Dhritarashtra["Dhritarashtra"] -->|"parent of"| Pramathi["Pramathi"]
 ```
 
 ## Yadava / Krishna Family
@@ -207,4 +294,12 @@ flowchart TD
     Pingalaka["Pingalaka"] -->|"friend of"| Sanjivaka["Sanjivaka"]
     Pingalaka["Pingalaka"] -->|"ally of"| Damanaka["Damanaka"]
     Damanaka["Damanaka"] -->|"sibling of"| Karataka["Karataka"]
+```
+
+## Ashta-Diggajas & Mates
+
+```mermaid
+flowchart TD
+    Airavata["Airavata"] -->|"mount of"| Indra["Indra"]
+    Airavata["Airavata"] -->|"spouse of"| Abhramu["Abhramu"]
 ```

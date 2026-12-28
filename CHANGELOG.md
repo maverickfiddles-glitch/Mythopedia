@@ -1,0 +1,14 @@
+# Changelog
+
+## 0.3.0 — 2026-12-28
+- **Standalone sprite renderer:** Bundled `mythology_library.archetypes` so `render_character_png(...)` works completely standalone with zero Quixie dependency.
+- **Sprite fixes:** Removed duplicate back-right chakra on `Varaha` (now holds lotus + chakra) and suppressed stray human back hair behind `elephant`/`horse`/`boar` heads.
+- **Exact scriptural `source` citations** tagged across attested rosters (`Mahabharata, Adi Parva (Sambhava/Astika Parva)`, `Skanda Purana (Kashi Khanda)`, `Periya Puranam`, `Naalayira Divya Prabandham`, `Vishnu Purana 3.3`, `Matanga Lila`, `Panchatantra Book 1`).
+- **Devanagari & aliases:** Added `name_hi`, `aliases[]`, and phonetic `pronunciation` hints for 60+ core figures, plus alias- and Devanagari-aware `get_character`, `search_characters`, and `resolve_cast`.
+- **Expanded relationship tree:** Added Kaurava siblings, Sarpa Satra Nagas, Ashta-Diggaja mates, Solar/Lunar dynasty links, Nayanar/Alvar links (`400+` total attested edges).
+- **Reel builder helpers:** Added `get_prompt(name, style=...)` and `get_episode_bundle(title, script)`.
+- **Interactive `tree.html`:** Added zero-backend single-file pan/zoom graph explorer with search, tradition filter, node inspector & shortest-path highlighter (`mythlib build-tree-html`).
+- **Release readiness:** Added GitHub Actions CI, `CONTRIBUTING.md`, and `CHANGELOG.md`.
+
+## 0.2.0 — 2026-12-28
+- Initial standalone package release with `1,728` attested characters, `72` `scripture_verified` profiles, `59` curated bios & deeds, `264` relationship edges, Mermaid `TREE.md`, and CLI (`mythlib`).

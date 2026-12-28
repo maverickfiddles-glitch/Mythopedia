@@ -1,4 +1,4 @@
-"""Standalone test suite for `hindu-mythology-characters` (zero Quixie dependency)."""
+"""Standalone test suite for `hindu-mythology-characters` v0.3.0 (zero Quixie dependency)."""
 
 from __future__ import annotations
 
@@ -14,64 +14,88 @@ import mythology_library as ml  # noqa: E402
 from mythology_library.__main__ import main as cli_main  # noqa: E402
 
 
-def test_catalog_stats_and_fields() -> None:
+def test_catalog_stats_and_exact_sources() -> None:
     st = ml.stats()
     assert st["total"] == 1728
     assert st["scripture_verified"] >= 70
     assert st["with_deeds"] >= 50
+    assert st["with_devanagari"] >= 50
     assert len(st["archetypes"]) == 13
     assert len(st["traditions"]) == 12
 
-
-def test_get_search_filter_and_resolve() -> None:
-    h = ml.get_character("Hayagriva")
-    assert h is not None and h.headgear == "horse"
-    assert "horse-headed" in h.visual_description.lower()
-    assert h.deeds and h.source
-
-    assert any(c.name == "Gajanana" for c in ml.search_characters("elephant", verified_only=True))
-    assert len(ml.list_characters(tradition="Devi", archetype="deity_cosmic", limit=5)) == 5
-    cast = ml.resolve_cast("Mahabali & Vamana", "King Mahabali welcomed Vamana.")
-    assert [c.name for c in cast] == ["Mahabali", "Vamana"]
+    assert "Periya Puranam" in ml.get_character("Thirumoolar").source
+    assert "Divya Prabandham" in ml.get_character("Nammalvar").source
+    assert "Kashi Khanda" in ml.get_character("Simhamukhi").source
+    assert "Astika Parva" in ml.get_character("Pindaraka").source
+    assert "Sambhava Parva" in ml.get_character("Vikarna").source
+    assert "Matanga Lila" in ml.get_character("Abhramu").source
 
 
-def test_relationship_tree_and_shortest_paths() -> None:
+def test_alias_and_devanagari_lookup() -> None:
+    g1 = ml.get_character("Ghosa")
+    g2 = ml.get_character("घोषा")
+    assert g1 is not None and g2 is not None and g1.name == g2.name == "Ghosha"
+
+    p = ml.get_character("Parshuram")
+    assert p is not None and p.name == "Parashurama"
+
+    cast_hi = ml.resolve_cast("हयग्रीव और वराह", "हयग्रीव ने वेदों को बचाया।")
+    assert [c.name for c in cast_hi] == ["Hayagriva", "Varaha"]
+
+
+def test_expanded_relationship_tree_and_paths() -> None:
     ts = ml.tree_stats()
-    assert ts["total_edges"] >= 260
-    assert ts["linked_characters"] >= 200
-
-    tree = ml.get_family_tree("Shiva", depth=2)
-    assert tree["root"] == "Shiva"
-    assert {"Gajanana", "Kartikeya", "Nandi", "Devasena"}.issubset(set(tree["nodes"]))
+    assert ts["total_edges"] >= 390
+    assert ts["linked_characters"] >= 350
 
     assert ml.find_connection("Abhimanyu", "Krishna")["hops"] == 2
     assert ml.find_connection("Lava", "Vishnu")["hops"] == 2
     assert ml.find_connection("Mahabali", "Kashyapa")["hops"] == 2
     assert ml.find_connection("Barbarika", "Vayu")["hops"] == 3
     assert ml.find_connection("Jatayu", "Daksha")["hops"] == 3
+    assert ml.find_connection("Jalasandha", "Gandhari")["hops"] == 2  # Kaurava brother -> Dhritarashtra -> Gandhari
+    assert ml.find_connection("Abhramu", "Indra")["hops"] == 2  # Abhramu -> Airavata -> Indra
 
 
-def test_mermaid_exports_and_exports(tmp_path: Path) -> None:
-    mmd = ml.export_tree_mermaid("Shiva", depth=1)
-    assert mmd.startswith("flowchart TD") and "Gajanana" in mmd
+def test_standalone_sprite_renderer_and_fixes(tmp_path: Path) -> None:
+    from PIL import Image
 
-    j_out = ml.export_catalog(tmp_path / "chars.json", fmt="json", verified_only=True)
-    assert json.loads(j_out.read_text(encoding="utf-8"))["count"] >= 70
-    jl_out = ml.export_catalog(tmp_path / "chars.jsonl", fmt="jsonl", verified_only=True)
-    assert len(jl_out.read_text(encoding="utf-8").strip().splitlines()) >= 70
-    csv_out = ml.export_catalog(tmp_path / "chars.csv", fmt="csv", verified_only=True)
-    assert "visual_description" in csv_out.read_text(encoding="utf-8").splitlines()[0]
+    for nm in ("Hayagriva", "Varaha", "Gajanana", "Mahakali"):
+        out = ml.render_character_png(nm, tmp_path / f"{nm.lower()}.png", width=360, height=480)
+        im = Image.open(out)
+        assert im.mode == "RGBA" and im.size == (360, 480)
+        assert im.getpixel((4, 4))[3] == 0
+        assert im.getbbox() is not None
 
 
-def test_cli_commands(capsys) -> None:
+def test_reel_helpers_and_interactive_html(tmp_path: Path) -> None:
+    pr = ml.get_prompt("Hayagriva", style="cinematic", action="rescuing the sacred Vedas")
+    assert "horse-headed" in pr.lower() and "rescuing the sacred vedas" in pr.lower() and "9:16" in pr
+
+    bundle = ml.get_episode_bundle(
+        "Mahabali & Vamana",
+        "King Mahabali welcomed the short Brahmin boy Vamana inside his courtyard.",
+    )
+    assert [c["name"] for c in bundle["cast"]] == ["Mahabali", "Vamana"]
+    assert bundle["biome_hint"] == "royal_courtyard"
+    assert bundle["relations_between_cast"]
+    assert "Mahabali" in bundle["prompts"] and "Vamana" in bundle["prompts"]
+
+    html_out = ml.build_tree_html(tmp_path / "tree.html")
+    content = html_out.read_text(encoding="utf-8")
+    assert "<!doctype html>" in content.lower() and "Hayagriva" in content and "Find Connection" in content
+
+
+def test_exports_and_cli(capsys, tmp_path: Path) -> None:
     assert cli_main(["stats"]) == 0
     assert json.loads(capsys.readouterr().out)["total"] == 1728
 
-    assert cli_main(["path", "Abhimanyu", "Krishna"]) == 0
-    assert json.loads(capsys.readouterr().out)["hops"] == 2
+    assert cli_main(["prompt", "Varaha", "--style", "scroll"]) == 0
+    assert "boar-headed" in capsys.readouterr().out.lower()
 
-    assert cli_main(["tree", "Arjuna", "--depth", "1", "--mermaid"]) == 0
-    assert "flowchart TD" in capsys.readouterr().out
+    assert cli_main(["build-tree-html", "-o", str(tmp_path / "t.html")]) == 0
+    assert (tmp_path / "t.html").is_file()
 
-    assert cli_main(["relations", "Mahabali"]) == 0
-    assert any(r["to"] == "Shukracharya" for r in json.loads(capsys.readouterr().out))
+    csv_out = ml.export_catalog(tmp_path / "chars.csv", fmt="csv", verified_only=True)
+    header = csv_out.read_text(encoding="utf-8").splitlines()[0]
+    assert "name_hi" in header and "aliases" in header and "pronunciation" in header

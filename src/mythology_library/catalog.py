@@ -1,4 +1,4 @@
-"""Core read-only query, search, cast-resolution & export API (`mythology_library.catalog`)."""
+"""Core read-only query, search, alias-aware cast resolution & export API (`mythology_library.catalog`)."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ _REPO_DATA = Path(__file__).resolve().parents[3] / "pipeline" / "data" / "mythol
 
 @dataclass(frozen=True)
 class CharacterRecord:
-    """Structured character profile including appearance, info, deeds & scriptural status."""
+    """Structured character profile including appearance, info, deeds, aliases & source."""
     name: str
     tradition: str
     archetype: str
@@ -42,6 +42,9 @@ class CharacterRecord:
     source: str = ""
     bio: str = ""
     deeds: tuple[str, ...] = field(default_factory=tuple)
+    name_hi: str = ""
+    aliases: tuple[str, ...] = field(default_factory=tuple)
+    pronunciation: str = ""
 
     @property
     def visual_description(self) -> str:
@@ -67,6 +70,7 @@ class CharacterRecord:
         d["robe"] = list(self.robe)
         d["trim"] = list(self.trim)
         d["deeds"] = list(self.deeds)
+        d["aliases"] = list(self.aliases)
         d["visual_description"] = self.visual_description
         return d
 
@@ -112,6 +116,9 @@ def _load_records() -> tuple[CharacterRecord, ...]:
                 source=str(app.get("source", "")),
                 bio=str(e.get("bio", "")),
                 deeds=tuple(str(x) for x in (e.get("deeds") or ())),
+                name_hi=str(e.get("name_hi", "")),
+                aliases=tuple(str(x) for x in (e.get("aliases") or ())),
+                pronunciation=str(e.get("pronunciation", "")),
             )
         )
     return tuple(out)
@@ -119,14 +126,23 @@ def _load_records() -> tuple[CharacterRecord, ...]:
 
 @lru_cache(maxsize=1)
 def _index_by_name() -> dict[str, CharacterRecord]:
-    return {r.name.lower(): r for r in _load_records()}
+    idx: dict[str, CharacterRecord] = {}
+    for r in _load_records():
+        idx[r.name.lower()] = r
+        if r.name_hi:
+            idx[r.name_hi] = r
+        for al in r.aliases:
+            idx.setdefault(al.lower(), r)
+    return idx
 
 
 def get_character(name: str) -> CharacterRecord | None:
-    """Lookup a character by exact name (case-insensitive)."""
+    """Lookup a character by canonical name, alias, or Devanagari name (case-insensitive)."""
     if not name:
         return None
-    return _index_by_name().get(name.strip().lower())
+    key = name.strip()
+    idx = _index_by_name()
+    return idx.get(key.lower()) or idx.get(key)
 
 
 def list_characters(
@@ -165,7 +181,7 @@ def list_characters(
 
 
 def search_characters(query: str, *, verified_only: bool = False, limit: int = 25) -> list[CharacterRecord]:
-    """Full-text search across name, tradition, role, species, appearance, bio, deeds & source."""
+    """Full-text search across name, aliases, Devanagari, appearance, bio, deeds & source."""
     q = (query or "").strip().lower()
     if not q:
         return list_characters(verified_only=verified_only, limit=limit)
@@ -175,8 +191,8 @@ def search_characters(query: str, *, verified_only: bool = False, limit: int = 2
             continue
         name_l = r.name.lower()
         hay = " ".join((
-            name_l, r.tradition, r.archetype, r.role, r.species,
-            r.attire_desc, r.distinctive_features, r.mount, r.source, r.bio, " ".join(r.deeds),
+            name_l, r.name_hi, " ".join(r.aliases), r.tradition, r.archetype, r.role,
+            r.species, r.attire_desc, r.distinctive_features, r.mount, r.source, r.bio, " ".join(r.deeds),
         )).lower()
         if q in hay:
             score = 0 if name_l == q else (1 if name_l.startswith(q) else (2 if q in name_l else 3))
@@ -186,11 +202,7 @@ def search_characters(query: str, *, verified_only: bool = False, limit: int = 2
 
 
 def resolve_cast(story_title: str, script: str, scene_text: str = "") -> list[CharacterRecord]:
-    """Resolve matching `CharacterRecord[]` for any animated reel script (1 or 2 characters).
-
-    Uses word/bigram token matching directly over the catalog — works standalone
-    without requiring Quixie's `pipeline` package to be installed!
-    """
+    """Resolve matching `CharacterRecord[]` for any English or Hindi animated reel script."""
     idx = _index_by_name()
     scene = scene_text or script
     hits: list[CharacterRecord] = []
@@ -198,7 +210,7 @@ def resolve_cast(story_title: str, script: str, scene_text: str = "") -> list[Ch
     skip = {"haha", "huhu", "lava", "havan"}
 
     def _scan(text: str) -> list[CharacterRecord]:
-        toks = re.findall(r"[A-Za-z]+", text or "")
+        toks = re.findall(r"[A-Za-z]+|[\u0900-\u097f]+", text or "")
         found: list[CharacterRecord] = []
         for i in range(len(toks) - 1):
             bg = f"{toks[i].lower()} {toks[i + 1].lower()}"
@@ -208,9 +220,9 @@ def resolve_cast(story_title: str, script: str, scene_text: str = "") -> list[Ch
                 seen.add(rec.name)
         for raw_t in toks:
             t = raw_t.lower()
-            if t in skip and not raw_t[0].isupper():
+            if t in skip and raw_t[:1].isascii() and not raw_t[0].isupper():
                 continue
-            rec = idx.get(t)
+            rec = idx.get(t) or idx.get(raw_t)
             if rec and rec.name not in seen:
                 found.append(rec)
                 seen.add(rec.name)
@@ -231,6 +243,7 @@ def stats() -> dict[str, Any]:
     by_sp: dict[str, int] = {}
     verified = 0
     with_deeds = 0
+    localized = 0
     for r in recs:
         by_trad[r.tradition] = by_trad.get(r.tradition, 0) + 1
         by_arch[r.archetype] = by_arch.get(r.archetype, 0) + 1
@@ -239,11 +252,14 @@ def stats() -> dict[str, Any]:
             verified += 1
         if r.deeds:
             with_deeds += 1
+        if r.name_hi:
+            localized += 1
     return {
         "total": len(recs),
         "scripture_verified": verified,
         "tradition_default": len(recs) - verified,
         "with_deeds": with_deeds,
+        "with_devanagari": localized,
         "traditions": dict(sorted(by_trad.items())),
         "archetypes": dict(sorted(by_arch.items())),
         "species": dict(sorted(by_sp.items())),
@@ -265,16 +281,20 @@ def export_catalog(out_path: str | Path, *, fmt: str = "json", verified_only: bo
         target.write_text("\n".join(lines) + "\n", encoding="utf-8")
     elif fmt == "csv":
         cols = [
-            "name", "tradition", "archetype", "role", "species", "is_female", "arms",
-            "headgear", "prop", "facial", "expression", "hair_style", "pose", "scale",
-            "verified_iconography", "visual_description", "mount", "source", "bio", "deeds",
+            "name", "name_hi", "aliases", "pronunciation", "tradition", "archetype", "role",
+            "species", "is_female", "arms", "headgear", "prop", "facial", "expression",
+            "hair_style", "pose", "scale", "verified_iconography", "visual_description",
+            "mount", "source", "bio", "deeds",
         ]
         with target.open("w", encoding="utf-8", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=cols)
             w.writeheader()
             for r in recs:
                 row = r.to_dict()
-                w.writerow({k: (" | ".join(row[k]) if k == "deeds" else row.get(k, "")) for k in cols})
+                w.writerow({
+                    k: (" | ".join(row[k]) if k in ("deeds", "aliases") else row.get(k, ""))
+                    for k in cols
+                })
     else:
         raise ValueError(f"Unsupported format {fmt!r}; use 'json', 'jsonl', or 'csv'.")
     return target

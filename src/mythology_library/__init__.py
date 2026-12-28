@@ -20,9 +20,11 @@ from mythology_library.graph import (
     get_relations,
     tree_stats,
 )
+from mythology_library.html_tree import build_tree_html
+from mythology_library.reels import get_episode_bundle, get_prompt
 from mythology_library.renderer import render_character_png
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 __all__ = [
     "CharacterRecord",
     "get_character",
@@ -37,5 +39,8 @@ __all__ = [
     "find_connection",
     "export_tree_mermaid",
     "tree_stats",
+    "get_prompt",
+    "get_episode_bundle",
+    "build_tree_html",
     "__version__",
 ]

@@ -19,6 +19,8 @@ from mythology_library.graph import (
     get_relations,
     tree_stats,
 )
+from mythology_library.html_tree import build_tree_html
+from mythology_library.reels import get_episode_bundle, get_prompt
 from mythology_library.renderer import render_character_png
 
 
@@ -59,6 +61,19 @@ def main(argv: list[str] | None = None) -> int:
     p_path.add_argument("source")
     p_path.add_argument("target")
 
+    p_pr = sub.add_parser("prompt", help="Generate a visual image/video prompt for a character")
+    p_pr.add_argument("name")
+    p_pr.add_argument("--style", default="miniature", choices=("miniature", "cinematic", "scroll", "3d"))
+    p_pr.add_argument("--action", default="")
+
+    p_bd = sub.add_parser("bundle", help="Build a one-call animated reel episode bundle")
+    p_bd.add_argument("--title", required=True)
+    p_bd.add_argument("--script", required=True)
+    p_bd.add_argument("--style", default="scroll", choices=("miniature", "cinematic", "scroll", "3d"))
+
+    p_html = sub.add_parser("build-tree-html", help="Export interactive single-file HTML relationship tree")
+    p_html.add_argument("-o", "--output", default="tree.html")
+
     args = parser.parse_args(argv)
     if args.cmd == "stats":
         print(json.dumps(stats(), indent=2, ensure_ascii=False))
@@ -93,6 +108,16 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.cmd == "path":
         print(json.dumps(find_connection(args.source, args.target), indent=2, ensure_ascii=False))
+        return 0
+    if args.cmd == "prompt":
+        print(get_prompt(args.name, style=args.style, action=args.action))
+        return 0
+    if args.cmd == "bundle":
+        print(json.dumps(get_episode_bundle(args.title, args.script, style=args.style), indent=2, ensure_ascii=False))
+        return 0
+    if args.cmd == "build-tree-html":
+        out = build_tree_html(args.output)
+        print(f"Wrote interactive tree to {out}")
         return 0
     return 1
 
