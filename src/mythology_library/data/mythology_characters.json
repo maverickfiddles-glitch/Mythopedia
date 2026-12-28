@@ -1,8 +1,8 @@
 {
-  "count": 1838,
-  "scripture_verified_count": 138,
+  "count": 1931,
+  "scripture_verified_count": 146,
   "with_deeds_count": 59,
-  "relation_count": 457,
+  "relation_count": 498,
   "characters": [
     {
       "name": "Aghasura",
@@ -81362,6 +81362,4132 @@
       "name_hi": "बाणभट्ट",
       "aliases": [],
       "pronunciation": ""
+    },
+    {
+      "name": "Dhata",
+      "tradition": "Vedas",
+      "archetype": "deity_cosmic",
+      "role": "deity",
+      "species": "human",
+      "is_female": false,
+      "arms": 4,
+      "headgear": "mukut",
+      "prop": "lotus",
+      "facial": "serene",
+      "expression": "serene",
+      "hair_style": "short",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.04,
+      "skin": [
+        236,
+        192,
+        128
+      ],
+      "robe": [
+        238,
+        178,
+        54
+      ],
+      "trim": [
+        248,
+        224,
+        138
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "golden solar silk",
+        "distinctive_features": "one of the Dwadasha Adityas presiding over order and creation",
+        "mount": "",
+        "source": "Rigveda & Mahabharata (Adi Parva)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "धाता",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Vivasvan",
+      "tradition": "Vedas",
+      "archetype": "deity_cosmic",
+      "role": "deity",
+      "species": "human",
+      "is_female": false,
+      "arms": 4,
+      "headgear": "mukut",
+      "prop": "chakra",
+      "facial": "serene",
+      "expression": "serene",
+      "hair_style": "short",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.04,
+      "skin": [
+        242,
+        174,
+        68
+      ],
+      "robe": [
+        228,
+        118,
+        36
+      ],
+      "trim": [
+        252,
+        224,
+        112
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "radiant dawn-gold chariot robes",
+        "distinctive_features": "solar Aditya, father of Yama, Yami, and Vaivasvata Manu",
+        "mount": "",
+        "source": "Rigveda & Bhagavad Gita 4.1"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "विवस्वान",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Dhara",
+      "tradition": "Vedas",
+      "archetype": "deity_cosmic",
+      "role": "deity",
+      "species": "human",
+      "is_female": false,
+      "arms": 2,
+      "headgear": "mukut",
+      "prop": "staff",
+      "facial": "serene",
+      "expression": "serene",
+      "hair_style": "short",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.04,
+      "skin": [
+        198,
+        148,
+        108
+      ],
+      "robe": [
+        128,
+        92,
+        58
+      ],
+      "trim": [
+        228,
+        178,
+        72
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "earth-toned Vedic vestments",
+        "distinctive_features": "one of the Ashta Vasus associated with earth",
+        "mount": "",
+        "source": "Mahabharata (Adi Parva)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "धरा",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Ahas",
+      "tradition": "Vedas",
+      "archetype": "deity_cosmic",
+      "role": "deity",
+      "species": "human",
+      "is_female": false,
+      "arms": 2,
+      "headgear": "mukut",
+      "prop": "lantern",
+      "facial": "serene",
+      "expression": "serene",
+      "hair_style": "short",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.04,
+      "skin": [
+        228,
+        188,
+        134
+      ],
+      "robe": [
+        248,
+        232,
+        184
+      ],
+      "trim": [
+        234,
+        176,
+        56
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "bright daylight ivory silk",
+        "distinctive_features": "one of the Ashta Vasus embodying day",
+        "mount": "",
+        "source": "Mahabharata (Adi Parva)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "अहस्",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Anala",
+      "tradition": "Vedas",
+      "archetype": "deity_cosmic",
+      "role": "deity",
+      "species": "human",
+      "is_female": false,
+      "arms": 2,
+      "headgear": "mukut",
+      "prop": "lantern",
+      "facial": "serene",
+      "expression": "serene",
+      "hair_style": "short",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.04,
+      "skin": [
+        228,
+        124,
+        58
+      ],
+      "robe": [
+        186,
+        52,
+        34
+      ],
+      "trim": [
+        252,
+        208,
+        86
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "flame-crimson Vedic robes",
+        "distinctive_features": "one of the Ashta Vasus embodying sacred fire",
+        "mount": "",
+        "source": "Mahabharata (Adi Parva)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "अनल",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Ekapada",
+      "tradition": "Shiva",
+      "archetype": "deity_cosmic",
+      "role": "deity",
+      "species": "human",
+      "is_female": false,
+      "arms": 2,
+      "headgear": "jata",
+      "prop": "trishul",
+      "facial": "serene",
+      "expression": "serene",
+      "hair_style": "short",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.04,
+      "skin": [
+        174,
+        182,
+        198
+      ],
+      "robe": [
+        206,
+        118,
+        48
+      ],
+      "trim": [
+        246,
+        236,
+        214
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "ascetic ash-marked form",
+        "distinctive_features": "one-footed Vedic-Rudra aspect among the Ekadasha Rudras",
+        "mount": "",
+        "source": "Rigveda & Vishnu Purana"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "एकपाद",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Harana",
+      "tradition": "Shiva",
+      "archetype": "deity_cosmic",
+      "role": "deity",
+      "species": "human",
+      "is_female": false,
+      "arms": 2,
+      "headgear": "jata",
+      "prop": "trishul",
+      "facial": "serene",
+      "expression": "serene",
+      "hair_style": "short",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.04,
+      "skin": [
+        166,
+        174,
+        194
+      ],
+      "robe": [
+        192,
+        92,
+        42
+      ],
+      "trim": [
+        244,
+        226,
+        188
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "ascetic saffron drape",
+        "distinctive_features": "one of the eleven Rudras in Puranic lists",
+        "mount": "",
+        "source": "Matsya Purana"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "हरण",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Ishvara",
+      "tradition": "Shiva",
+      "archetype": "deity_cosmic",
+      "role": "deity",
+      "species": "human",
+      "is_female": false,
+      "arms": 2,
+      "headgear": "jata",
+      "prop": "trishul",
+      "facial": "serene",
+      "expression": "serene",
+      "hair_style": "short",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.04,
+      "skin": [
+        162,
+        176,
+        198
+      ],
+      "robe": [
+        218,
+        122,
+        42
+      ],
+      "trim": [
+        248,
+        238,
+        218
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "tiger-skin and vibhuti",
+        "distinctive_features": "sovereign Rudra aspect symbolizing cosmic lordship",
+        "mount": "",
+        "source": "Shiva Purana"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "ईश्वर",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Balabhadra",
+      "tradition": "Vishnu",
+      "archetype": "royal_monarch",
+      "role": "deity",
+      "species": "human",
+      "is_female": false,
+      "arms": 2,
+      "headgear": "mukut",
+      "prop": "mace",
+      "facial": "serene",
+      "expression": "smile",
+      "hair_style": "short",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.08,
+      "skin": [
+        244,
+        238,
+        226
+      ],
+      "robe": [
+        48,
+        92,
+        158
+      ],
+      "trim": [
+        246,
+        204,
+        82
+      ],
+      "verified_iconography": "scripture_verified",
+      "appearance": {
+        "attire_desc": "deep blue silk vestments of the Puri Jagannatha triad",
+        "distinctive_features": "white-faced elder brother in the sacred Jagannatha triad with plough and mace",
+        "mount": "",
+        "source": "Skanda Purana (Purushottama Kshetra Mahatmya)"
+      },
+      "bio": "Elder brother of Jagannatha and Subhadra worshiped in the Puri temple triad.",
+      "deeds": [
+        "Presides alongside Jagannatha and Subhadra during the annual Ratha Yatra"
+      ],
+      "name_hi": "बलभद्र",
+      "aliases": [
+        "Balarama Puri"
+      ],
+      "pronunciation": "buh-luh-BHUD-ruh"
+    },
+    {
+      "name": "Venkateswara",
+      "tradition": "Vishnu",
+      "archetype": "deity_cosmic",
+      "role": "deity",
+      "species": "human",
+      "is_female": false,
+      "arms": 4,
+      "headgear": "mukut",
+      "prop": "chakra",
+      "facial": "serene",
+      "expression": "serene",
+      "hair_style": "short",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.08,
+      "skin": [
+        58,
+        62,
+        78
+      ],
+      "robe": [
+        242,
+        188,
+        52
+      ],
+      "trim": [
+        186,
+        38,
+        48
+      ],
+      "verified_iconography": "scripture_verified",
+      "appearance": {
+        "attire_desc": "gold-bordered yellow silk with Tirupati white-red namam mark",
+        "distinctive_features": "dark standing form of Vishnu at Tirumala holding conch and chakra with varada mudra",
+        "mount": "",
+        "source": "Varaha Purana & Bhavishya Purana (Venkatachala Mahatmya)"
+      },
+      "bio": "Revered form of Vishnu presiding on the seven hills of Tirumala (Seshachalam).",
+      "deeds": [
+        "Descended in Kali Yuga to grant refuge and grace to devotees at Tirumala"
+      ],
+      "name_hi": "वेंकटेश्वर",
+      "aliases": [
+        "Balaji",
+        "Srinivasa",
+        "Tirupati Balaji"
+      ],
+      "pronunciation": "ven-kuh-TAYSH-wuh-ruh"
+    },
+    {
+      "name": "Khandoba",
+      "tradition": "Shiva",
+      "archetype": "royal_monarch",
+      "role": "deity",
+      "species": "human",
+      "is_female": false,
+      "arms": 2,
+      "headgear": "mukut",
+      "prop": "sword",
+      "facial": "mustache",
+      "expression": "determined",
+      "hair_style": "short",
+      "has_cape": true,
+      "pose": "stand",
+      "scale": 1.08,
+      "skin": [
+        196,
+        138,
+        86
+      ],
+      "robe": [
+        236,
+        186,
+        42
+      ],
+      "trim": [
+        158,
+        34,
+        42
+      ],
+      "verified_iconography": "scripture_verified",
+      "appearance": {
+        "attire_desc": "turmeric-gold (bhandara) warrior garments and royal crown",
+        "distinctive_features": "fierce Deccan form of Shiva as guardian king riding a horse with khanda sword",
+        "mount": "Horse",
+        "source": "Malhari Mahatmya (Brahmanda Purana tradition)"
+      },
+      "bio": "Fierce form of Shiva (Martanda Bhairava) widely revered in Maharashtra and Karnataka.",
+      "deeds": [
+        "Defeated the demon brothers Mani and Malla to protect sages"
+      ],
+      "name_hi": "खंडोबा",
+      "aliases": [
+        "Malhari",
+        "Martanda Bhairava"
+      ],
+      "pronunciation": "khun-DO-baa"
+    },
+    {
+      "name": "Meenakshi",
+      "tradition": "Devi",
+      "archetype": "deity_cosmic",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 2,
+      "headgear": "mukut",
+      "prop": "lotus",
+      "facial": "serene",
+      "expression": "smile",
+      "hair_style": "braid_flowers",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.06,
+      "skin": [
+        108,
+        158,
+        118
+      ],
+      "robe": [
+        42,
+        132,
+        82
+      ],
+      "trim": [
+        248,
+        208,
+        82
+      ],
+      "verified_iconography": "scripture_verified",
+      "appearance": {
+        "attire_desc": "emerald-green Madurai silk saree with temple gold ornaments and parrot",
+        "distinctive_features": "emerald-hued queen goddess of Madurai with fish-shaped eyes",
+        "mount": "",
+        "source": "Tiruvilayadal Puranam & Tamil Sangam-Agama tradition"
+      },
+      "bio": "Warrior princess and patron goddess of Madurai, form of Parvati wedded to Sundareswarar (Shiva).",
+      "deeds": [
+        "Ruled Madurai righteously before meeting Shiva on Mount Kailasa"
+      ],
+      "name_hi": "मीनाक्षी",
+      "aliases": [
+        "Minakshi"
+      ],
+      "pronunciation": "mee-NAAK-shee"
+    },
+    {
+      "name": "Vishalakshi",
+      "tradition": "Devi",
+      "archetype": "deity_cosmic",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 4,
+      "headgear": "mukut",
+      "prop": "lotus",
+      "facial": "serene",
+      "expression": "smile",
+      "hair_style": "long_flowing",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.06,
+      "skin": [
+        228,
+        174,
+        126
+      ],
+      "robe": [
+        184,
+        34,
+        54
+      ],
+      "trim": [
+        248,
+        212,
+        88
+      ],
+      "verified_iconography": "scripture_verified",
+      "appearance": {
+        "attire_desc": "Banarasi crimson-gold silk saree",
+        "distinctive_features": "wide-eyed Shakti Peetha goddess presiding in Kashi",
+        "mount": "",
+        "source": "Skanda Purana (Kashi Khanda)"
+      },
+      "bio": "Presiding Shakti Peetha form of Devi in Varanasi (Kashi).",
+      "deeds": [],
+      "name_hi": "विशालाक्षी",
+      "aliases": [],
+      "pronunciation": "vee-shaa-LAAK-shee"
+    },
+    {
+      "name": "Annapurna",
+      "tradition": "Devi",
+      "archetype": "deity_cosmic",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 2,
+      "headgear": "mukut",
+      "prop": "pot",
+      "facial": "serene",
+      "expression": "smile",
+      "hair_style": "long_flowing",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.06,
+      "skin": [
+        226,
+        172,
+        124
+      ],
+      "robe": [
+        194,
+        46,
+        52
+      ],
+      "trim": [
+        248,
+        208,
+        82
+      ],
+      "verified_iconography": "scripture_verified",
+      "appearance": {
+        "attire_desc": "crimson-saffron silk saree adorned with gold jewelry",
+        "distinctive_features": "compassionate goddess of nourishment holding jeweled bowl and ladle",
+        "mount": "",
+        "source": "Skanda Purana (Kashi Khanda) & Annapurna Stotram"
+      },
+      "bio": "Form of Parvati who nourishes the universe, especially revered in Kashi.",
+      "deeds": [
+        "Offered alms of food to Shiva himself as cosmic reminder of sustenance"
+      ],
+      "name_hi": "अन्नपूर्णा",
+      "aliases": [],
+      "pronunciation": "un-nuh-POOR-naa"
+    },
+    {
+      "name": "Santoshi",
+      "tradition": "Devi",
+      "archetype": "woman_grace",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 2,
+      "headgear": "mukut",
+      "prop": "lotus",
+      "facial": "serene",
+      "expression": "smile",
+      "hair_style": "long_flowing",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.04,
+      "skin": [
+        228,
+        178,
+        134
+      ],
+      "robe": [
+        218,
+        52,
+        68
+      ],
+      "trim": [
+        248,
+        208,
+        84
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "vermilion-and-gold silk saree",
+        "distinctive_features": "goddess of contentment and peace",
+        "mount": "",
+        "source": "20th-century North Indian devotional tradition"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "संतोषी माता",
+      "aliases": [
+        "Santoshi Mata"
+      ],
+      "pronunciation": ""
+    },
+    {
+      "name": "Sheetala",
+      "tradition": "Devi",
+      "archetype": "woman_grace",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 2,
+      "headgear": "mukut",
+      "prop": "pot",
+      "facial": "serene",
+      "expression": "serene",
+      "hair_style": "long_flowing",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.04,
+      "skin": [
+        224,
+        174,
+        132
+      ],
+      "robe": [
+        238,
+        118,
+        42
+      ],
+      "trim": [
+        248,
+        232,
+        198
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "neem-and-saffron drape",
+        "distinctive_features": "cooling goddess holding water pot, neem leaves, and broom",
+        "mount": "Donkey",
+        "source": "Skanda Purana & regional folk tradition"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "शीतला",
+      "aliases": [
+        "Shitala"
+      ],
+      "pronunciation": ""
+    },
+    {
+      "name": "Mariamman",
+      "tradition": "Devi",
+      "archetype": "deity_cosmic",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 4,
+      "headgear": "mukut",
+      "prop": "trishul",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "long_flowing",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.06,
+      "skin": [
+        216,
+        152,
+        98
+      ],
+      "robe": [
+        178,
+        34,
+        46
+      ],
+      "trim": [
+        248,
+        208,
+        76
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "crimson Tamil temple silk with neem garland",
+        "distinctive_features": "fierce-yet-protective South Indian goddess of rain and healing",
+        "mount": "",
+        "source": "South Indian Agama & regional Tamil tradition"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "मारियम्मन",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Niladevi",
+      "tradition": "Devi",
+      "archetype": "woman_grace",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 2,
+      "headgear": "mukut",
+      "prop": "lotus",
+      "facial": "serene",
+      "expression": "smile",
+      "hair_style": "long_flowing",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.04,
+      "skin": [
+        172,
+        146,
+        184
+      ],
+      "robe": [
+        46,
+        62,
+        128
+      ],
+      "trim": [
+        244,
+        206,
+        86
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "indigo-blue silk saree with gold trim",
+        "distinctive_features": "third consort of Vishnu alongside Sri and Bhu in Sri Vaishnava tradition",
+        "mount": "",
+        "source": "Sri Vaishnava Agamas & Divya Prabandham"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "नीलादेवी",
+      "aliases": [
+        "Nila Devi"
+      ],
+      "pronunciation": ""
+    },
+    {
+      "name": "Bahurupa",
+      "tradition": "Devi",
+      "archetype": "deity_cosmic",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 4,
+      "headgear": "mukut",
+      "prop": "trishul",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "long_flowing",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.04,
+      "skin": [
+        208,
+        148,
+        108
+      ],
+      "robe": [
+        158,
+        34,
+        48
+      ],
+      "trim": [
+        242,
+        196,
+        76
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "crimson-ochre Shakta yogini vestments with gold ornaments",
+        "distinctive_features": "attested Yogini from the Chausath (64) Yogini Shakta tradition",
+        "mount": "",
+        "source": "Chausath Yogini roster (Agni/Skanda Purana & temple traditions)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "बहुरूपा",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Varuni",
+      "tradition": "Devi",
+      "archetype": "deity_cosmic",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 4,
+      "headgear": "mukut",
+      "prop": "pot",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "long_flowing",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.04,
+      "skin": [
+        208,
+        148,
+        108
+      ],
+      "robe": [
+        46,
+        98,
+        138
+      ],
+      "trim": [
+        242,
+        196,
+        76
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "crimson-ochre Shakta yogini vestments with gold ornaments",
+        "distinctive_features": "attested Yogini from the Chausath (64) Yogini Shakta tradition",
+        "mount": "",
+        "source": "Chausath Yogini roster (Agni/Skanda Purana & temple traditions)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "वारुणी",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Kshemankari",
+      "tradition": "Devi",
+      "archetype": "deity_cosmic",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 4,
+      "headgear": "mukut",
+      "prop": "lotus",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "long_flowing",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.04,
+      "skin": [
+        208,
+        148,
+        108
+      ],
+      "robe": [
+        176,
+        52,
+        48
+      ],
+      "trim": [
+        242,
+        196,
+        76
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "crimson-ochre Shakta yogini vestments with gold ornaments",
+        "distinctive_features": "attested Yogini from the Chausath (64) Yogini Shakta tradition",
+        "mount": "",
+        "source": "Chausath Yogini roster (Agni/Skanda Purana & temple traditions)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "क्षेमंकरी",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Ranavira",
+      "tradition": "Devi",
+      "archetype": "deity_cosmic",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 4,
+      "headgear": "mukut",
+      "prop": "sword",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "long_flowing",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.04,
+      "skin": [
+        208,
+        148,
+        108
+      ],
+      "robe": [
+        138,
+        28,
+        38
+      ],
+      "trim": [
+        242,
+        196,
+        76
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "crimson-ochre Shakta yogini vestments with gold ornaments",
+        "distinctive_features": "attested Yogini from the Chausath (64) Yogini Shakta tradition",
+        "mount": "",
+        "source": "Chausath Yogini roster (Agni/Skanda Purana & temple traditions)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "रणवीरा",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Vanaramukhi",
+      "tradition": "Devi",
+      "archetype": "deity_cosmic",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 4,
+      "headgear": "mukut",
+      "prop": "mace",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "long_flowing",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.04,
+      "skin": [
+        208,
+        148,
+        108
+      ],
+      "robe": [
+        168,
+        86,
+        38
+      ],
+      "trim": [
+        242,
+        196,
+        76
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "crimson-ochre Shakta yogini vestments with gold ornaments",
+        "distinctive_features": "attested Yogini from the Chausath (64) Yogini Shakta tradition",
+        "mount": "",
+        "source": "Chausath Yogini roster (Agni/Skanda Purana & temple traditions)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "वानरमुखी",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Vaidyarupa",
+      "tradition": "Devi",
+      "archetype": "deity_cosmic",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 4,
+      "headgear": "mukut",
+      "prop": "pot",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "long_flowing",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.04,
+      "skin": [
+        208,
+        148,
+        108
+      ],
+      "robe": [
+        58,
+        124,
+        78
+      ],
+      "trim": [
+        242,
+        196,
+        76
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "crimson-ochre Shakta yogini vestments with gold ornaments",
+        "distinctive_features": "attested Yogini from the Chausath (64) Yogini Shakta tradition",
+        "mount": "",
+        "source": "Chausath Yogini roster (Agni/Skanda Purana & temple traditions)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "वैद्यरूपा",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Charchika",
+      "tradition": "Devi",
+      "archetype": "deity_cosmic",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 4,
+      "headgear": "mukut",
+      "prop": "trishul",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "long_flowing",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.04,
+      "skin": [
+        208,
+        148,
+        108
+      ],
+      "robe": [
+        98,
+        34,
+        46
+      ],
+      "trim": [
+        242,
+        196,
+        76
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "crimson-ochre Shakta yogini vestments with gold ornaments",
+        "distinctive_features": "attested Yogini from the Chausath (64) Yogini Shakta tradition",
+        "mount": "",
+        "source": "Chausath Yogini roster (Agni/Skanda Purana & temple traditions)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "चर्चिका",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Betali",
+      "tradition": "Devi",
+      "archetype": "deity_cosmic",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 4,
+      "headgear": "mukut",
+      "prop": "sword",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "long_flowing",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.04,
+      "skin": [
+        208,
+        148,
+        108
+      ],
+      "robe": [
+        76,
+        32,
+        54
+      ],
+      "trim": [
+        242,
+        196,
+        76
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "crimson-ochre Shakta yogini vestments with gold ornaments",
+        "distinctive_features": "attested Yogini from the Chausath (64) Yogini Shakta tradition",
+        "mount": "",
+        "source": "Chausath Yogini roster (Agni/Skanda Purana & temple traditions)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "बेताली",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Vrishabhanana",
+      "tradition": "Devi",
+      "archetype": "deity_cosmic",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 4,
+      "headgear": "mukut",
+      "prop": "trishul",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "long_flowing",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.04,
+      "skin": [
+        208,
+        148,
+        108
+      ],
+      "robe": [
+        148,
+        42,
+        46
+      ],
+      "trim": [
+        242,
+        196,
+        76
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "crimson-ochre Shakta yogini vestments with gold ornaments",
+        "distinctive_features": "attested Yogini from the Chausath (64) Yogini Shakta tradition",
+        "mount": "",
+        "source": "Chausath Yogini roster (Agni/Skanda Purana & temple traditions)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "वृषभानना",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Jwala Kamini",
+      "tradition": "Devi",
+      "archetype": "deity_cosmic",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 4,
+      "headgear": "mukut",
+      "prop": "lantern",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "long_flowing",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.04,
+      "skin": [
+        208,
+        148,
+        108
+      ],
+      "robe": [
+        198,
+        68,
+        34
+      ],
+      "trim": [
+        242,
+        196,
+        76
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "crimson-ochre Shakta yogini vestments with gold ornaments",
+        "distinctive_features": "attested Yogini from the Chausath (64) Yogini Shakta tradition",
+        "mount": "",
+        "source": "Chausath Yogini roster (Agni/Skanda Purana & temple traditions)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "ज्वाला कामिनी",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Ghatavaraha",
+      "tradition": "Devi",
+      "archetype": "deity_cosmic",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 4,
+      "headgear": "mukut",
+      "prop": "pot",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "long_flowing",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.04,
+      "skin": [
+        208,
+        148,
+        108
+      ],
+      "robe": [
+        132,
+        68,
+        48
+      ],
+      "trim": [
+        242,
+        196,
+        76
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "crimson-ochre Shakta yogini vestments with gold ornaments",
+        "distinctive_features": "attested Yogini from the Chausath (64) Yogini Shakta tradition",
+        "mount": "",
+        "source": "Chausath Yogini roster (Agni/Skanda Purana & temple traditions)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "घटवराह",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Karakali",
+      "tradition": "Devi",
+      "archetype": "deity_cosmic",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 4,
+      "headgear": "mukut",
+      "prop": "sword",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "long_flowing",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.04,
+      "skin": [
+        208,
+        148,
+        108
+      ],
+      "robe": [
+        64,
+        34,
+        48
+      ],
+      "trim": [
+        242,
+        196,
+        76
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "crimson-ochre Shakta yogini vestments with gold ornaments",
+        "distinctive_features": "attested Yogini from the Chausath (64) Yogini Shakta tradition",
+        "mount": "",
+        "source": "Chausath Yogini roster (Agni/Skanda Purana & temple traditions)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "कराकाली",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Birupa",
+      "tradition": "Devi",
+      "archetype": "deity_cosmic",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 4,
+      "headgear": "mukut",
+      "prop": "trishul",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "long_flowing",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.04,
+      "skin": [
+        208,
+        148,
+        108
+      ],
+      "robe": [
+        112,
+        38,
+        52
+      ],
+      "trim": [
+        242,
+        196,
+        76
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "crimson-ochre Shakta yogini vestments with gold ornaments",
+        "distinctive_features": "attested Yogini from the Chausath (64) Yogini Shakta tradition",
+        "mount": "",
+        "source": "Chausath Yogini roster (Agni/Skanda Purana & temple traditions)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "विरूपा",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Kauveri",
+      "tradition": "Devi",
+      "archetype": "deity_cosmic",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 4,
+      "headgear": "mukut",
+      "prop": "pot",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "long_flowing",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.04,
+      "skin": [
+        208,
+        148,
+        108
+      ],
+      "robe": [
+        168,
+        122,
+        42
+      ],
+      "trim": [
+        242,
+        196,
+        76
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "crimson-ochre Shakta yogini vestments with gold ornaments",
+        "distinctive_features": "attested Yogini from the Chausath (64) Yogini Shakta tradition",
+        "mount": "",
+        "source": "Chausath Yogini roster (Agni/Skanda Purana & temple traditions)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "कौवेरी",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Bhaluka",
+      "tradition": "Devi",
+      "archetype": "deity_cosmic",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 4,
+      "headgear": "mukut",
+      "prop": "mace",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "long_flowing",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.04,
+      "skin": [
+        208,
+        148,
+        108
+      ],
+      "robe": [
+        108,
+        68,
+        46
+      ],
+      "trim": [
+        242,
+        196,
+        76
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "crimson-ochre Shakta yogini vestments with gold ornaments",
+        "distinctive_features": "attested Yogini from the Chausath (64) Yogini Shakta tradition",
+        "mount": "",
+        "source": "Chausath Yogini roster (Agni/Skanda Purana & temple traditions)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "भालुका",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Biraja",
+      "tradition": "Devi",
+      "archetype": "deity_cosmic",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 4,
+      "headgear": "mukut",
+      "prop": "chakra",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "long_flowing",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.04,
+      "skin": [
+        208,
+        148,
+        108
+      ],
+      "robe": [
+        184,
+        38,
+        54
+      ],
+      "trim": [
+        242,
+        196,
+        76
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "crimson-ochre Shakta yogini vestments with gold ornaments",
+        "distinctive_features": "attested Yogini from the Chausath (64) Yogini Shakta tradition",
+        "mount": "",
+        "source": "Chausath Yogini roster (Agni/Skanda Purana & temple traditions)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "बिरजा",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Karkari",
+      "tradition": "Devi",
+      "archetype": "deity_cosmic",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 4,
+      "headgear": "mukut",
+      "prop": "pot",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "long_flowing",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.04,
+      "skin": [
+        208,
+        148,
+        108
+      ],
+      "robe": [
+        146,
+        58,
+        42
+      ],
+      "trim": [
+        242,
+        196,
+        76
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "crimson-ochre Shakta yogini vestments with gold ornaments",
+        "distinctive_features": "attested Yogini from the Chausath (64) Yogini Shakta tradition",
+        "mount": "",
+        "source": "Chausath Yogini roster (Agni/Skanda Purana & temple traditions)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "कर्करी",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Vinayaki",
+      "tradition": "Devi",
+      "archetype": "deity_cosmic",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 4,
+      "headgear": "mukut",
+      "prop": "lotus",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "long_flowing",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.04,
+      "skin": [
+        208,
+        148,
+        108
+      ],
+      "robe": [
+        186,
+        86,
+        46
+      ],
+      "trim": [
+        242,
+        196,
+        76
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "crimson-ochre Shakta yogini vestments with gold ornaments",
+        "distinctive_features": "attested Yogini from the Chausath (64) Yogini Shakta tradition",
+        "mount": "",
+        "source": "Chausath Yogini roster (Agni/Skanda Purana & temple traditions)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "विनायकी",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Virakumari",
+      "tradition": "Devi",
+      "archetype": "deity_cosmic",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 4,
+      "headgear": "mukut",
+      "prop": "sword",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "long_flowing",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.04,
+      "skin": [
+        208,
+        148,
+        108
+      ],
+      "robe": [
+        158,
+        34,
+        44
+      ],
+      "trim": [
+        242,
+        196,
+        76
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "crimson-ochre Shakta yogini vestments with gold ornaments",
+        "distinctive_features": "attested Yogini from the Chausath (64) Yogini Shakta tradition",
+        "mount": "",
+        "source": "Chausath Yogini roster (Agni/Skanda Purana & temple traditions)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "वीरकुमारी",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Kamyani",
+      "tradition": "Devi",
+      "archetype": "deity_cosmic",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 4,
+      "headgear": "mukut",
+      "prop": "lotus",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "long_flowing",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.04,
+      "skin": [
+        208,
+        148,
+        108
+      ],
+      "robe": [
+        192,
+        54,
+        74
+      ],
+      "trim": [
+        242,
+        196,
+        76
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "crimson-ochre Shakta yogini vestments with gold ornaments",
+        "distinctive_features": "attested Yogini from the Chausath (64) Yogini Shakta tradition",
+        "mount": "",
+        "source": "Chausath Yogini roster (Agni/Skanda Purana & temple traditions)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "काम्यानी",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Ghatabari",
+      "tradition": "Devi",
+      "archetype": "deity_cosmic",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 4,
+      "headgear": "mukut",
+      "prop": "pot",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "long_flowing",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.04,
+      "skin": [
+        208,
+        148,
+        108
+      ],
+      "robe": [
+        122,
+        72,
+        48
+      ],
+      "trim": [
+        242,
+        196,
+        76
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "crimson-ochre Shakta yogini vestments with gold ornaments",
+        "distinctive_features": "attested Yogini from the Chausath (64) Yogini Shakta tradition",
+        "mount": "",
+        "source": "Chausath Yogini roster (Agni/Skanda Purana & temple traditions)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "घटबारी",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Stuti",
+      "tradition": "Devi",
+      "archetype": "deity_cosmic",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 4,
+      "headgear": "mukut",
+      "prop": "veena",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "long_flowing",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.04,
+      "skin": [
+        208,
+        148,
+        108
+      ],
+      "robe": [
+        218,
+        142,
+        54
+      ],
+      "trim": [
+        242,
+        196,
+        76
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "crimson-ochre Shakta yogini vestments with gold ornaments",
+        "distinctive_features": "attested Yogini from the Chausath (64) Yogini Shakta tradition",
+        "mount": "",
+        "source": "Chausath Yogini roster (Agni/Skanda Purana & temple traditions)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "स्तुति",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Narayani",
+      "tradition": "Devi",
+      "archetype": "deity_cosmic",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 4,
+      "headgear": "mukut",
+      "prop": "chakra",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "long_flowing",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.04,
+      "skin": [
+        208,
+        148,
+        108
+      ],
+      "robe": [
+        176,
+        36,
+        48
+      ],
+      "trim": [
+        242,
+        196,
+        76
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "crimson-ochre Shakta yogini vestments with gold ornaments",
+        "distinctive_features": "attested Yogini from the Chausath (64) Yogini Shakta tradition",
+        "mount": "",
+        "source": "Chausath Yogini roster (Agni/Skanda Purana & temple traditions)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "नारायणी",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Samudri",
+      "tradition": "Devi",
+      "archetype": "deity_cosmic",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 4,
+      "headgear": "mukut",
+      "prop": "conch",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "long_flowing",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.04,
+      "skin": [
+        208,
+        148,
+        108
+      ],
+      "robe": [
+        42,
+        108,
+        146
+      ],
+      "trim": [
+        242,
+        196,
+        76
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "crimson-ochre Shakta yogini vestments with gold ornaments",
+        "distinctive_features": "attested Yogini from the Chausath (64) Yogini Shakta tradition",
+        "mount": "",
+        "source": "Chausath Yogini roster (Agni/Skanda Purana & temple traditions)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "समुद्री",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Jwala Mukhi",
+      "tradition": "Devi",
+      "archetype": "deity_cosmic",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 4,
+      "headgear": "mukut",
+      "prop": "lantern",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "long_flowing",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.04,
+      "skin": [
+        208,
+        148,
+        108
+      ],
+      "robe": [
+        204,
+        62,
+        32
+      ],
+      "trim": [
+        242,
+        196,
+        76
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "crimson-ochre Shakta yogini vestments with gold ornaments",
+        "distinctive_features": "attested Yogini from the Chausath (64) Yogini Shakta tradition",
+        "mount": "",
+        "source": "Chausath Yogini roster (Agni/Skanda Purana & temple traditions)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "ज्वालामुखी",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Agneyi",
+      "tradition": "Devi",
+      "archetype": "deity_cosmic",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 4,
+      "headgear": "mukut",
+      "prop": "lantern",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "long_flowing",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.04,
+      "skin": [
+        208,
+        148,
+        108
+      ],
+      "robe": [
+        196,
+        58,
+        34
+      ],
+      "trim": [
+        242,
+        196,
+        76
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "crimson-ochre Shakta yogini vestments with gold ornaments",
+        "distinctive_features": "attested Yogini from the Chausath (64) Yogini Shakta tradition",
+        "mount": "",
+        "source": "Chausath Yogini roster (Agni/Skanda Purana & temple traditions)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "आग्नेयी",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Chandrakanti",
+      "tradition": "Devi",
+      "archetype": "deity_cosmic",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 4,
+      "headgear": "mukut",
+      "prop": "lotus",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "long_flowing",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.04,
+      "skin": [
+        208,
+        148,
+        108
+      ],
+      "robe": [
+        218,
+        224,
+        238
+      ],
+      "trim": [
+        242,
+        196,
+        76
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "crimson-ochre Shakta yogini vestments with gold ornaments",
+        "distinctive_features": "attested Yogini from the Chausath (64) Yogini Shakta tradition",
+        "mount": "",
+        "source": "Chausath Yogini roster (Agni/Skanda Purana & temple traditions)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "चंद्रकांति",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Vayuvega",
+      "tradition": "Devi",
+      "archetype": "deity_cosmic",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 4,
+      "headgear": "mukut",
+      "prop": "sword",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "long_flowing",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.04,
+      "skin": [
+        208,
+        148,
+        108
+      ],
+      "robe": [
+        68,
+        124,
+        138
+      ],
+      "trim": [
+        242,
+        196,
+        76
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "crimson-ochre Shakta yogini vestments with gold ornaments",
+        "distinctive_features": "attested Yogini from the Chausath (64) Yogini Shakta tradition",
+        "mount": "",
+        "source": "Chausath Yogini roster (Agni/Skanda Purana & temple traditions)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "वायुवेगा",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Murati",
+      "tradition": "Devi",
+      "archetype": "deity_cosmic",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 4,
+      "headgear": "mukut",
+      "prop": "trishul",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "long_flowing",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.04,
+      "skin": [
+        208,
+        148,
+        108
+      ],
+      "robe": [
+        142,
+        42,
+        48
+      ],
+      "trim": [
+        242,
+        196,
+        76
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "crimson-ochre Shakta yogini vestments with gold ornaments",
+        "distinctive_features": "attested Yogini from the Chausath (64) Yogini Shakta tradition",
+        "mount": "",
+        "source": "Chausath Yogini roster (Agni/Skanda Purana & temple traditions)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "मुरती",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Sarvamangala",
+      "tradition": "Devi",
+      "archetype": "deity_cosmic",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 4,
+      "headgear": "mukut",
+      "prop": "lotus",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "long_flowing",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.04,
+      "skin": [
+        208,
+        148,
+        108
+      ],
+      "robe": [
+        188,
+        38,
+        54
+      ],
+      "trim": [
+        242,
+        196,
+        76
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "crimson-ochre Shakta yogini vestments with gold ornaments",
+        "distinctive_features": "attested Yogini from the Chausath (64) Yogini Shakta tradition",
+        "mount": "",
+        "source": "Chausath Yogini roster (Agni/Skanda Purana & temple traditions)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "सर्वमंगला",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Suryaputri",
+      "tradition": "Devi",
+      "archetype": "deity_cosmic",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 4,
+      "headgear": "mukut",
+      "prop": "chakra",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "long_flowing",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.04,
+      "skin": [
+        208,
+        148,
+        108
+      ],
+      "robe": [
+        218,
+        122,
+        38
+      ],
+      "trim": [
+        242,
+        196,
+        76
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "crimson-ochre Shakta yogini vestments with gold ornaments",
+        "distinctive_features": "attested Yogini from the Chausath (64) Yogini Shakta tradition",
+        "mount": "",
+        "source": "Chausath Yogini roster (Agni/Skanda Purana & temple traditions)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "सूर्यपुत्री",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Vayuvina",
+      "tradition": "Devi",
+      "archetype": "deity_cosmic",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 4,
+      "headgear": "mukut",
+      "prop": "veena",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "long_flowing",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.04,
+      "skin": [
+        208,
+        148,
+        108
+      ],
+      "robe": [
+        62,
+        118,
+        142
+      ],
+      "trim": [
+        242,
+        196,
+        76
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "crimson-ochre Shakta yogini vestments with gold ornaments",
+        "distinctive_features": "attested Yogini from the Chausath (64) Yogini Shakta tradition",
+        "mount": "",
+        "source": "Chausath Yogini roster (Agni/Skanda Purana & temple traditions)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "वायुवीणा",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Sharayu",
+      "tradition": "Puranas",
+      "archetype": "woman_grace",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 2,
+      "headgear": "veil",
+      "prop": "pot",
+      "facial": "serene",
+      "expression": "serene",
+      "hair_style": "long_flowing",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.02,
+      "skin": [
+        218,
+        178,
+        142
+      ],
+      "robe": [
+        58,
+        128,
+        154
+      ],
+      "trim": [
+        244,
+        212,
+        102
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "flowing river-silk saree carrying a sacred kalasha",
+        "distinctive_features": "personified sacred river goddess Sharayu",
+        "mount": "",
+        "source": "Valmiki Ramayana & Padma Purana"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "सरयू",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Tapi",
+      "tradition": "Puranas",
+      "archetype": "woman_grace",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 2,
+      "headgear": "veil",
+      "prop": "pot",
+      "facial": "serene",
+      "expression": "serene",
+      "hair_style": "long_flowing",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.02,
+      "skin": [
+        218,
+        178,
+        142
+      ],
+      "robe": [
+        46,
+        108,
+        142
+      ],
+      "trim": [
+        244,
+        212,
+        102
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "flowing river-silk saree carrying a sacred kalasha",
+        "distinctive_features": "personified sacred river goddess Tapi",
+        "mount": "",
+        "source": "Mahabharata & Kurma Purana"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "तापी",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Mahi",
+      "tradition": "Puranas",
+      "archetype": "woman_grace",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 2,
+      "headgear": "veil",
+      "prop": "pot",
+      "facial": "serene",
+      "expression": "serene",
+      "hair_style": "long_flowing",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.02,
+      "skin": [
+        218,
+        178,
+        142
+      ],
+      "robe": [
+        62,
+        132,
+        148
+      ],
+      "trim": [
+        244,
+        212,
+        102
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "flowing river-silk saree carrying a sacred kalasha",
+        "distinctive_features": "personified sacred river goddess Mahi",
+        "mount": "",
+        "source": "Skanda Purana"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "माही",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Brahmaputra",
+      "tradition": "Puranas",
+      "archetype": "woman_grace",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 2,
+      "headgear": "veil",
+      "prop": "pot",
+      "facial": "serene",
+      "expression": "serene",
+      "hair_style": "long_flowing",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.02,
+      "skin": [
+        218,
+        178,
+        142
+      ],
+      "robe": [
+        52,
+        98,
+        146
+      ],
+      "trim": [
+        244,
+        212,
+        102
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "flowing river-silk saree carrying a sacred kalasha",
+        "distinctive_features": "personified sacred river goddess Brahmaputra",
+        "mount": "",
+        "source": "Kalika Purana"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "ब्रह्मपुत्र",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Alaknanda",
+      "tradition": "Puranas",
+      "archetype": "woman_grace",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 2,
+      "headgear": "veil",
+      "prop": "pot",
+      "facial": "serene",
+      "expression": "serene",
+      "hair_style": "long_flowing",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.02,
+      "skin": [
+        218,
+        178,
+        142
+      ],
+      "robe": [
+        72,
+        146,
+        178
+      ],
+      "trim": [
+        244,
+        212,
+        102
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "flowing river-silk saree carrying a sacred kalasha",
+        "distinctive_features": "personified sacred river goddess Alaknanda",
+        "mount": "",
+        "source": "Skanda Purana (Kedara Khanda)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "अलकनंदा",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Bhagirathi",
+      "tradition": "Puranas",
+      "archetype": "woman_grace",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 2,
+      "headgear": "veil",
+      "prop": "pot",
+      "facial": "serene",
+      "expression": "serene",
+      "hair_style": "long_flowing",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.02,
+      "skin": [
+        218,
+        178,
+        142
+      ],
+      "robe": [
+        68,
+        142,
+        174
+      ],
+      "trim": [
+        244,
+        212,
+        102
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "flowing river-silk saree carrying a sacred kalasha",
+        "distinctive_features": "personified sacred river goddess Bhagirathi",
+        "mount": "",
+        "source": "Mahabharata & Ramayana"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "भागीरथी",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Kshipra",
+      "tradition": "Puranas",
+      "archetype": "woman_grace",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 2,
+      "headgear": "veil",
+      "prop": "pot",
+      "facial": "serene",
+      "expression": "serene",
+      "hair_style": "long_flowing",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.02,
+      "skin": [
+        218,
+        178,
+        142
+      ],
+      "robe": [
+        58,
+        122,
+        158
+      ],
+      "trim": [
+        244,
+        212,
+        102
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "flowing river-silk saree carrying a sacred kalasha",
+        "distinctive_features": "personified sacred river goddess Kshipra",
+        "mount": "",
+        "source": "Skanda Purana (Avanti Khanda)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "क्षिप्रा",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Sabarmati",
+      "tradition": "Puranas",
+      "archetype": "woman_grace",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 2,
+      "headgear": "veil",
+      "prop": "pot",
+      "facial": "serene",
+      "expression": "serene",
+      "hair_style": "long_flowing",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.02,
+      "skin": [
+        218,
+        178,
+        142
+      ],
+      "robe": [
+        64,
+        134,
+        152
+      ],
+      "trim": [
+        244,
+        212,
+        102
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "flowing river-silk saree carrying a sacred kalasha",
+        "distinctive_features": "personified sacred river goddess Sabarmati",
+        "mount": "",
+        "source": "Padma Purana"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "साबरमती",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Jambha",
+      "tradition": "Asura",
+      "archetype": "asura_giant",
+      "role": "demon_king",
+      "species": "human",
+      "is_female": false,
+      "arms": 2,
+      "headgear": "horns",
+      "prop": "mace",
+      "facial": "fierce",
+      "expression": "roar",
+      "hair_style": "short",
+      "has_cape": true,
+      "pose": "stand",
+      "scale": 1.12,
+      "skin": [
+        106,
+        68,
+        76
+      ],
+      "robe": [
+        52,
+        26,
+        36
+      ],
+      "trim": [
+        218,
+        156,
+        54
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "dark obsidian-and-bronze war armor",
+        "distinctive_features": "Danava king defeated by Indra in Puranic battles",
+        "mount": "",
+        "source": "Bhagavata Purana & Harivamsa"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "जंभ",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Arbuda",
+      "tradition": "Asura",
+      "archetype": "asura_giant",
+      "role": "demon_king",
+      "species": "human",
+      "is_female": false,
+      "arms": 2,
+      "headgear": "horns",
+      "prop": "mace",
+      "facial": "fierce",
+      "expression": "roar",
+      "hair_style": "short",
+      "has_cape": true,
+      "pose": "stand",
+      "scale": 1.12,
+      "skin": [
+        106,
+        68,
+        76
+      ],
+      "robe": [
+        52,
+        26,
+        36
+      ],
+      "trim": [
+        218,
+        156,
+        54
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "dark obsidian-and-bronze war armor",
+        "distinctive_features": "Rigvedic serpent-asura struck down by Indra",
+        "mount": "",
+        "source": "Rigveda"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "अर्बुद",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Taraka",
+      "tradition": "Asura",
+      "archetype": "asura_giant",
+      "role": "demon_king",
+      "species": "human",
+      "is_female": false,
+      "arms": 2,
+      "headgear": "horns",
+      "prop": "sword",
+      "facial": "fierce",
+      "expression": "roar",
+      "hair_style": "short",
+      "has_cape": true,
+      "pose": "stand",
+      "scale": 1.12,
+      "skin": [
+        106,
+        68,
+        76
+      ],
+      "robe": [
+        52,
+        26,
+        36
+      ],
+      "trim": [
+        218,
+        156,
+        54
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "dark obsidian-and-bronze war armor",
+        "distinctive_features": "eldest of the three Tripurasura brothers",
+        "mount": "",
+        "source": "Shiva Purana & Matsya Purana"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "तारक",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Mayavi",
+      "tradition": "Asura",
+      "archetype": "asura_giant",
+      "role": "demon_king",
+      "species": "human",
+      "is_female": false,
+      "arms": 2,
+      "headgear": "horns",
+      "prop": "mace",
+      "facial": "fierce",
+      "expression": "roar",
+      "hair_style": "short",
+      "has_cape": true,
+      "pose": "stand",
+      "scale": 1.12,
+      "skin": [
+        106,
+        68,
+        76
+      ],
+      "robe": [
+        52,
+        26,
+        36
+      ],
+      "trim": [
+        218,
+        156,
+        54
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "dark obsidian-and-bronze war armor",
+        "distinctive_features": "son of Maya slain by Vali in the cave duel",
+        "mount": "",
+        "source": "Valmiki Ramayana (Kishkindha Kanda)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "मायावी",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Dundubhi",
+      "tradition": "Asura",
+      "archetype": "asura_giant",
+      "role": "demon_king",
+      "species": "human",
+      "is_female": false,
+      "arms": 2,
+      "headgear": "horns",
+      "prop": "mace",
+      "facial": "fierce",
+      "expression": "roar",
+      "hair_style": "short",
+      "has_cape": true,
+      "pose": "stand",
+      "scale": 1.12,
+      "skin": [
+        106,
+        68,
+        76
+      ],
+      "robe": [
+        52,
+        26,
+        36
+      ],
+      "trim": [
+        218,
+        156,
+        54
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "dark obsidian-and-bronze war armor",
+        "distinctive_features": "colossal buffalo-formed asura slain by Vali",
+        "mount": "",
+        "source": "Valmiki Ramayana (Kishkindha Kanda)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "दुंदुभि",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Dantavaktra",
+      "tradition": "Mahabharata",
+      "archetype": "asura_giant",
+      "role": "demon_king",
+      "species": "human",
+      "is_female": false,
+      "arms": 2,
+      "headgear": "horns",
+      "prop": "mace",
+      "facial": "fierce",
+      "expression": "roar",
+      "hair_style": "short",
+      "has_cape": true,
+      "pose": "stand",
+      "scale": 1.12,
+      "skin": [
+        106,
+        68,
+        76
+      ],
+      "robe": [
+        52,
+        26,
+        36
+      ],
+      "trim": [
+        218,
+        156,
+        54
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "dark obsidian-and-bronze war armor",
+        "distinctive_features": "king of Karusha and ally of Shishupala defeated by Krishna",
+        "mount": "",
+        "source": "Bhagavata Purana (Skandha 10)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "दंतवक्त्र",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Vajramushti",
+      "tradition": "Ramayana",
+      "archetype": "asura_giant",
+      "role": "demon_king",
+      "species": "human",
+      "is_female": false,
+      "arms": 2,
+      "headgear": "horns",
+      "prop": "mace",
+      "facial": "fierce",
+      "expression": "roar",
+      "hair_style": "short",
+      "has_cape": true,
+      "pose": "stand",
+      "scale": 1.12,
+      "skin": [
+        106,
+        68,
+        76
+      ],
+      "robe": [
+        52,
+        26,
+        36
+      ],
+      "trim": [
+        218,
+        156,
+        54
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "dark obsidian-and-bronze war armor",
+        "distinctive_features": "fierce Rakshasa general of Lanka slain by Sugriva",
+        "mount": "",
+        "source": "Valmiki Ramayana (Yuddha Kanda)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "वज्रमुष्टि",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Akshakumara",
+      "tradition": "Ramayana",
+      "archetype": "asura_giant",
+      "role": "demon_king",
+      "species": "human",
+      "is_female": false,
+      "arms": 2,
+      "headgear": "horns",
+      "prop": "sword",
+      "facial": "fierce",
+      "expression": "roar",
+      "hair_style": "short",
+      "has_cape": true,
+      "pose": "stand",
+      "scale": 1.12,
+      "skin": [
+        106,
+        68,
+        76
+      ],
+      "robe": [
+        52,
+        26,
+        36
+      ],
+      "trim": [
+        218,
+        156,
+        54
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "dark obsidian-and-bronze war armor",
+        "distinctive_features": "young warrior son of Ravana slain by Hanuman in Ashoka Vatika",
+        "mount": "",
+        "source": "Valmiki Ramayana (Sundara Kanda)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "अक्षकुमार",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Yajnakopa",
+      "tradition": "Ramayana",
+      "archetype": "asura_giant",
+      "role": "demon_king",
+      "species": "human",
+      "is_female": false,
+      "arms": 2,
+      "headgear": "horns",
+      "prop": "mace",
+      "facial": "fierce",
+      "expression": "roar",
+      "hair_style": "short",
+      "has_cape": true,
+      "pose": "stand",
+      "scale": 1.12,
+      "skin": [
+        106,
+        68,
+        76
+      ],
+      "robe": [
+        52,
+        26,
+        36
+      ],
+      "trim": [
+        218,
+        156,
+        54
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "dark obsidian-and-bronze war armor",
+        "distinctive_features": "Rakshasa warrior in Ravana's host",
+        "mount": "",
+        "source": "Valmiki Ramayana (Yuddha Kanda)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "यज्ञकोप",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Suparshva",
+      "tradition": "Ramayana",
+      "archetype": "asura_giant",
+      "role": "demon_king",
+      "species": "human",
+      "is_female": false,
+      "arms": 2,
+      "headgear": "horns",
+      "prop": "sword",
+      "facial": "fierce",
+      "expression": "roar",
+      "hair_style": "short",
+      "has_cape": true,
+      "pose": "stand",
+      "scale": 1.12,
+      "skin": [
+        106,
+        68,
+        76
+      ],
+      "robe": [
+        52,
+        26,
+        36
+      ],
+      "trim": [
+        218,
+        156,
+        54
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "dark obsidian-and-bronze war armor",
+        "distinctive_features": "counselor of Ravana urging restraint in Yuddha Kanda",
+        "mount": "",
+        "source": "Valmiki Ramayana (Yuddha Kanda)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "सुपार्श्व",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Panasa",
+      "tradition": "Ramayana",
+      "archetype": "royal_monarch",
+      "role": "hero",
+      "species": "human",
+      "is_female": false,
+      "arms": 2,
+      "headgear": "vanara",
+      "prop": "mace",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "short",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.08,
+      "skin": [
+        206,
+        126,
+        56
+      ],
+      "robe": [
+        164,
+        58,
+        38
+      ],
+      "trim": [
+        244,
+        198,
+        74
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "saffron-and-bronze Vanara battle loincloth with golden armlets",
+        "distinctive_features": "mighty Vanara general commanding legions of Kishkindha",
+        "mount": "",
+        "source": "Valmiki Ramayana (Kishkindha & Yuddha Kandas)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "पनस",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Satabali",
+      "tradition": "Ramayana",
+      "archetype": "royal_monarch",
+      "role": "hero",
+      "species": "human",
+      "is_female": false,
+      "arms": 2,
+      "headgear": "vanara",
+      "prop": "mace",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "short",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.06,
+      "skin": [
+        198,
+        122,
+        58
+      ],
+      "robe": [
+        148,
+        68,
+        38
+      ],
+      "trim": [
+        244,
+        198,
+        74
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "saffron-and-bronze Vanara battle loincloth with golden armlets",
+        "distinctive_features": "Vanara commander sent north in the search for Sita",
+        "mount": "",
+        "source": "Valmiki Ramayana (Kishkindha & Yuddha Kandas)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "शतबली",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Dhumra",
+      "tradition": "Ramayana",
+      "archetype": "royal_monarch",
+      "role": "hero",
+      "species": "human",
+      "is_female": false,
+      "arms": 2,
+      "headgear": "vanara",
+      "prop": "mace",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "short",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.1,
+      "skin": [
+        132,
+        108,
+        92
+      ],
+      "robe": [
+        116,
+        48,
+        38
+      ],
+      "trim": [
+        244,
+        198,
+        74
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "saffron-and-bronze Vanara battle loincloth with golden armlets",
+        "distinctive_features": "veteran Riksha (bear) commander, brother of Jambavan",
+        "mount": "",
+        "source": "Valmiki Ramayana (Kishkindha & Yuddha Kandas)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "धूम्र",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Gaja",
+      "tradition": "Ramayana",
+      "archetype": "royal_monarch",
+      "role": "hero",
+      "species": "human",
+      "is_female": false,
+      "arms": 2,
+      "headgear": "vanara",
+      "prop": "mace",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "short",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.1,
+      "skin": [
+        186,
+        118,
+        56
+      ],
+      "robe": [
+        154,
+        62,
+        42
+      ],
+      "trim": [
+        244,
+        198,
+        74
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "saffron-and-bronze Vanara battle loincloth with golden armlets",
+        "distinctive_features": "elephant-strong Vanara hero of the Rama Setu army",
+        "mount": "",
+        "source": "Valmiki Ramayana (Kishkindha & Yuddha Kandas)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "गज",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Vinata Vanara",
+      "tradition": "Ramayana",
+      "archetype": "royal_monarch",
+      "role": "hero",
+      "species": "human",
+      "is_female": false,
+      "arms": 2,
+      "headgear": "vanara",
+      "prop": "staff",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "short",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.05,
+      "skin": [
+        208,
+        134,
+        64
+      ],
+      "robe": [
+        176,
+        76,
+        38
+      ],
+      "trim": [
+        244,
+        198,
+        74
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "saffron-and-bronze Vanara battle loincloth with golden armlets",
+        "distinctive_features": "swift Vanara scout sent east by Sugriva",
+        "mount": "",
+        "source": "Valmiki Ramayana (Kishkindha & Yuddha Kandas)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "विनत",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Sharabha Vanara",
+      "tradition": "Ramayana",
+      "archetype": "royal_monarch",
+      "role": "hero",
+      "species": "human",
+      "is_female": false,
+      "arms": 2,
+      "headgear": "vanara",
+      "prop": "mace",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "short",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.08,
+      "skin": [
+        192,
+        116,
+        52
+      ],
+      "robe": [
+        142,
+        46,
+        36
+      ],
+      "trim": [
+        244,
+        198,
+        74
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "saffron-and-bronze Vanara battle loincloth with golden armlets",
+        "distinctive_features": "fierce Vanara general fighting in Lanka",
+        "mount": "",
+        "source": "Valmiki Ramayana (Kishkindha & Yuddha Kandas)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "शरभ",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Kumuda Vanara",
+      "tradition": "Ramayana",
+      "archetype": "royal_monarch",
+      "role": "hero",
+      "species": "human",
+      "is_female": false,
+      "arms": 2,
+      "headgear": "vanara",
+      "prop": "mace",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "short",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.06,
+      "skin": [
+        202,
+        128,
+        62
+      ],
+      "robe": [
+        168,
+        72,
+        44
+      ],
+      "trim": [
+        244,
+        198,
+        74
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "saffron-and-bronze Vanara battle loincloth with golden armlets",
+        "distinctive_features": "Vanara chief of the lotus-bannered battalion",
+        "mount": "",
+        "source": "Valmiki Ramayana (Kishkindha & Yuddha Kandas)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "कुमुद",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Rishabha Vanara",
+      "tradition": "Ramayana",
+      "archetype": "royal_monarch",
+      "role": "hero",
+      "species": "human",
+      "is_female": false,
+      "arms": 2,
+      "headgear": "vanara",
+      "prop": "mace",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "short",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.1,
+      "skin": [
+        188,
+        114,
+        52
+      ],
+      "robe": [
+        152,
+        54,
+        38
+      ],
+      "trim": [
+        244,
+        198,
+        74
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "saffron-and-bronze Vanara battle loincloth with golden armlets",
+        "distinctive_features": "bull-strong Vanara commander in Yuddha Kanda",
+        "mount": "",
+        "source": "Valmiki Ramayana (Kishkindha & Yuddha Kandas)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "ऋषभ",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Pramathi Vanara",
+      "tradition": "Ramayana",
+      "archetype": "royal_monarch",
+      "role": "hero",
+      "species": "human",
+      "is_female": false,
+      "arms": 2,
+      "headgear": "vanara",
+      "prop": "mace",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "short",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.06,
+      "skin": [
+        196,
+        124,
+        58
+      ],
+      "robe": [
+        146,
+        62,
+        36
+      ],
+      "trim": [
+        244,
+        198,
+        74
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "saffron-and-bronze Vanara battle loincloth with golden armlets",
+        "distinctive_features": "Vanara lieutenant leading vanguard troops",
+        "mount": "",
+        "source": "Valmiki Ramayana (Kishkindha & Yuddha Kandas)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "प्रमाथी",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Vegadarshin",
+      "tradition": "Ramayana",
+      "archetype": "royal_monarch",
+      "role": "hero",
+      "species": "human",
+      "is_female": false,
+      "arms": 2,
+      "headgear": "vanara",
+      "prop": "staff",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "short",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.04,
+      "skin": [
+        212,
+        138,
+        68
+      ],
+      "robe": [
+        164,
+        78,
+        42
+      ],
+      "trim": [
+        244,
+        198,
+        74
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "saffron-and-bronze Vanara battle loincloth with golden armlets",
+        "distinctive_features": "fleet-footed Vanara messenger and scout",
+        "mount": "",
+        "source": "Valmiki Ramayana (Kishkindha & Yuddha Kandas)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "वेगदर्शी",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Jyotirmukha",
+      "tradition": "Ramayana",
+      "archetype": "royal_monarch",
+      "role": "hero",
+      "species": "human",
+      "is_female": false,
+      "arms": 2,
+      "headgear": "vanara",
+      "prop": "mace",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "short",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.06,
+      "skin": [
+        216,
+        142,
+        58
+      ],
+      "robe": [
+        178,
+        66,
+        36
+      ],
+      "trim": [
+        244,
+        198,
+        74
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "saffron-and-bronze Vanara battle loincloth with golden armlets",
+        "distinctive_features": "radiant-faced Vanara warrior in Rama's host",
+        "mount": "",
+        "source": "Valmiki Ramayana (Kishkindha & Yuddha Kandas)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "ज्योतिर्मुख",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Krathana Vanara",
+      "tradition": "Ramayana",
+      "archetype": "royal_monarch",
+      "role": "hero",
+      "species": "human",
+      "is_female": false,
+      "arms": 2,
+      "headgear": "vanara",
+      "prop": "mace",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "short",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.08,
+      "skin": [
+        184,
+        112,
+        52
+      ],
+      "robe": [
+        138,
+        52,
+        36
+      ],
+      "trim": [
+        244,
+        198,
+        74
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "saffron-and-bronze Vanara battle loincloth with golden armlets",
+        "distinctive_features": "fearless Vanara soldier of Kishkindha",
+        "mount": "",
+        "source": "Valmiki Ramayana (Kishkindha & Yuddha Kandas)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "क्रथन",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Harivara",
+      "tradition": "Ramayana",
+      "archetype": "royal_monarch",
+      "role": "hero",
+      "species": "human",
+      "is_female": false,
+      "arms": 2,
+      "headgear": "vanara",
+      "prop": "mace",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "short",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.06,
+      "skin": [
+        204,
+        128,
+        58
+      ],
+      "robe": [
+        162,
+        68,
+        38
+      ],
+      "trim": [
+        244,
+        198,
+        74
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "saffron-and-bronze Vanara battle loincloth with golden armlets",
+        "distinctive_features": "noble Vanara warrior guarding the camp",
+        "mount": "",
+        "source": "Valmiki Ramayana (Kishkindha & Yuddha Kandas)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "हरिवर",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Gavya",
+      "tradition": "Ramayana",
+      "archetype": "royal_monarch",
+      "role": "hero",
+      "species": "human",
+      "is_female": false,
+      "arms": 2,
+      "headgear": "vanara",
+      "prop": "mace",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "short",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.08,
+      "skin": [
+        194,
+        118,
+        54
+      ],
+      "robe": [
+        156,
+        58,
+        38
+      ],
+      "trim": [
+        244,
+        198,
+        74
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "saffron-and-bronze Vanara battle loincloth with golden armlets",
+        "distinctive_features": "Vanara general leading southern brigades",
+        "mount": "",
+        "source": "Valmiki Ramayana (Kishkindha & Yuddha Kandas)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "गव्य",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Durmukha Vanara",
+      "tradition": "Ramayana",
+      "archetype": "royal_monarch",
+      "role": "hero",
+      "species": "human",
+      "is_female": false,
+      "arms": 2,
+      "headgear": "vanara",
+      "prop": "mace",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "short",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.06,
+      "skin": [
+        182,
+        114,
+        56
+      ],
+      "robe": [
+        144,
+        54,
+        36
+      ],
+      "trim": [
+        244,
+        198,
+        74
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "saffron-and-bronze Vanara battle loincloth with golden armlets",
+        "distinctive_features": "redoubtable Vanara hero facing Samunnata",
+        "mount": "",
+        "source": "Valmiki Ramayana (Kishkindha & Yuddha Kandas)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "दुर्मुख",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Mahabala",
+      "tradition": "Ramayana",
+      "archetype": "royal_monarch",
+      "role": "hero",
+      "species": "human",
+      "is_female": false,
+      "arms": 2,
+      "headgear": "vanara",
+      "prop": "mace",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "short",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.12,
+      "skin": [
+        196,
+        118,
+        52
+      ],
+      "robe": [
+        158,
+        48,
+        38
+      ],
+      "trim": [
+        244,
+        198,
+        74
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "saffron-and-bronze Vanara battle loincloth with golden armlets",
+        "distinctive_features": "great-strength Vanara warrior of Kishkindha",
+        "mount": "",
+        "source": "Valmiki Ramayana (Kishkindha & Yuddha Kandas)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "महाबल",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Supatali",
+      "tradition": "Ramayana",
+      "archetype": "royal_monarch",
+      "role": "hero",
+      "species": "human",
+      "is_female": false,
+      "arms": 2,
+      "headgear": "vanara",
+      "prop": "staff",
+      "facial": "serene",
+      "expression": "determined",
+      "hair_style": "short",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.04,
+      "skin": [
+        208,
+        136,
+        66
+      ],
+      "robe": [
+        166,
+        74,
+        42
+      ],
+      "trim": [
+        244,
+        198,
+        74
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "saffron-and-bronze Vanara battle loincloth with golden armlets",
+        "distinctive_features": "Vanara officer assisting bridge logistics",
+        "mount": "",
+        "source": "Valmiki Ramayana (Kishkindha & Yuddha Kandas)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "सुपतालि",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Kevat",
+      "tradition": "Ramayana",
+      "archetype": "everyday_role",
+      "role": "devotee",
+      "species": "human",
+      "is_female": false,
+      "arms": 2,
+      "headgear": "turban",
+      "prop": "staff",
+      "facial": "mustache",
+      "expression": "smile",
+      "hair_style": "short",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.02,
+      "skin": [
+        172,
+        118,
+        76
+      ],
+      "robe": [
+        196,
+        142,
+        74
+      ],
+      "trim": [
+        98,
+        136,
+        148
+      ],
+      "verified_iconography": "scripture_verified",
+      "appearance": {
+        "attire_desc": "humble ochre boatman dhoti and cotton turban",
+        "distinctive_features": "ferryman carrying wooden oar on the banks of Ganga",
+        "mount": "",
+        "source": "Ramcharitmanas (Ayodhya Kanda) & Ramayana tradition"
+      },
+      "bio": "Devoted boatman who insisted on washing Rama's feet before ferrying him across the Ganga.",
+      "deeds": [
+        "Washed Rama's feet with humble devotion before crossing the sacred river"
+      ],
+      "name_hi": "केवट",
+      "aliases": [],
+      "pronunciation": "KAY-vut"
+    },
+    {
+      "name": "Dasharaja",
+      "tradition": "Mahabharata",
+      "archetype": "everyday_role",
+      "role": "king",
+      "species": "human",
+      "is_female": false,
+      "arms": 2,
+      "headgear": "turban",
+      "prop": "staff",
+      "facial": "beard_white",
+      "expression": "wise",
+      "hair_style": "short",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.04,
+      "skin": [
+        178,
+        126,
+        86
+      ],
+      "robe": [
+        136,
+        104,
+        72
+      ],
+      "trim": [
+        218,
+        174,
+        72
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "chieftain drape of the fisher-folk",
+        "distinctive_features": "Nishada/Dasha chieftain and adoptive father of Satyavati",
+        "mount": "",
+        "source": "Mahabharata (Adi Parva)"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "दाशराज",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Bhoja",
+      "tradition": "Puranas",
+      "archetype": "royal_monarch",
+      "role": "king",
+      "species": "human",
+      "is_female": false,
+      "arms": 2,
+      "headgear": "mukut",
+      "prop": "scroll",
+      "facial": "serene",
+      "expression": "wise",
+      "hair_style": "short",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.06,
+      "skin": [
+        198,
+        144,
+        102
+      ],
+      "robe": [
+        168,
+        46,
+        52
+      ],
+      "trim": [
+        244,
+        198,
+        72
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "Paramara imperial silk of Dhara",
+        "distinctive_features": "celebrated scholar-king patron of Sanskrit arts and architecture",
+        "mount": "",
+        "source": "Classical Sanskrit tradition (Bhoja Prabandha)"
+      },
+      "bio": "11th-century Paramara king famed in folklore and Sanskrit literature for wisdom and patronage.",
+      "deeds": [],
+      "name_hi": "भोज",
+      "aliases": [
+        "Raja Bhoja"
+      ],
+      "pronunciation": ""
+    },
+    {
+      "name": "Mushika",
+      "tradition": "Shiva",
+      "archetype": "beast_animal",
+      "role": "animal",
+      "species": "deer",
+      "is_female": false,
+      "arms": 2,
+      "headgear": "none",
+      "prop": "none",
+      "facial": "serene",
+      "expression": "serene",
+      "hair_style": "short",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 0.84,
+      "skin": [
+        138,
+        128,
+        126
+      ],
+      "robe": [
+        124,
+        114,
+        112
+      ],
+      "trim": [
+        218,
+        168,
+        62
+      ],
+      "verified_iconography": "scripture_verified",
+      "appearance": {
+        "attire_desc": "small ornamented mouse vahana with golden bell collar",
+        "distinctive_features": "humble mouse mount of Ganesha symbolizing conquered desire (originally Krauncha)",
+        "mount": "",
+        "source": "Ganesha Purana & Mudgala Purana"
+      },
+      "bio": "Sacred vahana of Ganesha symbolizing mastery over restless desires.",
+      "deeds": [],
+      "name_hi": "मूषक",
+      "aliases": [
+        "Mushaka",
+        "Krauncha"
+      ],
+      "pronunciation": "MOO-shuh-kuh"
+    },
+    {
+      "name": "Shyama Dog",
+      "tradition": "Vedas",
+      "archetype": "beast_animal",
+      "role": "animal",
+      "species": "dog",
+      "is_female": false,
+      "arms": 2,
+      "headgear": "none",
+      "prop": "none",
+      "facial": "serene",
+      "expression": "serene",
+      "hair_style": "short",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 0.98,
+      "skin": [
+        58,
+        56,
+        66
+      ],
+      "robe": [
+        46,
+        44,
+        54
+      ],
+      "trim": [
+        228,
+        174,
+        58
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "sleek dark hound with golden collar",
+        "distinctive_features": "four-eyed dark hound of Yama guarding the path to Pitrloka",
+        "mount": "",
+        "source": "Rigveda 10.14.10–11"
+      },
+      "bio": "One of the two four-eyed Sarameya hounds of Yama.",
+      "deeds": [],
+      "name_hi": "श्याम",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Sabala Dog",
+      "tradition": "Vedas",
+      "archetype": "beast_animal",
+      "role": "animal",
+      "species": "dog",
+      "is_female": false,
+      "arms": 2,
+      "headgear": "none",
+      "prop": "none",
+      "facial": "serene",
+      "expression": "serene",
+      "hair_style": "short",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 0.98,
+      "skin": [
+        168,
+        124,
+        78
+      ],
+      "robe": [
+        148,
+        106,
+        64
+      ],
+      "trim": [
+        228,
+        174,
+        58
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "brindled tawny hound with golden collar",
+        "distinctive_features": "four-eyed spotted hound of Yama, twin of Shyama",
+        "mount": "",
+        "source": "Rigveda 10.14.10–11"
+      },
+      "bio": "Twin of Shyama among Yama's four-eyed hounds.",
+      "deeds": [],
+      "name_hi": "शबल",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Viswavasu",
+      "tradition": "Celestial",
+      "archetype": "royal_monarch",
+      "role": "deity",
+      "species": "human",
+      "is_female": false,
+      "arms": 2,
+      "headgear": "mukut",
+      "prop": "veena",
+      "facial": "serene",
+      "expression": "smile",
+      "hair_style": "short",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.04,
+      "skin": [
+        216,
+        168,
+        124
+      ],
+      "robe": [
+        92,
+        68,
+        146
+      ],
+      "trim": [
+        244,
+        204,
+        86
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "celestial indigo Gandharva silk",
+        "distinctive_features": "chief Gandharva singer and master of music",
+        "mount": "",
+        "source": "Rigveda & Mahabharata"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "विश्वावसु",
+      "aliases": [],
+      "pronunciation": ""
+    },
+    {
+      "name": "Kinnari",
+      "tradition": "Celestial",
+      "archetype": "woman_grace",
+      "role": "deity",
+      "species": "human",
+      "is_female": true,
+      "arms": 2,
+      "headgear": "mukut",
+      "prop": "veena",
+      "facial": "serene",
+      "expression": "smile",
+      "hair_style": "long_flowing",
+      "has_cape": false,
+      "pose": "stand",
+      "scale": 1.02,
+      "skin": [
+        222,
+        174,
+        132
+      ],
+      "robe": [
+        78,
+        138,
+        118
+      ],
+      "trim": [
+        244,
+        204,
+        82
+      ],
+      "verified_iconography": "tradition_default",
+      "appearance": {
+        "attire_desc": "emerald celestial musician drape",
+        "distinctive_features": "half-human half-bird/horse celestial musician of Kubera's hills",
+        "mount": "",
+        "source": "Puranic & Buddhist-Hindu classical lore"
+      },
+      "bio": "",
+      "deeds": [],
+      "name_hi": "किन्नरी",
+      "aliases": [],
+      "pronunciation": ""
     }
   ],
   "relations": [
@@ -84106,7 +88232,253 @@
       "relation": "avatar_of",
       "to": "Vishnu",
       "source": "Bhagavata Purana"
+    },
+    {
+      "from": "Mushika",
+      "relation": "mount_of",
+      "to": "Gajanana",
+      "source": "Ganesha Purana"
+    },
+    {
+      "from": "Shyama Dog",
+      "relation": "ally_of",
+      "to": "Yama",
+      "source": "Rigveda 10.14"
+    },
+    {
+      "from": "Sabala Dog",
+      "relation": "ally_of",
+      "to": "Yama",
+      "source": "Rigveda 10.14"
+    },
+    {
+      "from": "Shyama Dog",
+      "relation": "sibling_of",
+      "to": "Sabala Dog",
+      "source": "Rigveda 10.14"
+    },
+    {
+      "from": "Meenakshi",
+      "relation": "avatar_of",
+      "to": "Parvati",
+      "source": "Tiruvilayadal Puranam"
+    },
+    {
+      "from": "Vishalakshi",
+      "relation": "avatar_of",
+      "to": "Parvati",
+      "source": "Skanda Purana (Kashi Khanda)"
+    },
+    {
+      "from": "Annapurna",
+      "relation": "avatar_of",
+      "to": "Parvati",
+      "source": "Skanda Purana (Kashi Khanda)"
+    },
+    {
+      "from": "Niladevi",
+      "relation": "spouse_of",
+      "to": "Vishnu",
+      "source": "Sri Vaishnava Agamas"
+    },
+    {
+      "from": "Venkateswara",
+      "relation": "avatar_of",
+      "to": "Vishnu",
+      "source": "Varaha Purana"
+    },
+    {
+      "from": "Balabhadra",
+      "relation": "sibling_of",
+      "to": "Jagannatha",
+      "source": "Skanda Purana"
+    },
+    {
+      "from": "Balabhadra",
+      "relation": "sibling_of",
+      "to": "Subhadra",
+      "source": "Skanda Purana"
+    },
+    {
+      "from": "Khandoba",
+      "relation": "avatar_of",
+      "to": "Shiva",
+      "source": "Malhari Mahatmya"
+    },
+    {
+      "from": "Alaknanda",
+      "relation": "ally_of",
+      "to": "Ganga",
+      "source": "Skanda Purana"
+    },
+    {
+      "from": "Bhagirathi",
+      "relation": "ally_of",
+      "to": "Ganga",
+      "source": "Mahabharata"
+    },
+    {
+      "from": "Sharayu",
+      "relation": "ally_of",
+      "to": "Rama",
+      "source": "Valmiki Ramayana"
+    },
+    {
+      "from": "Dundubhi",
+      "relation": "sibling_of",
+      "to": "Mayavi",
+      "source": "Valmiki Ramayana"
+    },
+    {
+      "from": "Ravana",
+      "relation": "parent_of",
+      "to": "Akshakumara",
+      "source": "Valmiki Ramayana"
+    },
+    {
+      "from": "Ravana",
+      "relation": "ally_of",
+      "to": "Prahasta",
+      "source": "Valmiki Ramayana"
+    },
+    {
+      "from": "Ravana",
+      "relation": "ally_of",
+      "to": "Vajramushti",
+      "source": "Valmiki Ramayana"
+    },
+    {
+      "from": "Ravana",
+      "relation": "ally_of",
+      "to": "Vajradamshtra",
+      "source": "Valmiki Ramayana"
+    },
+    {
+      "from": "Ravana",
+      "relation": "ally_of",
+      "to": "Suparshva",
+      "source": "Valmiki Ramayana"
+    },
+    {
+      "from": "Kevat",
+      "relation": "ally_of",
+      "to": "Rama",
+      "source": "Ramcharitmanas"
+    },
+    {
+      "from": "Adhiratha",
+      "relation": "parent_of",
+      "to": "Karna",
+      "source": "Mahabharata"
+    },
+    {
+      "from": "Dasharaja",
+      "relation": "parent_of",
+      "to": "Satyavati",
+      "source": "Mahabharata"
+    },
+    {
+      "from": "Panasa",
+      "relation": "ally_of",
+      "to": "Sugriva",
+      "source": "Valmiki Ramayana (Kishkindha & Yuddha Kandas)"
+    },
+    {
+      "from": "Satabali",
+      "relation": "ally_of",
+      "to": "Sugriva",
+      "source": "Valmiki Ramayana (Kishkindha & Yuddha Kandas)"
+    },
+    {
+      "from": "Dhumra",
+      "relation": "ally_of",
+      "to": "Sugriva",
+      "source": "Valmiki Ramayana (Kishkindha & Yuddha Kandas)"
+    },
+    {
+      "from": "Gaja",
+      "relation": "ally_of",
+      "to": "Sugriva",
+      "source": "Valmiki Ramayana (Kishkindha & Yuddha Kandas)"
+    },
+    {
+      "from": "Vinata Vanara",
+      "relation": "ally_of",
+      "to": "Sugriva",
+      "source": "Valmiki Ramayana (Kishkindha & Yuddha Kandas)"
+    },
+    {
+      "from": "Sharabha Vanara",
+      "relation": "ally_of",
+      "to": "Sugriva",
+      "source": "Valmiki Ramayana (Kishkindha & Yuddha Kandas)"
+    },
+    {
+      "from": "Kumuda Vanara",
+      "relation": "ally_of",
+      "to": "Sugriva",
+      "source": "Valmiki Ramayana (Kishkindha & Yuddha Kandas)"
+    },
+    {
+      "from": "Rishabha Vanara",
+      "relation": "ally_of",
+      "to": "Sugriva",
+      "source": "Valmiki Ramayana (Kishkindha & Yuddha Kandas)"
+    },
+    {
+      "from": "Pramathi Vanara",
+      "relation": "ally_of",
+      "to": "Sugriva",
+      "source": "Valmiki Ramayana (Kishkindha & Yuddha Kandas)"
+    },
+    {
+      "from": "Vegadarshin",
+      "relation": "ally_of",
+      "to": "Sugriva",
+      "source": "Valmiki Ramayana (Kishkindha & Yuddha Kandas)"
+    },
+    {
+      "from": "Jyotirmukha",
+      "relation": "ally_of",
+      "to": "Sugriva",
+      "source": "Valmiki Ramayana (Kishkindha & Yuddha Kandas)"
+    },
+    {
+      "from": "Krathana Vanara",
+      "relation": "ally_of",
+      "to": "Sugriva",
+      "source": "Valmiki Ramayana (Kishkindha & Yuddha Kandas)"
+    },
+    {
+      "from": "Harivara",
+      "relation": "ally_of",
+      "to": "Sugriva",
+      "source": "Valmiki Ramayana (Kishkindha & Yuddha Kandas)"
+    },
+    {
+      "from": "Gavya",
+      "relation": "ally_of",
+      "to": "Sugriva",
+      "source": "Valmiki Ramayana (Kishkindha & Yuddha Kandas)"
+    },
+    {
+      "from": "Durmukha Vanara",
+      "relation": "ally_of",
+      "to": "Sugriva",
+      "source": "Valmiki Ramayana (Kishkindha & Yuddha Kandas)"
+    },
+    {
+      "from": "Mahabala",
+      "relation": "ally_of",
+      "to": "Sugriva",
+      "source": "Valmiki Ramayana (Kishkindha & Yuddha Kandas)"
+    },
+    {
+      "from": "Supatali",
+      "relation": "ally_of",
+      "to": "Sugriva",
+      "source": "Valmiki Ramayana (Kishkindha & Yuddha Kandas)"
     }
   ],
-  "localized_count": 167
+  "localized_count": 260
 }

@@ -11,15 +11,15 @@ const cjs = require("./index.cjs");
 
 test("ESM and CJS expose identical stats and exact sources", () => {
   const st = esm.stats();
-  assert.equal(st.total, 1838);
-  assert.ok(st.scripture_verified >= 135);
-  assert.ok(st.with_deeds >= 110);
-  assert.ok(st.with_devanagari >= 165);
+  assert.equal(st.total, 1931);
+  assert.ok(st.scripture_verified >= 145);
+  assert.ok(st.with_deeds >= 118);
+  assert.ok(st.with_devanagari >= 255);
   assert.equal(Object.keys(st.archetypes).length, 13);
   assert.equal(Object.keys(st.traditions).length, 12);
   assert.deepEqual(cjs.stats(), st);
 
-  for (const nm of ["Krishna", "Rama", "Shiva", "Mahadev", "Vishnu", "Sita", "Hanuman", "Durga", "Gaja Lakshmi", "Tripura Sundari", "Adi Shankara"]) {
+  for (const nm of ["Krishna", "Rama", "Shiva", "Mahadev", "Vishnu", "Sita", "Hanuman", "Durga", "Gaja Lakshmi", "Tripura Sundari", "Adi Shankara", "Venkateswara", "Meenakshi", "Annapurna", "Mushika", "Panasa", "Kevat"]) {
     assert.ok(esm.getCharacter(nm), `Missing core figure: ${nm}`);
   }
 
@@ -42,8 +42,8 @@ test("alias and Devanagari lookup plus resolveCast", () => {
 
 test("relationship tree, shortest paths, and Mermaid export", () => {
   const ts = esm.treeStats();
-  assert.ok(ts.total_edges >= 450);
-  assert.ok(ts.linked_characters >= 410);
+  assert.ok(ts.total_edges >= 490);
+  assert.ok(ts.linked_characters >= 450);
 
   assert.equal(esm.findConnection("Abhimanyu", "Krishna").hops, 2);
   assert.equal(esm.findConnection("Mahabali", "Kashyapa").hops, 2);
@@ -80,8 +80,8 @@ test("reel helpers: getPrompt and getEpisodeBundle", () => {
 test("CLI runs stats and prompt cleanly", () => {
   const cli = fileURLToPath(new URL("./cli.mjs", import.meta.url));
   const statsOut = JSON.parse(execFileSync(process.execPath, [cli, "stats"], { encoding: "utf8" }));
-  assert.equal(statsOut.total, 1838);
-  assert.ok(statsOut.tree.total_edges >= 450);
+  assert.equal(statsOut.total, 1931);
+  assert.ok(statsOut.tree.total_edges >= 490);
 
   const promptOut = execFileSync(process.execPath, [cli, "prompt", "Varaha", "--style", "scroll"], {
     encoding: "utf8",

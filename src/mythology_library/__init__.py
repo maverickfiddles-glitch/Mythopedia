@@ -24,7 +24,7 @@ from mythology_library.html_tree import build_tree_html
 from mythology_library.reels import get_episode_bundle, get_prompt
 from mythology_library.renderer import render_character_png
 
-__version__ = "0.4.0"
+__version__ = "0.5.0"
 __all__ = [
     "CharacterRecord",
     "get_character",

@@ -394,6 +394,11 @@ def _draw_animal(d: ImageDraw.ImageDraw, sheet: Any, cx: float, floor_y: float, 
     elif sp == "horse":
         d.polygon([(hx + f * 18 * s, hy - 14 * s), (hx + f * 56 * s, hy + 18 * s), (hx + f * 14 * s, hy + 26 * s)], fill=body, outline=INK)
         d.polygon([(hx - f * 14 * s, hy - 26 * s), (hx - f * 46 * s, hy - 8 * s), (hx - f * 32 * s, hy + 22 * s)], fill=accent, outline=INK)
+    elif sp == "dog":
+        # Pointed ears, elongated hound muzzle & golden collar
+        d.polygon([(hx - f * 14 * s, hy - 22 * s), (hx - f * 2 * s, hy - 54 * s), (hx + f * 8 * s, hy - 24 * s)], fill=body, outline=INK)
+        d.polygon([(hx + f * 16 * s, hy - 8 * s), (hx + f * 56 * s, hy + 2 * s), (hx + f * 50 * s, hy + 16 * s), (hx + f * 12 * s, hy + 16 * s)], fill=body, outline=INK)
+        d.line([(hx - f * 20 * s, hy + 22 * s), (hx + f * 12 * s, hy + 30 * s)], fill=GOLD, width=max(4, int(7 * s)))
     d.ellipse([hx + f * 14 * s - 4 * s, hy - 10 * s, hx + f * 14 * s + 4 * s, hy - 2 * s], fill=INK)
 
 

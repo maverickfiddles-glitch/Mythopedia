@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.5.0 — 2026-12-28
+- **Grand expansion across all 6 categories (`1,838` → `1,931` characters):** Added `93` unique attested figures via `scripts/add_v050_grand_catalog.py`:
+  - **Gods & Deities:** `Dhata`, `Vivasvan`, `Dhara`, `Ahas`, `Anala`, `Ekapada`, `Harana`, `Ishvara`, `Balabhadra`, `Venkateswara`, `Khandoba`, `Nara`.
+  - **Goddesses & Chausath (64) Yoginis:** `Meenakshi`, `Vishalakshi`, `Annapurna`, `Santoshi`, `Sheetala`, `Mariamman`, `Niladevi`, and `32` missing Yoginis from the Chausath Yogini roster, plus `8` sacred river goddesses (`Sharayu`, `Tapi`, `Mahi`, `Brahmaputra`, `Alaknanda`, `Bhagirathi`, `Kshipra`, `Sabarmati`).
+  - **Asuras & Rakshasa Generals:** `Jambha`, `Arbuda`, `Taraka`, `Mayavi`, `Dundubhi`, `Dantavaktra`, `Vajramushti`, `Akshakumara`, `Vajradamshtra`, `Yajnakopa`, `Suparshva`.
+  - **Vanara Sena (Valmiki Ramayana):** `Panasa`, `Satabali`, `Dhumra`, `Gaja`, `Vinata Vanara`, `Sharabha Vanara`, `Kumuda Vanara`, `Rishabha Vanara`, `Pramathi Vanara`, `Vegadarshin`, `Jyotirmukha`, `Krathana Vanara`, `Harivara`, `Gavya`, `Durmukha Vanara`, `Mahabala`, `Supatali`.
+  - **Significant Humans:** `Kevat`, `Adhiratha`, `Dasharaja`, `Bhoja`.
+  - **Mythical Creatures & Divine Hounds:** `Mushika`, `Shyama Dog` & `Sabala Dog` (Yama's Rigvedic hounds), `Viswavasu`, `Kinnari`, `Vidyadhara`, `Vetala`, `Chakora`, `Chataka`.
+- **Updated counts:** `146` `scripture_verified`, `120` with curated `bio` + `deeds`, `260` Devanagari localized entries, `498` attested relationship edges linking `457` characters.
+- **Regenerated `TREE.md` and `tree.html`** with Vanara Sena & divine vahanas sections.
+
 ## 0.4.0 — 2026-12-28
 - **Major catalog expansion (`1,728` → `1,838` characters):** Added `110` missing core and attested figures via `scripts/add_core_and_missing.py`, including the Trimurti (`Brahma`, `Vishnu`, `Shiva`), Tridevi (`Saraswati`, `Lakshmi`, `Parvati`, `Durga`), `Hanuman`, `Rama`, `Sita`, `Krishna`, `Matsya`, `Kurma`, `Narasimha`, `Buddha`, `Indra`, `Yama`, `Vishvakarma`, `Ayyappan`, all **8 Ashtalakshmi**, `Tripura Sundari` & `Bhuvaneshvari` (completing all **10 Mahavidyas**), `Maheshvari` (completing all **8 Ashtamatrikas**), major Mahabharata/Ramayana figures (`Arjuna`, `Bhima`, `Yudhishthira`, `Kunti`, `Bhishma`, `Drona`, `Karna`, `Duryodhana`, `Gandhari`, `Ashwatthama`, `Ekalavya`, `Ravana`, `Kumbhakarna`, `Shabari`, `Jatayu`, `Savitri`, `Shibi`, `Dhruva`, `Sudama`), Upanishadic sages (`Nachiketa`, `Shvetaketu`, `Satyakama Jabala`, `Pravahana Jaivali`, `Upakosala`, `Bhrigu`), Puranic asuras & vahanas (`Hiranyakashipu`, `Prahlada`, `Mahishasura`, `Garuda`, `Nandi`, `Shesha`, `Vasuki`, `Gandaberunda`), and Bhakti acharyas & poets (`Adi Shankara`, `Vallabhacharya`, `Dnyaneshwar`, `Akkamahadevi`, `Basavanna`, `Allama Prabhu`, `Vidyapati`, `Narsinh Mehta`, `Sankardev`, etc.).
 - **Counts doubled/tripled:** `138` `scripture_verified` profiles (`+66`), `114` curated bios & deeds (`+55`), `167` Devanagari/localized entries (`+110`), `457` clean directed relationship edges linking `416` characters (reversed duplicate `avatar_of` edges cleaned).
