@@ -1,0 +1,101 @@
+"""CLI entry point for `mythology_library` (`python -m mythology_library` or `mythlib`)."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+
+from mythology_library.catalog import (
+    export_catalog,
+    get_character,
+    search_characters,
+    stats,
+)
+from mythology_library.graph import (
+    export_tree_mermaid,
+    find_connection,
+    get_family_tree,
+    get_relations,
+    tree_stats,
+)
+from mythology_library.renderer import render_character_png
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="mythlib", description="Hindu Mythology Characters Library CLI")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+
+    sub.add_parser("stats", help="Show catalog statistics")
+
+    p_get = sub.add_parser("get", help="Get full JSON profile for a character")
+    p_get.add_argument("name")
+
+    p_srch = sub.add_parser("search", help="Search characters by name, feature, deed, or scripture")
+    p_srch.add_argument("query")
+    p_srch.add_argument("--verified-only", action="store_true")
+    p_srch.add_argument("--limit", type=int, default=15)
+
+    p_exp = sub.add_parser("export", help="Export catalog to json, jsonl, or csv")
+    p_exp.add_argument("--format", dest="fmt", choices=("json", "jsonl", "csv"), default="json")
+    p_exp.add_argument("--verified-only", action="store_true")
+    p_exp.add_argument("-o", "--output", required=True)
+
+    p_ren = sub.add_parser("render", help="Render a transparent RGBA PNG sprite")
+    p_ren.add_argument("name")
+    p_ren.add_argument("-o", "--output", required=True)
+    p_ren.add_argument("--width", type=int, default=540)
+    p_ren.add_argument("--height", type=int, default=720)
+
+    p_rel = sub.add_parser("relations", help="List direct verified relationships for a character")
+    p_rel.add_argument("name")
+
+    p_tree = sub.add_parser("tree", help="Build relationship lineage tree around a character")
+    p_tree.add_argument("name")
+    p_tree.add_argument("--depth", type=int, default=2)
+    p_tree.add_argument("--mermaid", action="store_true")
+
+    p_path = sub.add_parser("path", help="Find shortest lineage path between two characters")
+    p_path.add_argument("source")
+    p_path.add_argument("target")
+
+    args = parser.parse_args(argv)
+    if args.cmd == "stats":
+        print(json.dumps(stats(), indent=2, ensure_ascii=False))
+        return 0
+    if args.cmd == "get":
+        rec = get_character(args.name)
+        if rec is None:
+            print(f"Character not found: {args.name}", file=sys.stderr)
+            return 1
+        print(json.dumps(rec.to_dict(), indent=2, ensure_ascii=False))
+        return 0
+    if args.cmd == "search":
+        hits = search_characters(args.query, verified_only=args.verified_only, limit=args.limit)
+        print(json.dumps([r.to_dict() for r in hits], indent=2, ensure_ascii=False))
+        return 0
+    if args.cmd == "export":
+        out = export_catalog(args.output, fmt=args.fmt, verified_only=args.verified_only)
+        print(f"Exported to {out}")
+        return 0
+    if args.cmd == "render":
+        out = render_character_png(args.name, args.output, width=args.width, height=args.height)
+        print(f"Rendered sprite to {out}")
+        return 0
+    if args.cmd == "relations":
+        print(json.dumps(get_relations(args.name), indent=2, ensure_ascii=False))
+        return 0
+    if args.cmd == "tree":
+        if args.mermaid:
+            print(export_tree_mermaid(args.name, depth=args.depth))
+        else:
+            print(json.dumps(get_family_tree(args.name, depth=args.depth), indent=2, ensure_ascii=False))
+        return 0
+    if args.cmd == "path":
+        print(json.dumps(find_connection(args.source, args.target), indent=2, ensure_ascii=False))
+        return 0
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

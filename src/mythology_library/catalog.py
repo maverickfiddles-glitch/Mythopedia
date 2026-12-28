@@ -1,0 +1,280 @@
+"""Core read-only query, search, cast-resolution & export API (`mythology_library.catalog`)."""
+
+from __future__ import annotations
+
+import csv
+import json
+import re
+from dataclasses import asdict, dataclass, field
+from functools import lru_cache
+from pathlib import Path
+from typing import Any
+
+_BUNDLED_DATA = Path(__file__).resolve().parent / "data" / "mythology_characters.json"
+_REPO_DATA = Path(__file__).resolve().parents[3] / "pipeline" / "data" / "mythology_characters_1000.json"
+
+
+@dataclass(frozen=True)
+class CharacterRecord:
+    """Structured character profile including appearance, info, deeds & scriptural status."""
+    name: str
+    tradition: str
+    archetype: str
+    role: str
+    species: str
+    is_female: bool
+    arms: int
+    headgear: str
+    prop: str
+    facial: str
+    expression: str
+    hair_style: str
+    has_cape: bool
+    pose: str
+    scale: float
+    skin: tuple[int, int, int]
+    robe: tuple[int, int, int]
+    trim: tuple[int, int, int]
+    verified_iconography: str = "tradition_default"
+    attire_desc: str = ""
+    distinctive_features: str = ""
+    mount: str = ""
+    source: str = ""
+    bio: str = ""
+    deeds: tuple[str, ...] = field(default_factory=tuple)
+
+    @property
+    def visual_description(self) -> str:
+        """Ready-to-use visual description prompt for animated reel generators."""
+        parts = [self.name]
+        if self.is_female:
+            parts.append("female")
+        if self.arms >= 4:
+            parts.append(f"{self.arms}-armed")
+        if self.species != "human":
+            parts.append(self.species)
+        if self.distinctive_features:
+            parts.append(self.distinctive_features)
+        if self.attire_desc:
+            parts.append(self.attire_desc)
+        if self.mount:
+            parts.append(f"mount: {self.mount}")
+        return "; ".join(p for p in parts if p)
+
+    def to_dict(self) -> dict[str, Any]:
+        d = asdict(self)
+        d["skin"] = list(self.skin)
+        d["robe"] = list(self.robe)
+        d["trim"] = list(self.trim)
+        d["deeds"] = list(self.deeds)
+        d["visual_description"] = self.visual_description
+        return d
+
+
+def _data_path() -> Path:
+    if _BUNDLED_DATA.is_file():
+        return _BUNDLED_DATA
+    if _REPO_DATA.is_file():
+        return _REPO_DATA
+    raise FileNotFoundError(f"Character catalog JSON not found at {_BUNDLED_DATA} or {_REPO_DATA}")
+
+
+@lru_cache(maxsize=1)
+def _load_records() -> tuple[CharacterRecord, ...]:
+    raw = json.loads(_data_path().read_text(encoding="utf-8"))
+    out: list[CharacterRecord] = []
+    for e in raw.get("characters", []):
+        app = e.get("appearance") or {}
+        out.append(
+            CharacterRecord(
+                name=str(e["name"]),
+                tradition=str(e.get("tradition", "")),
+                archetype=str(e.get("archetype", "royal_monarch")),
+                role=str(e.get("role", "")),
+                species=str(e.get("species", "human")),
+                is_female=bool(e.get("is_female", False)),
+                arms=int(e.get("arms", 2)),
+                headgear=str(e.get("headgear", "none")),
+                prop=str(e.get("prop", "none")),
+                facial=str(e.get("facial", "serene")),
+                expression=str(e.get("expression", "serene")),
+                hair_style=str(e.get("hair_style", "short")),
+                has_cape=bool(e.get("has_cape", False)),
+                pose=str(e.get("pose", "stand")),
+                scale=float(e.get("scale", 1.0)),
+                skin=tuple(int(c) for c in e["skin"]),
+                robe=tuple(int(c) for c in e["robe"]),
+                trim=tuple(int(c) for c in e["trim"]),
+                verified_iconography=str(e.get("verified_iconography", "tradition_default")),
+                attire_desc=str(app.get("attire_desc", "")),
+                distinctive_features=str(app.get("distinctive_features", "")),
+                mount=str(app.get("mount", "")),
+                source=str(app.get("source", "")),
+                bio=str(e.get("bio", "")),
+                deeds=tuple(str(x) for x in (e.get("deeds") or ())),
+            )
+        )
+    return tuple(out)
+
+
+@lru_cache(maxsize=1)
+def _index_by_name() -> dict[str, CharacterRecord]:
+    return {r.name.lower(): r for r in _load_records()}
+
+
+def get_character(name: str) -> CharacterRecord | None:
+    """Lookup a character by exact name (case-insensitive)."""
+    if not name:
+        return None
+    return _index_by_name().get(name.strip().lower())
+
+
+def list_characters(
+    *,
+    tradition: str | None = None,
+    archetype: str | None = None,
+    species: str | None = None,
+    is_female: bool | None = None,
+    verified_only: bool = False,
+    limit: int | None = None,
+    offset: int = 0,
+) -> list[CharacterRecord]:
+    """Filter and paginate characters."""
+    recs = _load_records()
+    out: list[CharacterRecord] = []
+    trad_l = tradition.lower() if tradition else None
+    arch_l = archetype.lower() if archetype else None
+    sp_l = species.lower() if species else None
+    for r in recs:
+        if trad_l and r.tradition.lower() != trad_l:
+            continue
+        if arch_l and r.archetype.lower() != arch_l:
+            continue
+        if sp_l and r.species.lower() != sp_l:
+            continue
+        if is_female is not None and r.is_female != is_female:
+            continue
+        if verified_only and r.verified_iconography != "scripture_verified":
+            continue
+        out.append(r)
+    if offset:
+        out = out[offset:]
+    if limit is not None:
+        out = out[: max(0, limit)]
+    return out
+
+
+def search_characters(query: str, *, verified_only: bool = False, limit: int = 25) -> list[CharacterRecord]:
+    """Full-text search across name, tradition, role, species, appearance, bio, deeds & source."""
+    q = (query or "").strip().lower()
+    if not q:
+        return list_characters(verified_only=verified_only, limit=limit)
+    hits: list[tuple[int, CharacterRecord]] = []
+    for r in _load_records():
+        if verified_only and r.verified_iconography != "scripture_verified":
+            continue
+        name_l = r.name.lower()
+        hay = " ".join((
+            name_l, r.tradition, r.archetype, r.role, r.species,
+            r.attire_desc, r.distinctive_features, r.mount, r.source, r.bio, " ".join(r.deeds),
+        )).lower()
+        if q in hay:
+            score = 0 if name_l == q else (1 if name_l.startswith(q) else (2 if q in name_l else 3))
+            hits.append((score, r))
+    hits.sort(key=lambda item: (item[0], item[1].name))
+    return [r for _, r in hits[: max(0, limit)]]
+
+
+def resolve_cast(story_title: str, script: str, scene_text: str = "") -> list[CharacterRecord]:
+    """Resolve matching `CharacterRecord[]` for any animated reel script (1 or 2 characters).
+
+    Uses word/bigram token matching directly over the catalog — works standalone
+    without requiring Quixie's `pipeline` package to be installed!
+    """
+    idx = _index_by_name()
+    scene = scene_text or script
+    hits: list[CharacterRecord] = []
+    seen: set[str] = set()
+    skip = {"haha", "huhu", "lava", "havan"}
+
+    def _scan(text: str) -> list[CharacterRecord]:
+        toks = re.findall(r"[A-Za-z]+", text or "")
+        found: list[CharacterRecord] = []
+        for i in range(len(toks) - 1):
+            bg = f"{toks[i].lower()} {toks[i + 1].lower()}"
+            rec = idx.get(bg)
+            if rec and rec.name not in seen:
+                found.append(rec)
+                seen.add(rec.name)
+        for raw_t in toks:
+            t = raw_t.lower()
+            if t in skip and not raw_t[0].isupper():
+                continue
+            rec = idx.get(t)
+            if rec and rec.name not in seen:
+                found.append(rec)
+                seen.add(rec.name)
+        return found
+
+    hits.extend(_scan(story_title))
+    hits.extend(_scan(scene))
+    if not hits:
+        hits.extend(_scan(script))
+    return hits[:2]
+
+
+def stats() -> dict[str, Any]:
+    """Summary counts across the catalog."""
+    recs = _load_records()
+    by_trad: dict[str, int] = {}
+    by_arch: dict[str, int] = {}
+    by_sp: dict[str, int] = {}
+    verified = 0
+    with_deeds = 0
+    for r in recs:
+        by_trad[r.tradition] = by_trad.get(r.tradition, 0) + 1
+        by_arch[r.archetype] = by_arch.get(r.archetype, 0) + 1
+        by_sp[r.species] = by_sp.get(r.species, 0) + 1
+        if r.verified_iconography == "scripture_verified":
+            verified += 1
+        if r.deeds:
+            with_deeds += 1
+    return {
+        "total": len(recs),
+        "scripture_verified": verified,
+        "tradition_default": len(recs) - verified,
+        "with_deeds": with_deeds,
+        "traditions": dict(sorted(by_trad.items())),
+        "archetypes": dict(sorted(by_arch.items())),
+        "species": dict(sorted(by_sp.items())),
+    }
+
+
+def export_catalog(out_path: str | Path, *, fmt: str = "json", verified_only: bool = False) -> Path:
+    """Export catalog to `json`, `jsonl`, or `csv` for external tools, spreadsheets, or LLMs."""
+    target = Path(out_path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    recs = list_characters(verified_only=verified_only)
+    if fmt == "json":
+        target.write_text(
+            json.dumps({"count": len(recs), "characters": [r.to_dict() for r in recs]}, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+    elif fmt == "jsonl":
+        lines = [json.dumps(r.to_dict(), ensure_ascii=False) for r in recs]
+        target.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    elif fmt == "csv":
+        cols = [
+            "name", "tradition", "archetype", "role", "species", "is_female", "arms",
+            "headgear", "prop", "facial", "expression", "hair_style", "pose", "scale",
+            "verified_iconography", "visual_description", "mount", "source", "bio", "deeds",
+        ]
+        with target.open("w", encoding="utf-8", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=cols)
+            w.writeheader()
+            for r in recs:
+                row = r.to_dict()
+                w.writerow({k: (" | ".join(row[k]) if k == "deeds" else row.get(k, "")) for k in cols})
+    else:
+        raise ValueError(f"Unsupported format {fmt!r}; use 'json', 'jsonl', or 'csv'.")
+    return target
