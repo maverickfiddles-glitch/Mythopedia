@@ -1,4 +1,4 @@
-# `Mythopedia` (`hindu-mythology-characters` / `mythology_library`) — v0.8.0
+# `Mythopedia` (`hindu-mythology-characters` / `mythology_library`) — v0.9.0
 
 [![CI](https://github.com/maverickfiddles-glitch/Mythopedia/actions/workflows/ci.yml/badge.svg)](https://github.com/maverickfiddles-glitch/Mythopedia/actions/workflows/ci.yml)
 [![Live Encyclopedia](https://img.shields.io/badge/Live%20Encyclopedia-GitHub%20Pages-e0ae3e)](https://maverickfiddles-glitch.github.io/Mythopedia/)

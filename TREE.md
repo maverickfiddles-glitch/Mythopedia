@@ -1,8 +1,8 @@
 # Hindu Mythology Character Relationship Tree
 
-Generated directly from `mythology_library.export_tree_mermaid(...)` — **508 linked characters** and **552 explained attested relationships**.
+Generated directly from `mythology_library.export_tree_mermaid(...)` — **506 linked characters** and **550 explained attested relationships**.
 
-Open the **[live interactive explorer](https://maverickfiddles-glitch.github.io/Mythopedia/)** (or **[tree.html](tree.html)**) for Yuga Timeline layout, 1/2-hop Focus mode, Realm/Yuga/Race filters, shareable URLs & SVG export.
+Open the **[live 3D Sphere Atlas & Encyclopedia](https://maverickfiddles-glitch.github.io/Mythopedia/)** (or **[tree.html](tree.html)**) for the interactive  sphere, Constellation, Yuga Timeline & Radial Focus views.
 
 ### Relationship Types
 
@@ -12,10 +12,10 @@ Open the **[live interactive explorer](https://maverickfiddles-glitch.github.io/
 | `avatar_of` | 38 |
 | `created_by` | 1 |
 | `friend_of` | 5 |
-| `guru_of` | 17 |
+| `guru_of` | 16 |
 | `mount_of` | 4 |
 | `parent_of` | 241 |
-| `rival_of` | 23 |
+| `rival_of` | 22 |
 | `sibling_of` | 25 |
 | `spouse_of` | 62 |
 
@@ -271,7 +271,7 @@ flowchart TD
     Arjuna["Arjuna"] -->|"Child of"| Kunti["Kunti"]
     Arjuna["Arjuna"] -->|"Sibling of"| Yudhishthira["Yudhishthira"]
     Arjuna["Arjuna"] -->|"Sibling of"| Nakula["Nakula"]
-    Arjuna["Arjuna"] -->|"Consort / Spouse of"| Draupadi["Draupadi"]
+    Arjuna["Arjuna"] -->|"Consort / Spouse of"| Panchali["Panchali"]
     Arjuna["Arjuna"] -->|"Consort / Spouse of"| Subhadra["Subhadra"]
     Arjuna["Arjuna"] -->|"Parent of"| Abhimanyu["Abhimanyu"]
     Arjuna["Arjuna"] -->|"Disciple of"| Drona["Drona"]
@@ -297,7 +297,7 @@ flowchart TD
     Yudhishthira["Yudhishthira"] -->|"Disciple of"| Drona["Drona"]
     Nakula["Nakula"] -->|"Child of"| Madri["Madri"]
     Nakula["Nakula"] -->|"Sibling of"| Sahadeva["Sahadeva"]
-    Draupadi["Draupadi"] -->|"Child of"| Drupada["Drupada"]
+    Panchali["Panchali"] -->|"Child of"| Drupada["Drupada"]
     Subhadra["Subhadra"] -->|"Parent of"| Abhimanyu["Abhimanyu"]
     Subhadra["Subhadra"] -->|"Child of"| Vasudeva["Vasudeva"]
     Subhadra["Subhadra"] -->|"Sibling of"| Krishna["Krishna"]
@@ -310,9 +310,8 @@ flowchart TD
     Drona["Drona"] -->|"Guru / Preceptor of"| Arjuna["Arjuna"]
     Drona["Drona"] -->|"Guru / Preceptor of"| Yudhishthira["Yudhishthira"]
     Drona["Drona"] -->|"Guru / Preceptor of"| Duryodhana["Duryodhana"]
-    Drona["Drona"] -->|"Guru / Preceptor of"| Eklavya["Eklavya"]
-    Drona["Drona"] -->|"Disciple of"| Parashurama["Parashurama"]
     Drona["Drona"] -->|"Guru / Preceptor of"| Ekalavya["Ekalavya"]
+    Drona["Drona"] -->|"Disciple of"| Parashurama["Parashurama"]
     Karna["Karna"] -->|"Child of"| Surya["Surya"]
     Karna["Karna"] -->|"Child of"| Kunti["Kunti"]
     Karna["Karna"] -->|"Disciple of"| Parashurama["Parashurama"]
@@ -327,9 +326,8 @@ flowchart TD
     Krishna["Krishna"] -->|"Consort / Spouse of"| Rukmini["Rukmini"]
     Krishna["Krishna"] -->|"Consort / Spouse of"| Satyabhama["Satyabhama"]
     Krishna["Krishna"] -->|"Parent of"| Pradyumna["Pradyumna"]
-    Krishna["Krishna"] -->|"Rival / Adversary of"| Kansa["Kansa"]
-    Krishna["Krishna"] -->|"Rival / Adversary of"| Shishupala["Shishupala"]
     Krishna["Krishna"] -->|"Rival / Adversary of"| Kamsa["Kamsa"]
+    Krishna["Krishna"] -->|"Rival / Adversary of"| Shishupala["Shishupala"]
     Krishna["Krishna"] -->|"Consort / Spouse of"| Kalindi["Kalindi"]
     Krishna["Krishna"] -->|"Consort / Spouse of"| Mitravinda["Mitravinda"]
     Krishna["Krishna"] -->|"Consort / Spouse of"| Nagnajiti["Nagnajiti"]
@@ -358,9 +356,8 @@ flowchart TD
     Krishna["Krishna"] -->|"Consort / Spouse of"| Rukmini["Rukmini"]
     Krishna["Krishna"] -->|"Consort / Spouse of"| Satyabhama["Satyabhama"]
     Krishna["Krishna"] -->|"Parent of"| Pradyumna["Pradyumna"]
-    Krishna["Krishna"] -->|"Rival / Adversary of"| Kansa["Kansa"]
-    Krishna["Krishna"] -->|"Rival / Adversary of"| Shishupala["Shishupala"]
     Krishna["Krishna"] -->|"Rival / Adversary of"| Kamsa["Kamsa"]
+    Krishna["Krishna"] -->|"Rival / Adversary of"| Shishupala["Shishupala"]
     Krishna["Krishna"] -->|"Consort / Spouse of"| Kalindi["Kalindi"]
     Krishna["Krishna"] -->|"Consort / Spouse of"| Mitravinda["Mitravinda"]
     Krishna["Krishna"] -->|"Consort / Spouse of"| Nagnajiti["Nagnajiti"]

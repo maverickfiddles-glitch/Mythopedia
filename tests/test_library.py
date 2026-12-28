@@ -104,8 +104,8 @@ def test_reel_helpers_and_interactive_html(tmp_path: Path) -> None:
     html_out = ml.build_tree_html(tmp_path / "tree.html")
     content = html_out.read_text(encoding="utf-8")
     assert "<!doctype html>" in content.lower() and "Hayagriva" in content and "Find Connection" in content
-    assert "Yuga Timeline" in content and "Export SVG" in content and "Export PNG" in content and "realm-sel" in content
-    assert "Script → Cast" in content and "renderCharacterSvg" in content and "theme-btn" in content
+    assert "Yuga Timeline" in content and "Radial Focus" in content and "Export SVG" in content and "Export PNG" in content and "realm-sel" in content
+    assert "Script → Cast" in content and "renderCharacterSvg" in content and "theme-btn" in content and "cmd-backdrop" in content and "minimap" in content and "3d-force-graph@1.73.4" in content
     kr = ml.get_character("Krishna")
     assert "Sudarshana Chakra" in kr.weapons and "Janmashtami" in kr.festivals and kr.reference_url.startswith("https://")
 

@@ -200,8 +200,10 @@ function renderCharacterSvg(rec, opts = {}) {
     headgearSvg = `<ellipse cx="${cx}" cy="${headY - 34 * s}" rx="${24 * s}" ry="${20 * s}" fill="#221814" stroke="#a87624" stroke-width="2"/>` +
       (rec.name === "Shiva" ? `<path d="M ${cx + 10 * s} ${headY - 46 * s} A 12 12 0 1 1 ${cx + 10 * s} ${headY - 24 * s}" fill="none" stroke="#faf0d6" stroke-width="${3.5 * s}"/>` : "");
   } else if (rec.headgear === "horns") {
-    headgearSvg = `<path d="M ${cx - 18 * s} ${headY - 18 * s} Q ${cx - 48 * s} ${headY - 44 * s} ${cx - 32 * s} ${headY - 78 * s}" fill="none" stroke="#ece0c6" stroke-width="${6 * s}" stroke-linecap="round"/>
-      <path d="M ${cx + 18 * s} ${headY - 18 * s} Q ${cx + 48 * s} ${headY - 44 * s} ${cx + 32 * s} ${headY - 78 * s}" fill="none" stroke="#ece0c6" stroke-width="${6 * s}" stroke-linecap="round"/>`;
+    headgearSvg = `<path d="M ${cx - 18 * s} ${headY - 18 * s} Q ${cx - 48 * s} ${headY - 44 * s} ${cx - 32 * s} ${headY - 78 * s}" fill="none" stroke="#140d0c" stroke-width="${9 * s}" stroke-linecap="round"/>
+      <path d="M ${cx - 18 * s} ${headY - 18 * s} Q ${cx - 48 * s} ${headY - 44 * s} ${cx - 32 * s} ${headY - 78 * s}" fill="none" stroke="#ece0c6" stroke-width="${5.5 * s}" stroke-linecap="round"/>
+      <path d="M ${cx + 18 * s} ${headY - 18 * s} Q ${cx + 48 * s} ${headY - 44 * s} ${cx + 32 * s} ${headY - 78 * s}" fill="none" stroke="#140d0c" stroke-width="${9 * s}" stroke-linecap="round"/>
+      <path d="M ${cx + 18 * s} ${headY - 18 * s} Q ${cx + 48 * s} ${headY - 44 * s} ${cx + 32 * s} ${headY - 78 * s}" fill="none" stroke="#ece0c6" stroke-width="${5.5 * s}" stroke-linecap="round"/>`;
   } else if (rec.headgear === "elephant") {
     headgearSvg = `<ellipse cx="${cx - 34 * s}" cy="${headY}" rx="${18 * s}" ry="${24 * s}" fill="${skin}" stroke="#140d0c" stroke-width="2"/>
       <ellipse cx="${cx + 34 * s}" cy="${headY}" rx="${18 * s}" ry="${24 * s}" fill="${skin}" stroke="#140d0c" stroke-width="2"/>

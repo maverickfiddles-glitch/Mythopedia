@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.0 — 2026-12-28
+- **3D Celestial Sphere Graph (`3d-force-graph@1.73.4`):** Default interactive **3D Sphere** view pulling all `506` linked characters onto a rotating radius-`320` sphere (`#0b0a1f` cosmic dark / `#f3ead6` parchment light), with smooth orbit camera fly-to, rich node/link hover tooltips, live directional light particles streaming along selected & traced shortest-path edges, live filter/legend reactivity, auto-rotate `Spin` toggle, and graceful offline fallback to the 2D SVG Constellation.
+- **Complete 2D Graph Atlas UX Revamp:**
+  - **3 smoothly animated layouts** (`requestAnimationFrame` + exponential ease-out morphing): **Constellation Clusters** (tradition rings with hub-weighted sizing), **Yuga Timeline** columns, and **Radial Focus Mandala** (centered character with orbiting hops & arc labels).
+  - **Curved Bezier lineage arcs** color- and dash-encoded by relationship type (`Parent`, `Spouse`, `Sibling`, `Guru`, `Avatar`, `Mount`, `Ally`, `Rival`, `Friend`, `Created`) + **animated golden flow dashes** and arrowheads along traced paths.
+  - **Floating hover spotlight & mini-sprite preview card**, **right-hand slide-in Inspector** with glowing animated halo ring, **smooth camera fly-to**, **clickable Minimap**, **interactive Relationship Legend** (toggle edge types live), **Command Palette (`⌘K` / `/`)** across all `1,931` characters with SVG thumbnails, and **cursor-anchored wheel zoom**.
+  - **Typography & themes:** `Cormorant Garamond` + `Plus Jakarta Sans` + `Noto Serif Devanagari` (with full offline fallbacks), Night-Manuscript Dark & Parchment Light themes, themed scrollbars/selection/focus rings, and full `prefers-reduced-motion` support.
+
 ## 0.8.0 — 2026-12-28
 - **Storytelling metadata (`scripts/enrich_v080_storytelling.py`):** Added `weapons[]`, `boons[]`, `curses[]`, `festivals[]`, `symbolism`, and verified `reference_url` links for `49` iconic figures (normalized schema across all `1,931` entries in both Python & JS/TS APIs).
 - **3-Tab Living Encyclopedia (`tree.html`):**

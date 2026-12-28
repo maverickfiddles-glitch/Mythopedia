@@ -2,7 +2,7 @@
   "count": 1931,
   "scripture_verified_count": 176,
   "with_deeds_count": 59,
-  "relation_count": 552,
+  "relation_count": 550,
   "characters": [
     {
       "name": "Aghasura",
@@ -110829,7 +110829,7 @@
     {
       "from": "Drupada",
       "relation": "parent_of",
-      "to": "Draupadi",
+      "to": "Panchali",
       "source": "Mahabharata",
       "relation_label": "Parent of",
       "description": "Drupada is attested as a parent of Draupadi (Mahabharata).",
@@ -110856,7 +110856,7 @@
     {
       "from": "Arjuna",
       "relation": "spouse_of",
-      "to": "Draupadi",
+      "to": "Panchali",
       "source": "Mahabharata",
       "relation_label": "Consort / Spouse of",
       "description": "Arjuna and Draupadi are attested as consorts/spouses (Mahabharata).",
@@ -110991,7 +110991,7 @@
     {
       "from": "Drona",
       "relation": "guru_of",
-      "to": "Eklavya",
+      "to": "Ekalavya",
       "source": "Mahabharata",
       "relation_label": "Guru / Preceptor of",
       "description": "Drona served as guru/preceptor instructing Eklavya (Mahabharata).",
@@ -111216,7 +111216,7 @@
     {
       "from": "Krishna",
       "relation": "rival_of",
-      "to": "Kansa",
+      "to": "Kamsa",
       "source": "Bhagavata Purana",
       "relation_label": "Rival / Adversary of",
       "description": "Krishna stood as a rival or adversary of Kansa (Bhagavata Purana).",
@@ -112717,15 +112717,6 @@
       "yuga": "Treta Yuga"
     },
     {
-      "from": "Drona",
-      "relation": "guru_of",
-      "to": "Ekalavya",
-      "source": "Mahabharata",
-      "relation_label": "Guru / Preceptor of",
-      "description": "Ekalavya honored a clay image of Drona as his guru and offered his right thumb as gurudakshina.",
-      "yuga": "Dvapara Yuga"
-    },
-    {
       "from": "Gandhari",
       "relation": "parent_of",
       "to": "Duryodhana",
@@ -112769,15 +112760,6 @@
       "relation_label": "Rival / Adversary of",
       "description": "Princess Savitri followed Yama calmly and won back her husband Satyavan's life through wisdom and steadfastness.",
       "yuga": "Satya Yuga"
-    },
-    {
-      "from": "Krishna",
-      "relation": "rival_of",
-      "to": "Kamsa",
-      "source": "Bhagavata Purana",
-      "relation_label": "Rival / Adversary of",
-      "description": "Usurper uncle Kamsa imprisoned Devaki and Vasudeva out of fear of prophecy before young Krishna defeated him in Mathura.",
-      "yuga": "Dvapara Yuga"
     },
     {
       "from": "Krishna",
