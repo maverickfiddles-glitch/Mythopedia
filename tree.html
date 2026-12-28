@@ -11,20 +11,21 @@
 <script src="https://cdn.jsdelivr.net/npm/3d-force-graph@1.73.4"></script>
 <style>
   :root {
-    --bg: #0e0b0a;
-    --bg-canvas: radial-gradient(ellipse at 50% 42%, #241914 0%, #120d0c 55%, #090707 100%);
-    --panel: rgba(23, 18, 16, 0.90);
-    --panel-solid: #171210;
-    --card: #1e1714;
-    --card-hover: #271e1a;
-    --ink: #f5ebd6;
-    --muted: #bfa98a;
-    --gold: #dfa93b;
-    --gold-hi: #ffe699;
-    --vermilion: #b22c34;
-    --line: rgba(223, 169, 59, 0.19);
-    --line-subtle: rgba(245, 235, 214, 0.08);
-    --shadow: 0 18px 46px rgba(0, 0, 0, 0.48);
+    --bg: #090814;
+    --bg-canvas: radial-gradient(ellipse at 50% 42%, #18152e 0%, #0d0b1b 58%, #07060f 100%);
+    --panel: rgba(15, 13, 24, 0.86);
+    --panel-solid: #12101d;
+    --card: rgba(24, 21, 36, 0.9);
+    --card-hover: rgba(34, 29, 49, 0.96);
+    --ink: #f4ebd8;
+    --muted: #b8a58b;
+    --gold: #dca63c;
+    --gold-hi: #ffe6a1;
+    --vermilion: #a82b34;
+    --line: rgba(220, 166, 60, 0.22);
+    --line-strong: rgba(220, 166, 60, 0.5);
+    --line-subtle: rgba(244, 235, 216, 0.08);
+    --shadow: 0 20px 52px rgba(0, 0, 0, 0.52);
     --ease: cubic-bezier(0.16, 1, 0.3, 1);
     --font-display: "Cormorant Garamond", "Noto Serif Devanagari", Georgia, serif;
     --font-ui: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -41,8 +42,9 @@
     --gold: #9a660f;
     --gold-hi: #7a1c26;
     --vermilion: #9b222c;
-    --line: rgba(122, 78, 12, 0.36);
-    --line-subtle: rgba(34, 23, 18, 0.14);
+    --line: rgba(122, 78, 12, 0.26);
+    --line-strong: rgba(122, 78, 12, 0.58);
+    --line-subtle: rgba(34, 23, 18, 0.12);
     --shadow: 0 16px 40px rgba(68, 44, 24, 0.16);
   }
   body.light .cluster-label { fill: #7c4f0a; opacity: 0.88; }
@@ -60,21 +62,21 @@
 
   /* Top Header */
   header {
-    height: 54px; display: flex; align-items: center; gap: 10px; padding: 0 14px;
-    background: var(--panel); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 16px;
+    background: var(--panel); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
     border-bottom: 1px solid var(--line); z-index: 30;
   }
   .brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: inherit; cursor: pointer; }
   .brand svg { width: 26px; height: 26px; flex-shrink: 0; }
-  .brand-title { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--gold-hi); letter-spacing: -0.01em; line-height: 1; }
-  .tabs { display: flex; gap: 4px; margin-left: 10px; padding: 3px; border-radius: 10px; background: var(--card); border: 1px solid var(--line-subtle); }
+  .brand-title { font-family: var(--font-display); font-size: 23px; font-weight: 600; color: var(--gold-hi); letter-spacing: -0.015em; line-height: 1; }
+  .tabs { display: flex; gap: 4px; margin-left: 8px; padding: 4px; border-radius: 10px; background: var(--card); border: 1px solid var(--line-subtle); }
   .tab {
-    padding: 6px 13px; border-radius: 7px; border: 0; background: transparent;
-    color: var(--muted); cursor: pointer; font-family: var(--font-ui); font-size: 12px; font-weight: 600;
-    white-space: nowrap; transition: color 180ms var(--ease), background 220ms var(--ease);
+    padding: 6px 14px; border-radius: 7px; border: 0; background: transparent;
+    color: var(--muted); cursor: pointer; font-family: var(--font-ui); font-size: 12px; font-weight: 500;
+    white-space: nowrap; transition: color 180ms var(--ease), background-color 200ms var(--ease);
   }
   .tab:hover { color: var(--ink); }
-  .tab.active { background: var(--vermilion); color: #fff6e2; box-shadow: 0 2px 10px rgba(178, 44, 52, 0.35); }
+  .tab.active { background: var(--vermilion); color: #fff6e2; font-weight: 600; }
   .spacer { flex: 1; }
   .cmd-trigger {
     display: flex; align-items: center; gap: 8px; width: auto; min-width: 195px; padding: 6px 11px;
@@ -99,8 +101,8 @@
   .main-pane.active { display: flex; flex-direction: column; animation: paneIn 260ms var(--ease); }
   @keyframes paneIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-  /* Full-bleed Constellation Stage */
-  #tree-pane { background: #0b0a1f; }
+  /* Full-bleed Celestial Observatory Stage */
+  #tree-pane { background: radial-gradient(ellipse at 50% 44%, #17142c 0%, #0b0a1a 56%, #070610 100%); }
   body.light #tree-pane { background: var(--bg-canvas); }
   #globe { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
   .scene-nav-info { display: none !important; }
@@ -137,22 +139,30 @@
   #hover-title { font-family: var(--font-display); font-size: 17px; font-weight: 700; color: var(--gold-hi); line-height: 1.1; }
   #hover-sub { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
 
-  /* Floating Left Filter/Path Rail */
+  /* Floating Top Yuga Filter Bar — shifts smoothly when Inspector opens on desktop */
   #yuga-bar {
     position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
     display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 99px;
-    background: var(--panel); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    background: var(--panel); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
     border: 1px solid var(--line); box-shadow: var(--shadow); z-index: 21;
-    max-width: calc(100% - 24px); overflow-x: auto;
+    max-width: calc(100% - 24px); overflow-x: auto; scrollbar-width: none;
+    transition: left 340ms var(--ease), max-width 340ms var(--ease);
+  }
+  #yuga-bar::-webkit-scrollbar { display: none; }
+  @media (min-width: 901px) {
+    body.inspector-open #yuga-bar { left: calc((100% - 360px) / 2); max-width: calc(100% - 384px); }
+    body.inspector-open #dock { left: calc((100% - 360px) / 2); max-width: calc(100% - 384px); }
+    body.inspector-open #minimap-wrap { opacity: 0; pointer-events: none; }
   }
   .ypill {
-    padding: 5px 11px; border-radius: 99px; border: 0; background: transparent;
-    color: var(--muted); font-family: var(--font-ui); font-size: 11.5px; font-weight: 600;
-    cursor: pointer; white-space: nowrap; transition: background 180ms var(--ease), color 180ms var(--ease);
+    padding: 5px 11px; border-radius: 99px; border: 1px solid transparent; background: transparent;
+    color: var(--muted); font-family: var(--font-ui); font-size: 11.5px; font-weight: 500;
+    cursor: pointer; white-space: nowrap; transition: background-color 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease);
   }
   .ypill:hover { color: var(--ink); background: var(--card-hover); }
-  .ypill.active { background: var(--vermilion); color: #fff6e2; box-shadow: 0 2px 8px rgba(178, 44, 52, 0.35); }
-  .ypill span { opacity: 0.72; font-size: 10px; font-variant-numeric: tabular-nums; margin-left: 3px; }
+  .ypill.active { background: rgba(220, 166, 60, 0.16); border-color: var(--line-strong); color: var(--gold-hi); font-weight: 600; }
+  body.light .ypill.active { background: rgba(154, 102, 15, 0.14); border-color: var(--line-strong); color: #5c1921; }
+  .ypill span { opacity: 0.7; font-size: 10px; font-variant-numeric: tabular-nums; margin-left: 4px; }
   #left-rail {
     position: absolute; top: 58px; left: 12px; bottom: 108px; width: 280px;
     display: flex; flex-direction: column; gap: 8px; padding: 12px;
@@ -185,22 +195,25 @@
 
   /* Floating Right Inspector Sheet */
   #inspector {
-    position: absolute; top: 12px; right: 12px; bottom: 116px; width: 340px;
-    padding: 14px; border-radius: 14px; background: var(--panel); backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px); border: 1px solid var(--line); box-shadow: var(--shadow);
-    overflow-y: auto; z-index: 22;
-    transform: translateX(calc(100% + 22px)); opacity: 0; pointer-events: none;
+    position: absolute; top: 12px; right: 12px; bottom: 16px; width: 344px;
+    padding: 16px; border-radius: 16px; background: var(--panel); backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px); border: 1px solid var(--line); box-shadow: var(--shadow);
+    overflow-y: auto; z-index: 24;
+    transform: translateX(calc(100% + 24px)); opacity: 0; pointer-events: none;
     transition: transform 340ms var(--ease), opacity 240ms var(--ease);
   }
   #inspector.open { transform: translateX(0); opacity: 1; pointer-events: auto; }
   .insp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-  .insp-name { font-family: var(--font-display); font-size: 26px; font-weight: 700; color: var(--gold-hi); line-height: 1.05; }
-  .insp-hi { font-family: "Noto Serif Devanagari", serif; font-size: 14px; color: var(--muted); margin-top: 2px; }
-  .insp-meta { font-size: 11px; color: var(--muted); margin: 4px 0 8px; }
+  .insp-name { font-family: var(--font-display); font-size: 28px; font-weight: 600; color: var(--gold-hi); line-height: 1.04; letter-spacing: -0.015em; }
+  .insp-hi { font-family: "Noto Serif Devanagari", serif; font-size: 14px; color: var(--muted); margin-top: 3px; }
+  .insp-meta { font-size: 11px; color: var(--muted); margin: 4px 0 10px; line-height: 1.4; }
   .sprite-stage {
     position: relative; display: flex; align-items: center; justify-content: center;
-    height: 196px; border-radius: 11px; margin: 8px 0 10px;
-    background: radial-gradient(circle at 50% 42%, rgba(223,169,59,0.16), var(--card) 72%);
+    height: 204px; border-radius: 12px; margin: 10px 0 12px;
+    background:
+      radial-gradient(circle at 50% 48%, rgba(220, 166, 60, 0.14) 0%, rgba(220, 166, 60, 0.03) 44%, transparent 66%),
+      repeating-radial-gradient(circle at 50% 48%, transparent 0 42px, rgba(220, 166, 60, 0.07) 42px 43px),
+      var(--card);
     border: 1px solid var(--line-subtle); overflow: hidden;
   }
   .sprite-stage svg { width: 148px; height: 186px; animation: spriteReveal 380ms var(--ease); }
@@ -222,31 +235,36 @@
 
   /* Floating Bottom Graph Toolbar + Legend */
   #dock {
-    position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
-    display: flex; flex-direction: column; align-items: center; gap: 6px; z-index: 21; max-width: calc(100% - 210px);
+    position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px; z-index: 21;
+    max-width: calc(100% - 210px); transition: left 340ms var(--ease), max-width 340ms var(--ease);
   }
   .toolbar {
-    display: flex; align-items: center; gap: 4px; padding: 5px; border-radius: 12px;
-    background: var(--panel); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 12px;
+    background: var(--panel); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
     border: 1px solid var(--line); box-shadow: var(--shadow); flex-wrap: nowrap;
   }
   .tbtn {
-    padding: 6px 10px; border-radius: 8px; border: 0; background: transparent;
-    color: var(--muted); font-family: var(--font-ui); font-size: 11.5px; font-weight: 600;
-    cursor: pointer; white-space: nowrap; transition: background 160ms var(--ease), color 160ms var(--ease);
+    padding: 6px 10px; border-radius: 8px; border: 1px solid transparent; background: transparent;
+    color: var(--muted); font-family: var(--font-ui); font-size: 11.5px; font-weight: 500;
+    cursor: pointer; white-space: nowrap; transition: background-color 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease);
   }
   .tbtn:hover { color: var(--ink); background: var(--card-hover); }
-  .tbtn.active { background: var(--vermilion); color: #fff6e2; }
+  .tbtn.active { background: rgba(220, 166, 60, 0.16); border-color: var(--line-strong); color: var(--gold-hi); font-weight: 600; }
+  .tbtn[data-layout].active { background: var(--vermilion); border-color: transparent; color: #fff6e2; font-weight: 600; }
+  body.light .tbtn.active { background: rgba(154, 102, 15, 0.14); border-color: var(--line-strong); color: #5c1921; }
+  body.light .tbtn[data-layout].active { background: var(--vermilion); color: #fff6e2; }
   .tsep { width: 1px; height: 18px; background: var(--line); margin: 0 2px; }
   .legend {
-    display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; padding: 4px 8px;
-    border-radius: 99px; background: var(--panel); backdrop-filter: blur(14px);
+    display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; padding: 4px 10px;
+    border-radius: 99px; background: var(--panel); backdrop-filter: blur(16px);
     border: 1px solid var(--line-subtle);
   }
+  .trad-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
   .leg-pill {
     display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 99px;
     border: 1px solid transparent; background: transparent; color: var(--ink);
-    font-size: 10.5px; font-weight: 500; cursor: pointer; opacity: 0.92;
+    font-size: 10.5px; font-weight: 500; cursor: pointer; opacity: 0.88;
     transition: opacity 150ms var(--ease), border-color 150ms var(--ease);
   }
   .leg-pill:hover { border-color: var(--line); }
@@ -255,9 +273,10 @@
 
   /* Minimap */
   #minimap-wrap {
-    position: absolute; bottom: 14px; right: 14px; width: 148px; height: 96px;
-    border-radius: 10px; background: var(--panel); backdrop-filter: blur(14px);
+    position: absolute; bottom: 16px; right: 16px; width: 148px; height: 96px;
+    border-radius: 10px; background: var(--panel); backdrop-filter: blur(16px);
     border: 1px solid var(--line); box-shadow: var(--shadow); overflow: hidden; z-index: 21; cursor: crosshair;
+    transition: opacity 220ms var(--ease);
   }
   #minimap { width: 100%; height: 100%; display: block; }
 
@@ -303,7 +322,14 @@
   }
   .char-card:hover { border-color: var(--gold); box-shadow: var(--shadow); }
   .char-card:hover .sprite-box svg { transform: translateY(-3px) scale(1.03); }
-  .sprite-box { height: 158px; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 42%, rgba(223,169,59,0.12), var(--card) 75%); border-radius: 9px; margin-bottom: 9px; overflow: hidden; }
+  .sprite-box {
+    height: 158px; display: flex; align-items: center; justify-content: center;
+    background:
+      radial-gradient(circle at 50% 44%, rgba(220, 166, 60, 0.12), transparent 64%),
+      repeating-radial-gradient(circle at 50% 44%, transparent 0 36px, rgba(220, 166, 60, 0.06) 36px 37px),
+      var(--card);
+    border: 1px solid var(--line-subtle); border-radius: 9px; margin-bottom: 10px; overflow: hidden;
+  }
   .sprite-box svg { max-height: 148px; width: auto; height: 148px; transition: transform 240ms var(--ease); }
   .pager { display: flex; gap: 10px; align-items: center; justify-content: center; margin: 18px 0 8px; font-size: 12px; font-variant-numeric: tabular-nums; }
   .pager button { width: auto; padding: 7px 15px; }
@@ -341,7 +367,7 @@
   <div class="spacer"></div>
   <button class="cmd-trigger" id="cmd-open-btn" aria-label="Search characters">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
-    <span class="cmd-lbl" id="cmd-lbl">Search characters…</span>
+    <span class="cmd-lbl" id="cmd-lbl">Search characters</span>
     <span class="kbd">⌘K</span>
   </button>
   <button class="icon-btn" id="cmp-open-btn" title="Compare two characters">Compare</button>
@@ -360,7 +386,7 @@
     <aside id="left-rail" aria-label="Filters and shortest path">
       <div class="rail-head">
         <span class="rail-title">Filters &amp; Path</span>
-        <button class="icon-btn" id="rail-close" style="height:26px;padding:0 7px" aria-label="Hide panel">✕</button>
+        <button class="icon-btn" id="rail-close" style="height:26px;padding:0 7px" aria-label="Hide panel"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>
       <div class="stat-line" id="counts"></div>
       <input id="search" placeholder="Filter name, IAST, Devanagari…" />
@@ -431,21 +457,21 @@
     </div>
   </main>
 
-  <!-- Full Directory (ALL 1,931!) -->
+  <!-- Full Directory (ALL 1,938!) -->
   <main class="main-pane" id="dir-pane">
     <div class="dir-top">
-      <input id="dir-search" placeholder="Search name, IAST, Devanagari…" style="max-width:340px" />
+      <input id="dir-search" placeholder="Search name, IAST, Devanagari" style="max-width:340px" />
       <select id="dir-trad" style="max-width:160px"><option value="">All traditions</option></select>
       <select id="dir-yuga" style="max-width:155px"><option value="">All yugas</option></select>
       <select id="dir-race" style="max-width:155px"><option value="">All races</option></select>
-      <select id="dir-ver" style="max-width:165px"><option value="">All statuses</option><option value="scripture_verified">Scripture verified</option><option value="race_fallback">Race fallback</option><option value="__saved__">★ Saved bookmarks</option></select>
+      <select id="dir-ver" style="max-width:165px"><option value="">All statuses</option><option value="scripture_verified">Scripture verified</option><option value="race_fallback">Race fallback</option><option value="__saved__">Saved bookmarks</option></select>
       <span class="stat-line" id="dir-count"></span>
     </div>
     <div class="grid" id="dir-grid"></div>
     <div class="pager">
-      <button class="btn sec" id="prev-page">← Prev</button>
+      <button class="btn sec" id="prev-page">Prev</button>
       <span id="page-info"></span>
-      <button class="btn sec" id="next-page">Next →</button>
+      <button class="btn sec" id="next-page">Next</button>
     </div>
   </main>
 
@@ -483,7 +509,7 @@
   <div id="cmp-box">
     <div class="rail-head" style="margin-bottom:10px">
       <div style="font-family:var(--font-display);font-size:24px;font-weight:700;color:var(--gold-hi)">Compare Characters</div>
-      <button class="icon-btn" id="cmp-close" style="height:28px;padding:0 9px" aria-label="Close compare">✕</button>
+      <button class="icon-btn" id="cmp-close" style="height:28px;padding:0 8px" aria-label="Close compare"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     </div>
     <div class="row">
       <input id="cmp-a" placeholder="First character (e.g. Rama)" list="all-char-list" value="Rama" />
@@ -815,6 +841,153 @@ let animPos = new Map();
 let targetPos = new Map();
 let morphRaf = 0, camRaf = 0;
 let G3D = null, nodes3d = [], links3d = [];
+let opaqueSphereGeo = null, selRingGeo = null, studioMatcapTex = null;
+let armillaryGroup = null;
+const opaqueNodeMats = new Map();
+const labelTexCache = new Map();
+function getStudioMatcapTex() {
+  if (studioMatcapTex) return studioMatcapTex;
+  const T = window.THREE, sz = 256, c = document.createElement("canvas");
+  c.width = sz; c.height = sz;
+  const ctx = c.getContext("2d");
+  // Neutral grayscale studio-lit sphere matcap: bright key light top-left, rich shadow bottom-right, subtle rim
+  ctx.fillStyle = "#141418";
+  ctx.fillRect(0, 0, sz, sz);
+  const base = ctx.createRadialGradient(sz * 0.34, sz * 0.30, sz * 0.04, sz * 0.50, sz * 0.50, sz * 0.50);
+  base.addColorStop(0.0, "#ffffff");
+  base.addColorStop(0.22, "#f0f0f0");
+  base.addColorStop(0.55, "#b8b8c0");
+  base.addColorStop(0.84, "#4b4b55");
+  base.addColorStop(0.95, "#787886");
+  base.addColorStop(1.0, "#3a3a44");
+  ctx.fillStyle = base;
+  ctx.beginPath(); ctx.arc(sz / 2, sz / 2, sz / 2, 0, Math.PI * 2); ctx.fill();
+  const spec = ctx.createRadialGradient(sz * 0.33, sz * 0.28, 2, sz * 0.33, sz * 0.28, sz * 0.20);
+  spec.addColorStop(0, "rgba(255,255,255,0.72)");
+  spec.addColorStop(1, "rgba(255,255,255,0)");
+  ctx.fillStyle = spec;
+  ctx.beginPath(); ctx.arc(sz / 2, sz / 2, sz / 2, 0, Math.PI * 2); ctx.fill();
+  studioMatcapTex = new T.CanvasTexture(c);
+  studioMatcapTex.needsUpdate = true;
+  return studioMatcapTex;
+}
+function getNameBadgeSprite(text, colorHex) {
+  const T = window.THREE, key = text + "|" + colorHex;
+  let tex = labelTexCache.get(key);
+  if (!tex) {
+    const c = document.createElement("canvas"), ctx = c.getContext("2d");
+    ctx.font = "600 30px 'Plus Jakarta Sans', system-ui, sans-serif";
+    const tw = Math.ceil(ctx.measureText(text).width);
+    c.width = Math.max(128, tw + 44);
+    c.height = 56;
+    ctx.fillStyle = "rgba(12, 10, 22, 0.92)";
+    const rr = 26;
+    ctx.beginPath();
+    ctx.moveTo(rr, 3); ctx.lineTo(c.width - rr, 3); ctx.quadraticCurveTo(c.width - 3, 3, c.width - 3, rr);
+    ctx.lineTo(c.width - 3, c.height - rr); ctx.quadraticCurveTo(c.width - 3, c.height - 3, c.width - rr, c.height - 3);
+    ctx.lineTo(rr, c.height - 3); ctx.quadraticCurveTo(3, c.height - 3, 3, c.height - rr);
+    ctx.lineTo(3, rr); ctx.quadraticCurveTo(3, 3, rr, 3); ctx.closePath();
+    ctx.fill();
+    ctx.lineWidth = 3.5; ctx.strokeStyle = colorHex; ctx.stroke();
+    ctx.font = "600 30px 'Plus Jakarta Sans', system-ui, sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillStyle = "#ffe6a1";
+    ctx.fillText(text, c.width / 2, c.height / 2 + 1);
+    tex = new T.CanvasTexture(c);
+    tex.minFilter = T.LinearFilter;
+    tex.needsUpdate = true;
+    labelTexCache.set(key, tex);
+  }
+  const sp = new T.Sprite(new T.SpriteMaterial({ map: tex, transparent: true, depthTest: false, depthWrite: false }));
+  const aspect = tex.image.width / tex.image.height;
+  sp.scale.set(9.5 * aspect, 9.5, 1);
+  sp.renderOrder = 20;
+  return sp;
+}
+function getOpaqueNodeObj(n) {
+  if (!window.THREE) return false;
+  const T = window.THREE;
+  if (!opaqueSphereGeo) opaqueSphereGeo = new T.SphereGeometry(1, 28, 28);
+  const isSel = selected === n.id;
+  const isPath = pathNodes.has(n.id);
+  const isLight = document.body.classList.contains("light");
+  const isNbr = !isSel && !isPath && selected && (adj.get(selected) || []).some(e => e.to === n.id);
+  const isDim = Boolean(selected) && !isSel && !isPath && !isNbr;
+  const hex = isSel ? "#ffe89a" : isPath ? "#ffd466" : isDim ? (isLight ? "#bfb4a1" : "#343952") : (TRAD_COLORS[n.tradition] || "#dca63c");
+  const state = isSel ? "sel" : isPath ? "path" : isDim ? "dim" : "std";
+  const key = hex + "|" + state;
+  let mat = opaqueNodeMats.get(key);
+  if (!mat) {
+    if (isSel || isPath) {
+      mat = new T.MeshBasicMaterial({
+        color: new T.Color(hex),
+        transparent: false,
+        opacity: 1,
+        depthWrite: true,
+        depthTest: true,
+      });
+    } else {
+      mat = T.MeshMatcapMaterial
+        ? new T.MeshMatcapMaterial({
+            color: new T.Color(hex),
+            matcap: getStudioMatcapTex(),
+            transparent: false,
+            opacity: 1,
+            depthWrite: true,
+            depthTest: true,
+          })
+        : new T.MeshBasicMaterial({
+            color: new T.Color(hex),
+            transparent: false,
+            opacity: 1,
+            depthWrite: true,
+            depthTest: true,
+          });
+    }
+    opaqueNodeMats.set(key, mat);
+  }
+  const mesh = new T.Mesh(opaqueSphereGeo, mat);
+  const deg = (adj.get(n.id) || []).length;
+  const baseRad = Math.cbrt(1 + deg / 4) * 3.8;
+  const rad = isSel ? baseRad * 1.48 : isPath ? baseRad * 1.25 : isNbr ? baseRad * 1.12 : isDim ? baseRad * 0.8 : baseRad;
+  mesh.scale.set(rad, rad, rad);
+  mesh.renderOrder = 0;
+
+  if (isSel || isPath) {
+    if (!selRingGeo) selRingGeo = new T.TorusGeometry(1.52, 0.11, 10, 48);
+    const grp = new T.Group();
+    grp.add(mesh);
+    const ringMat = new T.MeshBasicMaterial({ color: isSel ? 0xffe89a : 0xffd466, transparent: true, opacity: isSel ? 0.96 : 0.72 });
+    const r1 = new T.Mesh(selRingGeo, ringMat);
+    r1.scale.set(rad, rad, rad);
+    r1.rotation.x = Math.PI * 0.38;
+    grp.add(r1);
+    if (isSel) {
+      const r2 = new T.Mesh(selRingGeo, ringMat);
+      r2.scale.set(rad * 1.18, rad * 1.18, rad * 1.18);
+      r2.rotation.y = Math.PI * 0.42;
+      r2.rotation.x = -0.3;
+      grp.add(r2);
+      const badge = getNameBadgeSprite(n.id, "#ffe89a");
+      badge.position.set(0, rad * 1.65 + 7.5, 0);
+      grp.add(badge);
+    }
+    return grp;
+  }
+  return mesh;
+}
+function apply3DThemeLighting() {
+  if (!G3D || !window.THREE) return;
+  const isLight = document.body.classList.contains("light");
+  if (armillaryGroup) {
+    armillaryGroup.children.forEach(ch => {
+      if (ch.material && ch.userData && ch.userData.baseOp !== undefined) {
+        ch.material.color.setHex(isLight ? 0x8a5d14 : 0xdca63c);
+        ch.material.opacity = isLight ? ch.userData.baseOp * 1.35 : ch.userData.baseOp;
+      }
+    });
+  }
+}
 const curPos = id => animPos.get(id) || targetPos.get(id) || {x:0,y:0};
 
 // Layout calculators
@@ -893,22 +1066,26 @@ function init3D() {
     })
     .nodeVal(n => 1 + (adj.get(n.id)?.length || 0) / 4)
     .nodeResolution(24)
-    .nodeLabel(n => { const deg = (adj.get(n.id)||[]).length; return `<div style="padding:6px 9px;border-radius:8px;background:rgba(14,11,10,0.92);border:1px solid #dfa93b;color:#f5ebd6;font-family:system-ui,sans-serif;font-size:12px;line-height:1.35">
-      <b style="color:#ffe699;font-size:13px">${n.id}</b>${n.name_hi ? ` <span style="color:#bfa98a">(${n.name_hi})</span>` : ""}
-      <div style="color:#bfa98a;font-size:11px">${n.yuga} · ${n.race} · ${deg} ${deg === 1 ? "link" : "links"}</div>
+    .nodeOpacity(1)
+    .nodeThreeObject(n => getOpaqueNodeObj(n))
+    .nodeLabel(n => { const deg = (adj.get(n.id)||[]).length; const tc = TRAD_COLORS[n.tradition] || "#dca63c"; return `<div style="padding:7px 10px;border-radius:9px;background:rgba(15,13,24,0.94);border:1px solid rgba(220,166,60,0.4);color:#f4ebd8;font-family:Plus Jakarta Sans,system-ui,sans-serif;font-size:12px;line-height:1.4;box-shadow:0 10px 28px rgba(0,0,0,0.45)">
+      <div style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:50%;background:${tc};display:inline-block"></span><b style="color:#ffe6a1;font-size:13px">${n.id}</b>${n.name_hi ? ` <span style="color:#b8a58b">(${n.name_hi})</span>` : ""}</div>
+      <div style="color:#b8a58b;font-size:11px;margin-top:2px">${n.tradition} · ${n.yuga} · ${deg} ${deg === 1 ? "link" : "links"}</div>
     </div>`; })
     .linkColor(l => {
       const a = linkNodeId(l.from), b = linkNodeId(l.to);
-      if (pathEdges.has(`${a}|${b}`) || pathEdges.has(`${b}|${a}`)) return "#ffe699";
-      return (REL_STYLE[l.relation] || { color: "#dfa93b" }).color;
+      if (pathEdges.has(`${a}|${b}`) || pathEdges.has(`${b}|${a}`)) return "#ffe6a1";
+      if (selected && a !== selected && b !== selected) return document.body.classList.contains("light") ? "#b5a996" : "#2e324a";
+      return (REL_STYLE[l.relation] || { color: "#dca63c" }).color;
     })
+    .linkCurvature(0.1)
     .linkWidth(l => {
       const a = linkNodeId(l.from), b = linkNodeId(l.to);
-      if (pathEdges.has(`${a}|${b}`) || pathEdges.has(`${b}|${a}`)) return 2.6;
-      if (selected && (a === selected || b === selected)) return 1.5;
-      return 0.5;
+      if (pathEdges.has(`${a}|${b}`) || pathEdges.has(`${b}|${a}`)) return 2.8;
+      if (selected && (a === selected || b === selected)) return 1.8;
+      return selected ? 0.25 : 0.4;
     })
-    .linkOpacity(0.28)
+    .linkOpacity(0.32)
     .linkDirectionalParticles(l => {
       const a = linkNodeId(l.from), b = linkNodeId(l.to);
       if (pathEdges.has(`${a}|${b}`) || pathEdges.has(`${b}|${a}`)) return 4;
@@ -919,12 +1096,12 @@ function init3D() {
     .linkDirectionalParticleWidth(2.4)
     .linkDirectionalParticleColor(l => {
       const a = linkNodeId(l.from), b = linkNodeId(l.to);
-      if (pathEdges.has(`${a}|${b}`) || pathEdges.has(`${b}|${a}`)) return "#ffe699";
-      return (REL_STYLE[l.relation] || { color: "#dfa93b" }).color;
+      if (pathEdges.has(`${a}|${b}`) || pathEdges.has(`${b}|${a}`)) return "#ffe6a1";
+      return (REL_STYLE[l.relation] || { color: "#dca63c" }).color;
     })
-    .linkLabel(l => `<div style="padding:5px 8px;border-radius:7px;background:rgba(14,11,10,0.92);border:1px solid #dfa93b;color:#f5ebd6;font-size:11px;max-width:260px">
-      <b style="color:#ffe699">${linkNodeId(l.from)} [${l.relation_label || l.relation}] ${linkNodeId(l.to)}</b>
-      ${l.description ? `<div style="color:#bfa98a;margin-top:2px">${l.description}</div>` : ""}
+    .linkLabel(l => `<div style="padding:6px 9px;border-radius:8px;background:rgba(15,13,24,0.94);border:1px solid rgba(220,166,60,0.38);color:#f4ebd8;font-size:11px;max-width:260px;line-height:1.4">
+      <b style="color:#ffe6a1">${linkNodeId(l.from)} [${l.relation_label || l.relation}] ${linkNodeId(l.to)}</b>
+      ${l.description ? `<div style="color:#b8a58b;margin-top:3px">${l.description}</div>` : ""}
     </div>`)
     .onNodeClick(n => {
       fly3DToNode(n);
@@ -943,25 +1120,61 @@ function init3D() {
   const c = G3D.controls();
   if (c) {
     c.autoRotate = !REDUCED;
-    c.autoRotateSpeed = 0.6;
+    c.autoRotateSpeed = 0.45;
     c.addEventListener("start", () => { c.autoRotate = false; document.getElementById("spin-btn")?.classList.remove("active"); });
   }
-  // Add subtle celestial starfield using bundled Three.js when exposed by scene
+  // Brass armillary rings + layered starfield (keep default lights so links/particles stay bright)
   try {
     const scene = G3D.scene && G3D.scene();
     if (scene && window.THREE) {
-      const T = window.THREE, cnt = 1200, posArr = new Float32Array(cnt * 3);
-      for (let i = 0; i < cnt; i++) {
-        const r = 900 + Math.random() * 1100;
-        const th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1);
-        posArr[i*3] = r * Math.sin(ph) * Math.cos(th);
-        posArr[i*3+1] = r * Math.sin(ph) * Math.sin(th);
-        posArr[i*3+2] = r * Math.cos(ph);
+      const T = window.THREE;
+
+      // Subtle concentric brass armillary astrolabe rings encircling the globe
+      armillaryGroup = new T.Group();
+      const mkRing = (rad, tube, rx, ry, rz, op) => {
+        const mat = new T.MeshBasicMaterial({ color: 0xdca63c, transparent: true, opacity: op, depthWrite: false });
+        const m = new T.Mesh(new T.TorusGeometry(rad, tube, 8, 128), mat);
+        m.rotation.set(rx, ry, rz);
+        m.userData = { baseOp: op };
+        armillaryGroup.add(m);
+      };
+      mkRing(332, 0.55, Math.PI / 2, 0, 0, 0.16);
+      mkRing(332, 0.48, Math.PI / 2 + 0.41, 0.18, 0, 0.13);
+      mkRing(356, 0.35, 0.12, Math.PI / 2.2, 0, 0.08);
+      // 120 brass degree ticks on equatorial ring
+      const tickCount = 120, tickPos = new Float32Array(tickCount * 3);
+      for (let i = 0; i < tickCount; i++) {
+        const a = (i / tickCount) * Math.PI * 2;
+        tickPos[i * 3] = Math.cos(a) * 344;
+        tickPos[i * 3 + 1] = 0;
+        tickPos[i * 3 + 2] = Math.sin(a) * 344;
       }
-      const geo = new T.BufferGeometry();
-      geo.setAttribute("position", new T.BufferAttribute(posArr, 3));
-      const mat = new T.PointsMaterial({ color: 0xffe699, size: 2.2, transparent: true, opacity: 0.45 });
-      scene.add(new T.Points(geo, mat));
+      const tGeo = new T.BufferGeometry();
+      tGeo.setAttribute("position", new T.BufferAttribute(tickPos, 3));
+      const tMat = new T.PointsMaterial({ color: 0xdca63c, size: 2.0, transparent: true, opacity: 0.28, depthWrite: false });
+      const ticks = new T.Points(tGeo, tMat);
+      ticks.userData = { baseOp: 0.28 };
+      armillaryGroup.add(ticks);
+      scene.add(armillaryGroup);
+
+      // Two-layer warm gold + cool indigo celestial starfield
+      const addStars = (cnt, rMin, rMax, hex, sz, op) => {
+        const posArr = new Float32Array(cnt * 3);
+        for (let i = 0; i < cnt; i++) {
+          const r = rMin + Math.random() * (rMax - rMin);
+          const th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1);
+          posArr[i*3] = r * Math.sin(ph) * Math.cos(th);
+          posArr[i*3+1] = r * Math.sin(ph) * Math.sin(th);
+          posArr[i*3+2] = r * Math.cos(ph);
+        }
+        const geo = new T.BufferGeometry();
+        geo.setAttribute("position", new T.BufferAttribute(posArr, 3));
+        const mat = new T.PointsMaterial({ color: hex, size: sz, transparent: true, opacity: op, depthWrite: false });
+        scene.add(new T.Points(geo, mat));
+      };
+      addStars(650, 900, 1750, 0xffe6a1, 2.3, 0.42);
+      addStars(900, 1200, 2400, 0xa8beec, 1.5, 0.28);
+      apply3DThemeLighting();
     }
   } catch {}
   window.addEventListener("resize", () => {
@@ -983,13 +1196,17 @@ function refresh3D() {
   const ego = (focusHops > 0 && selected && adj.has(selected)) ? egoSet(selected, focusHops) : null;
   const visSet = new Set(linkedNodes.filter(n => (!ego || ego.has(n.id) || pathNodes.has(n.id)) && matchFilter(n)).map(n => n.id));
   G3D
-    .backgroundColor(document.body.classList.contains("light") ? "#f3ead6" : "#0b0a1f")
+    .backgroundColor(document.body.classList.contains("light") ? "#f3ead6" : "#090814")
     .nodeVisibility(n => visSet.has(n.id))
     .linkVisibility(l => activeRelTypes.has(l.relation) && visSet.has(linkNodeId(l.from)) && visSet.has(linkNodeId(l.to)))
+    .nodeOpacity(1)
+    .nodeThreeObject(n => getOpaqueNodeObj(n))
     .nodeColor(G3D.nodeColor())
     .linkColor(G3D.linkColor())
     .linkWidth(G3D.linkWidth())
     .linkDirectionalParticles(G3D.linkDirectionalParticles());
+  apply3DThemeLighting();
+  if (typeof G3D.refresh === "function") G3D.refresh();
 }
 
 function syncModeClass() {
@@ -1314,6 +1531,9 @@ document.getElementById("minimap-wrap").onclick = ev => {
   flyCameraTo({ ...view, x: wx - view.w / 2, y: wy - view.h / 2 }, 300);
 };
 
+const STAR_SVG_ON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+const STAR_SVG_OFF = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+const CLOSE_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>';
 // Inspector
 function inspect(id, recenter = true) {
   selected = id;
@@ -1333,9 +1553,9 @@ function inspect(id, recenter = true) {
         <div class="insp-name">${n.id}</div>
         ${n.name_hi ? `<div class="insp-hi">${n.name_hi}</div>` : ""}
       </div>
-      <div style="display:flex;gap:4px">
-        <button class="icon-btn" id="bm-btn" style="height:28px;padding:0 8px" title="Bookmark character" aria-label="Bookmark">${isBm ? "★" : "☆"}</button>
-        <button class="icon-btn" id="insp-close" style="height:28px;padding:0 8px" aria-label="Close inspector">✕</button>
+      <div style="display:flex;gap:6px">
+        <button class="icon-btn" id="bm-btn" style="height:30px;padding:0 8px" title="Bookmark character" aria-label="Bookmark">${isBm ? STAR_SVG_ON : STAR_SVG_OFF}</button>
+        <button class="icon-btn" id="insp-close" style="height:30px;padding:0 8px" aria-label="Close inspector">${CLOSE_SVG}</button>
       </div>
     </div>
     ${meta ? `<div class="insp-meta">${meta}</div>` : ""}
@@ -1367,13 +1587,15 @@ function inspect(id, recenter = true) {
     }).join("") || '<div class="stat-line">No attested links in graph yet.</div>'}
   `;
   box.classList.add("open");
+  document.body.classList.add("inspector-open");
   document.getElementById("bm-btn").onclick = e => {
-    if (bookmarks.has(id)) { bookmarks.delete(id); e.target.textContent = "☆"; }
-    else { bookmarks.add(id); e.target.textContent = "★"; }
+    const btn = e.currentTarget;
+    if (bookmarks.has(id)) { bookmarks.delete(id); btn.innerHTML = STAR_SVG_OFF; }
+    else { bookmarks.add(id); btn.innerHTML = STAR_SVG_ON; }
     saveBookmarks();
   };
   document.getElementById("insp-cmp-btn").onclick = () => openCompare(id, selected === "Krishna" ? "Arjuna" : "Krishna");
-  document.getElementById("insp-close").onclick = () => { box.classList.remove("open"); selected = null; renderTree(); refresh3D(); };
+  document.getElementById("insp-close").onclick = () => { box.classList.remove("open"); document.body.classList.remove("inspector-open"); selected = null; renderTree(); refresh3D(); };
   document.getElementById("copy-pr-btn").onclick = e => copyText(promptText, e.target);
   document.getElementById("dl-svg-btn").onclick = () => downloadSvgChar(id);
   if (layout === "sphere3d" && G3D && adj.has(id)) {
@@ -1595,6 +1817,7 @@ document.getElementById("zoom-fit").onclick = () => {
 function resetAll() {
   selected = null; pathNodes = new Set(); pathEdges = new Set(); focusHops = 0;
   document.getElementById("inspector").classList.remove("open");
+  document.body.classList.remove("inspector-open");
   document.getElementById("search").value = "";
   ["trad","yuga-sel","race-sel","realm-sel","verified-sel"].forEach(id => document.getElementById(id).value = "");
   yugaBar.querySelectorAll(".ypill").forEach(p => p.classList.toggle("active", p.dataset.yuga === ""));
@@ -1645,7 +1868,7 @@ window.addEventListener("keydown", e => {
 
 // Smooth pan & wheel zoom
 let dragging = false, sx = 0, sy = 0;
-svg.addEventListener("click", () => { if (selected) { selected = null; document.getElementById("inspector").classList.remove("open"); renderTree(); updateMinimap(); } });
+svg.addEventListener("click", () => { if (selected) { selected = null; document.getElementById("inspector").classList.remove("open"); document.body.classList.remove("inspector-open"); renderTree(); updateMinimap(); } });
 svg.addEventListener("pointerdown", e => { if (e.target.closest(".node-g")) return; dragging = true; sx = e.clientX; sy = e.clientY; if (camRaf) cancelAnimationFrame(camRaf); });
 window.addEventListener("pointerup", () => dragging = false);
 window.addEventListener("pointermove", e => {
@@ -1671,6 +1894,9 @@ function applyHash() {
     if (pa && pb) { document.getElementById("from-inp").value = pa; document.getElementById("to-inp").value = pb; runPath(pa, pb); }
   } else if (hash && charMap.has(hash)) {
     inspect(hash, true);
+    if (layout === "sphere3d" && G3D && adj.has(hash)) {
+      setTimeout(() => { if (selected === hash) fly3DToNode(hash); }, 900);
+    }
   }
 }
 window.addEventListener("hashchange", applyHash);
