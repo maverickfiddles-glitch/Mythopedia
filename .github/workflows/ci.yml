@@ -17,6 +17,28 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
+      - name: Verify bare zero-dep Python import & catalog integrity
+        run: |
+          PYTHONPATH=src python -c "
+          import json
+          from pathlib import Path
+          import mythology_library as ml
+
+          d = json.loads(Path('src/mythology_library/data/mythology_characters.json').read_text(encoding='utf-8'))
+          chars = d['characters']
+          rels = d['relations']
+          names = [c['name'].lower() for c in chars]
+          assert len(names) == len(set(names)), 'Duplicate character names detected!'
+          edge_keys = [(e['from'].lower(), e['relation'], e['to'].lower()) for e in rels]
+          assert len(edge_keys) == len(set(edge_keys)), 'Duplicate relation edges detected!'
+          for c in chars:
+              assert c.get('name') and c.get('tradition') and c.get('archetype')
+              assert len(c.get('skin', [])) == 3 and len(c.get('robe', [])) == 3 and len(c.get('trim', [])) == 3
+          st = ml.stats()
+          ts = ml.tree_stats()
+          assert st['total'] == len(chars) and ts['total_edges'] == len(rels)
+          print(f'Catalog OK: {st[\"total\"]} chars, {st[\"scripture_verified\"]} verified, {ts[\"total_edges\"]} edges')
+          "
       - name: Install package with render & test tools
         run: |
           python -m pip install --upgrade pip

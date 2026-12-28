@@ -1,0 +1,74 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          registry-url: "https://registry.npmjs.org"
+
+      - name: Install Python deps & run tests
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[render]" pytest build
+          pytest -q
+
+      - name: Run Node.js / npm tests
+        run: npm test
+
+      - name: Build Python sdist, wheel & npm tarball
+        run: |
+          python -m build
+          npm pack --pack-destination dist
+
+      - name: Create GitHub Release with build artifacts
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dist/*.whl
+            dist/*.tar.gz
+            dist/*.tgz
+            tree.html
+
+      - name: Publish to PyPI (only when PYPI_API_TOKEN secret is set)
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          TWINE_USERNAME: __token__
+          TWINE_PASSWORD: ${{ secrets.PYPI_API_TOKEN }}
+        run: |
+          if [ -n "$TWINE_PASSWORD" ]; then
+            pip install twine
+            twine upload dist/*.whl dist/*.tar.gz
+          else
+            echo "PYPI_API_TOKEN not configured — skipping PyPI upload."
+          fi
+
+      - name: Publish to npm (only when NPM_TOKEN secret is set)
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -n "$NODE_AUTH_TOKEN" ]; then
+            npm publish --access public
+          else
+            echo "NPM_TOKEN not configured — skipping npm upload."
+          fi
