@@ -49,6 +49,15 @@ test("alias and Devanagari lookup plus resolveCast", () => {
     cast.map((c) => c.name),
     ["Hayagriva", "Varaha"],
   );
+
+  // Place stubs (Vaikuntha) and vahana beasts (Nandi) are filtered out by default
+  assert.deepEqual(esm.resolveCast("Vishnu in Vaikuntha", "Vishnu rests in Vaikuntha.").map((c) => c.name), ["Vishnu"]);
+  assert.deepEqual(esm.resolveCast("Shiva and Nandi", "Shiva rode with Nandi.").map((c) => c.name), ["Shiva"]);
+  assert.deepEqual(esm.resolveCast("Shiva and Nandi", "Shiva rode with Nandi.", "", { includeMounts: true }).map((c) => c.name), ["Shiva", "Nandi"]);
+  assert.equal(esm.getCharacter("Vaikuntha").entity_type, "place");
+  assert.equal(esm.getCharacter("Nandi").entity_type, "vahana_beast");
+  assert.equal(esm.getCharacter("Ganesha").name, "Gajanana");
+  assert.equal(esm.getCharacter("Ushanas").name, "Shukracharya");
 });
 
 test("relationship tree, shortest paths, and Mermaid export", () => {

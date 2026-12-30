@@ -57,6 +57,7 @@ class CharacterRecord:
     festivals: tuple[str, ...] = field(default_factory=tuple)
     symbolism: str = ""
     reference_url: str = ""
+    entity_type: str = "character"
 
     @property
     def visual_description(self) -> str:
@@ -161,6 +162,7 @@ def _load_records() -> tuple[CharacterRecord, ...]:
                 festivals=tuple(str(x) for x in (e.get("festivals") or ())),
                 symbolism=str(e.get("symbolism", "")),
                 reference_url=str(e.get("reference_url", "")),
+                entity_type=str(e.get("entity_type", "character")),
             )
         )
     return tuple(out)
@@ -258,13 +260,30 @@ def search_characters(query: str, *, verified_only: bool = False, limit: int = 2
     return [r for _, r in hits[: max(0, limit)]]
 
 
-def resolve_cast(story_title: str, script: str, scene_text: str = "") -> list[CharacterRecord]:
-    """Resolve matching `CharacterRecord[]` for any English or Hindi animated reel script."""
+def resolve_cast(
+    story_title: str,
+    script: str,
+    scene_text: str = "",
+    *,
+    include_places: bool = False,
+    include_mounts: bool = False,
+) -> list[CharacterRecord]:
+    """Resolve matching `CharacterRecord[]` for any English or Hindi animated reel script.
+
+    By default filters out ``entity_type == "place"`` stubs (e.g. Vaikuntha) and
+    ``entity_type == "vahana_beast"`` mounts (e.g. Nandi, Garuda, Airavata, Mushika)
+    so downstream cast resolvers never spawn duplicate places or humanoid mounts.
+    """
     idx = _index_by_name()
     scene = scene_text or script
     hits: list[CharacterRecord] = []
     seen: set[str] = set()
     skip = {"haha", "huhu", "lava", "havan"}
+
+    def _allowed(rec: CharacterRecord) -> bool:
+        if not include_places and rec.entity_type == "place":
+            return False
+        return include_mounts or rec.entity_type != "vahana_beast"
 
     def _scan(text: str) -> list[CharacterRecord]:
         toks = re.findall(r"[A-Za-z]+|[\u0900-\u097f]+", text or "")
@@ -272,7 +291,7 @@ def resolve_cast(story_title: str, script: str, scene_text: str = "") -> list[Ch
         for i in range(len(toks) - 1):
             bg = f"{toks[i].lower()} {toks[i + 1].lower()}"
             rec = idx.get(bg)
-            if rec and rec.name not in seen:
+            if rec and rec.name not in seen and _allowed(rec):
                 found.append(rec)
                 seen.add(rec.name)
         for raw_t in toks:
@@ -280,7 +299,7 @@ def resolve_cast(story_title: str, script: str, scene_text: str = "") -> list[Ch
             if t in skip and raw_t[:1].isascii() and not raw_t[0].isupper():
                 continue
             rec = idx.get(t) or idx.get(raw_t)
-            if rec and rec.name not in seen:
+            if rec and rec.name not in seen and _allowed(rec):
                 found.append(rec)
                 seen.add(rec.name)
         return found

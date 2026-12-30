@@ -516,7 +516,7 @@ def draw_archetype_character(
     trim = GOLD_DEEP if silhouette else sheet.trim
     n_arms = getattr(sheet, "arms", 2)
     expression = getattr(sheet, "expression", "serene")
-    is_meditate = arch == "ascetic_sage" and getattr(sheet, "pose", "") == "meditate"
+    is_meditate = getattr(sheet, "pose", "") == "meditate"
 
     # Ground shadow scaled to build
     sh_rx = (96 if arch == "asura_giant" else (70 if arch == "child_innocent" else 84)) * s

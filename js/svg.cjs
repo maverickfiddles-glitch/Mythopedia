@@ -737,7 +737,7 @@ function renderCharacterSvg(rec, opts = {}) {
   // 5. Humanoid Archetypes (9 distinct proportions, poses, draperies & arm counts)
   const arch = rec.archetype || "royal_monarch";
   const hg = rec.headgear || "none";
-  const isMeditate = arch === "ascetic_sage" && rec.pose === "meditate";
+  const isMeditate = rec.pose === "meditate";
   const isArcher = arch === "hero_archer";
   const isFemale = Boolean(rec.is_female || arch === "woman_grace" || arch === "elder_woman");
   const cy = isMeditate ? floorY - 44 * s : floorY - 148 * s;

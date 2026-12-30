@@ -115,6 +115,7 @@ function normalizeCharacter(e, fallbacks = {}) {
     festivals: Array.isArray(e.festivals) ? e.festivals.map(String) : [],
     symbolism: String(e.symbolism || ""),
     reference_url: String(e.reference_url || ""),
+    entity_type: String(e.entity_type || "character"),
   };
   rec.visual_description = buildVisualDescription(rec);
   return Object.freeze(rec);
@@ -276,12 +277,20 @@ function createMythologyLibrary(raw) {
     return hits.slice(0, Math.max(0, limit)).map(([, r]) => r);
   }
 
-  function resolveCast(storyTitle, script, sceneText = "") {
+  function resolveCast(storyTitle, script, sceneText = "", opts = {}) {
+    const includePlaces = Boolean(opts && opts.includePlaces);
+    const includeMounts = Boolean(opts && opts.includeMounts);
     const scene = sceneText || script;
     const hits = [];
     const seen = new Set();
     const skip = new Set(["haha", "huhu", "lava", "havan"]);
     const tokenRe = /[A-Za-z]+|[\u0900-\u097f]+/g;
+    const allowed = (rec) => {
+      const et = rec.entity_type || "character";
+      if (!includePlaces && et === "place") return false;
+      if (!includeMounts && et === "vahana_beast") return false;
+      return true;
+    };
 
     const scan = (text) => {
       const toks = String(text || "").match(tokenRe) || [];
@@ -289,7 +298,7 @@ function createMythologyLibrary(raw) {
       for (let i = 0; i < toks.length - 1; i++) {
         const bg = `${toks[i].toLowerCase()} ${toks[i + 1].toLowerCase()}`;
         const rec = index.get(bg);
-        if (rec && !seen.has(rec.name)) {
+        if (rec && !seen.has(rec.name) && allowed(rec)) {
           found.push(rec);
           seen.add(rec.name);
         }
@@ -300,7 +309,7 @@ function createMythologyLibrary(raw) {
         const isAsciiLower = ch >= "a" && ch <= "z";
         if (skip.has(t) && isAsciiLower) continue;
         const rec = index.get(t) || index.get(rawT);
-        if (rec && !seen.has(rec.name)) {
+        if (rec && !seen.has(rec.name) && allowed(rec)) {
           found.push(rec);
           seen.add(rec.name);
         }

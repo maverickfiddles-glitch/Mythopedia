@@ -44,6 +44,7 @@ export interface CharacterRecord {
   readonly festivals: readonly string[];
   readonly symbolism: string;
   readonly reference_url: string;
+  readonly entity_type?: "character" | "place" | "vahana_beast" | "concept" | string;
   readonly visual_description: string;
 }
 

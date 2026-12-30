@@ -63,6 +63,8 @@
   },
   "devDependencies": {
     "@resvg/resvg-js": "^2.6.2",
+    "gsap": "^3.15.1",
+    "lucide-static": "^1.97.0",
     "svgo": "^4.1.0",
     "typescript": "5.8"
   }

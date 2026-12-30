@@ -26,6 +26,19 @@ from pathlib import Path
 from mythology_library.catalog import _data_path
 
 _SVG_JS_PATH = Path(__file__).resolve().parents[2] / "js" / "svg.cjs"
+_LUCIDE_DIR = Path(__file__).resolve().parents[2] / "node_modules" / "lucide-static" / "icons"
+
+
+def _lucide_icon(name: str, size: int = 14) -> str:
+    p = _LUCIDE_DIR / f"{name}.svg"
+    if p.is_file():
+        svg = p.read_text(encoding="utf-8")
+        svg = re.sub(r"<!--.*?-->\s*", "", svg, flags=re.DOTALL)
+        svg = re.sub(r'width="\d+"', f'width="{size}"', svg, count=1)
+        svg = re.sub(r'height="\d+"', f'height="{size}"', svg, count=1)
+        svg = re.sub(r"\s+", " ", svg).strip()
+        return svg.replace('"', "'")
+    return ""
 
 
 def _inline_svg_renderer_js() -> str:
@@ -110,6 +123,11 @@ def build_tree_html(out_path: str | Path = "tree.html") -> Path:
         "fallbacks": raw.get("race_visual_fallbacks", {}),
     }, ensure_ascii=False, separators=(",", ":"))
     svg_js = _inline_svg_renderer_js()
+    ico_flip = _lucide_icon("flip-horizontal-2", 12)
+    ico_sparkles = _lucide_icon("sparkles", 12)
+    ico_compare = _lucide_icon("columns-2", 13)
+    ico_copy = _lucide_icon("copy", 13)
+    ico_download = _lucide_icon("download", 13)
 
     html = f"""<!doctype html>
 <html lang="en">
@@ -1827,15 +1845,15 @@ function inspect(id, recenter = true, fromBack = false) {{
       <div class="sprite-stage" id="insp-stage-wrap">
         <div id="insp-stage">${{renderCharacterSvg(n, {{width:260, height:340, facing:inspFacing, pedestal:inspPedestal}})}}</div>
         <div class="stage-hud">
-          <button class="stage-pill" id="insp-face-btn" title="Flip character facing direction">Facing: R</button>
-          <button class="stage-pill" id="insp-ped-btn" title="Cycle pedestal style">Base: ${{inspPedestal}}</button>
+          <button class="stage-pill" id="insp-face-btn" title="Flip character facing direction">{ico_flip} Facing: R</button>
+          <button class="stage-pill" id="insp-ped-btn" title="Cycle pedestal style">{ico_sparkles} Base: ${{inspPedestal}}</button>
         </div>
       </div>
       <div class="insp-actions">
-        <button class="insp-act-btn primary" id="insp-cmp-btn">Compare</button>
-        <button class="insp-act-btn" id="copy-pr-btn">Prompt</button>
+        <button class="insp-act-btn primary" id="insp-cmp-btn">{ico_compare} Compare</button>
+        <button class="insp-act-btn" id="copy-pr-btn">{ico_copy} Prompt</button>
         <div class="insp-export-wrap">
-          <button class="insp-act-btn" id="insp-exp-toggle" style="width:100%" aria-haspopup="menu" aria-expanded="false">Export ▾</button>
+          <button class="insp-act-btn" id="insp-exp-toggle" style="width:100%" aria-haspopup="menu" aria-expanded="false">{ico_download} Export</button>
           <div class="insp-export-menu" id="insp-exp-menu" role="menu">
             <button class="insp-menu-item" id="copy-svg-btn" role="menuitem">Copy SVG <span>Vector</span></button>
             <button class="insp-menu-item" id="dl-svg-btn" role="menuitem">Download SVG <span>.svg</span></button>
@@ -1915,8 +1933,8 @@ function inspect(id, recenter = true, fromBack = false) {{
   }};
   const renderInspStage = () => {{
     document.getElementById("insp-stage").innerHTML = renderCharacterSvg(n, {{width:260, height:340, facing:inspFacing, pedestal:inspPedestal}});
-    document.getElementById("insp-face-btn").textContent = "Facing: " + (inspFacing === 1 ? "R" : "L");
-    document.getElementById("insp-ped-btn").textContent = "Base: " + inspPedestal;
+    document.getElementById("insp-face-btn").innerHTML = "{ico_flip} Facing: " + (inspFacing === 1 ? "R" : "L");
+    document.getElementById("insp-ped-btn").innerHTML = "{ico_sparkles} Base: " + inspPedestal;
   }};
   document.getElementById("insp-face-btn").onclick = () => {{ inspFacing = inspFacing === 1 ? -1 : 1; renderInspStage(); }};
   document.getElementById("insp-ped-btn").onclick = () => {{

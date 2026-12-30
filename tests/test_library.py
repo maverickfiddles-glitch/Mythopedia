@@ -128,3 +128,28 @@ def test_exports_and_cli(capsys, tmp_path: Path) -> None:
     csv_out = ml.export_catalog(tmp_path / "chars.csv", fmt="csv", verified_only=True)
     header = csv_out.read_text(encoding="utf-8").splitlines()[0]
     assert "name_hi" in header and "aliases" in header and "pronunciation" in header
+
+
+def test_version_sync_and_entity_type_filtering() -> None:
+    import re
+    pyp = (Path(__file__).resolve().parent.parent / "pyproject.toml").read_text(encoding="utf-8")
+    m = re.search(r'^version\s*=\s*"([^"]+)"', pyp, re.MULTILINE)
+    assert m and ml.__version__ == m.group(1)
+
+    assert ml.get_character("Vaikuntha").entity_type == "place"
+    assert ml.get_character("Nandi").entity_type == "vahana_beast"
+    assert ml.get_character("Garuda").entity_type == "vahana_beast"
+    assert ml.get_character("Mushika").entity_type == "vahana_beast"
+    assert ml.get_character("Vishnu").entity_type == "character"
+
+    # Default resolve_cast filters out place stubs (Vaikuntha) and mount beasts (Nandi)
+    cast_v = ml.resolve_cast("Vishnu in Vaikuntha", "Vishnu rests in Vaikuntha.")
+    assert [c.name for c in cast_v] == ["Vishnu"]
+    cast_n = ml.resolve_cast("Shiva and Nandi", "Shiva rode with Nandi.")
+    assert [c.name for c in cast_n] == ["Shiva"]
+    cast_with_mount = ml.resolve_cast("Shiva and Nandi", "Shiva rode with Nandi.", include_mounts=True)
+    assert [c.name for c in cast_with_mount] == ["Shiva", "Nandi"]
+
+    # Alias collision fixes: deterministic lookup
+    assert ml.get_character("Ganesha").name == "Gajanana"
+    assert ml.get_character("Ushanas").name == "Shukracharya"

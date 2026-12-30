@@ -33,7 +33,40 @@ def main() -> int:
         print(f"DANGLING RELATION ENDPOINTS ({len(dangling)}): {dangling[:10]}", file=sys.stderr)
         return 1
 
-    print(f"OK: {len(data['characters'])} characters, {len(data['relations'])} relations, 0 schema errors, 0 dangling edges.")
+    realms = {c.get("realm", "").lower() for c in data["characters"] if c.get("realm")}
+    untagged_places = [
+        c["name"] for c in data["characters"]
+        if c["name"].lower() in realms and c.get("entity_type") != "place"
+    ]
+    if untagged_places:
+        print(f"UNTAGGED PLACE STUBS (name == realm): {untagged_places}", file=sys.stderr)
+        return 1
+
+    alias_owners: dict[str, set[str]] = {}
+    for c in data["characters"]:
+        for a in c.get("aliases") or []:
+            key = a.strip().lower()
+            if key:
+                alias_owners.setdefault(key, set()).add(c["name"])
+    collisions = {k: sorted(v) for k, v in alias_owners.items() if len(v) > 1}
+    if collisions:
+        print(f"ALIAS COLLISIONS ({len(collisions)}): {list(collisions.items())[:10]}", file=sys.stderr)
+        return 1
+
+    import re
+    sys.path.insert(0, str(ROOT / "src"))
+    import mythology_library as ml
+    pyp = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    m = re.search(r'^version\s*=\s*"([^"]+)"', pyp, re.MULTILINE)
+    if m and ml.__version__ != m.group(1):
+        print(f"VERSION DRIFT: __version__={ml.__version__} != pyproject.toml={m.group(1)}", file=sys.stderr)
+        return 1
+
+    print(
+        f"OK: {len(data['characters'])} characters, {len(data['relations'])} relations, "
+        f"0 schema errors, 0 dangling edges, 0 untagged places, 0 alias collisions, "
+        f"version={ml.__version__}."
+    )
     return 0
 
 
