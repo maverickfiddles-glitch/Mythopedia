@@ -1,7 +1,7 @@
 {
   "name": "mythopedia",
-  "version": "1.0.0",
-  "description": "Zero-dependency JavaScript/TypeScript library, CLI, and relationship tree of 1,728 attested Hindu mythological characters and creatures with scripture-grounded visuals and reel helpers.",
+  "version": "1.1.0",
+  "description": "Zero-dependency JavaScript/TypeScript library, CLI, and relationship tree of 1,938 attested Hindu mythological characters and creatures with scripture-grounded visuals and reel helpers.",
   "license": "MIT",
   "author": "maverickfiddles-glitch",
   "repository": {
@@ -33,6 +33,10 @@
       "import": "./js/index.mjs",
       "require": "./js/index.cjs"
     },
+    "./svg": "./js/svg.cjs",
+    "./core": "./js/core.cjs",
+    "./element": "./js/element.mjs",
+    "./schema": "./src/mythology_library/data/catalog.schema.json",
     "./data/mythology_characters.json": "./src/mythology_library/data/mythology_characters.json"
   },
   "bin": {
@@ -43,14 +47,23 @@
     "js/",
     "!js/test.mjs",
     "src/mythology_library/data/mythology_characters.json",
+    "src/mythology_library/data/catalog.schema.json",
     "README.md",
     "LICENSE",
     "CHANGELOG.md"
   ],
   "scripts": {
-    "test": "node --test js/test.mjs"
+    "test": "node --test js/test.mjs",
+    "typecheck": "tsc --noEmit",
+    "visual-qa": "node scripts/visual_qa.mjs",
+    "check": "npm test && npm run typecheck && npm run visual-qa"
   },
   "engines": {
     "node": ">=18.18.0"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "svgo": "^4.1.0",
+    "typescript": "5.8"
   }
 }

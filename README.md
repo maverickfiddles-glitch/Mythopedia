@@ -1,4 +1,4 @@
-# `Mythopedia` (`hindu-mythology-characters` / `mythology_library`) — v1.0.0
+# `Mythopedia` (`hindu-mythology-characters` / `mythology_library`) — v1.1.0
 
 [![CI](https://github.com/maverickfiddles-glitch/Mythopedia/actions/workflows/ci.yml/badge.svg)](https://github.com/maverickfiddles-glitch/Mythopedia/actions/workflows/ci.yml)
 [![Live Encyclopedia](https://img.shields.io/badge/Live%20Atlas-GitHub%20Pages-e0ae3e)](https://maverickfiddles-glitch.github.io/Mythopedia/)
@@ -145,7 +145,9 @@ console.log(h.visual_description, h.name_hi, h.pronunciation);
 const conn = findConnection("Abhimanyu", "Krishna"); // 2 hops + narrative
 const prompt = getPrompt("Varaha", { style: "cinematic", action: "lifting the Earth" });
 const bundle = getEpisodeBundle("Mahabali & Vamana", "King Mahabali welcomed Vamana.");
-const svg = renderCharacterSvg("Vishnu", { width: 360, height: 480 }); // zero-dep SVG sprite!
+const svg = renderCharacterSvg("Vishnu", { width: 360, height: 480, facing: "right", pedestal: "lotus" }); // zero-dep SVG sprite with data-part/data-pivot rig groups!
+const scene = renderSceneSvg([{ character: "Rama", facing: 1 }, { character: "Hanuman", facing: -1, pedestal: "lotus" }]);
+// Subpath exports: "mythopedia/svg", "mythopedia/core", "mythopedia/schema", "mythopedia/element" (bundler-ready <mythopedia-sprite> Web Component)
 ```
 
 ```bash

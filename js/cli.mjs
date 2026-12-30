@@ -87,6 +87,8 @@ switch (cmd) {
         width: Number(getFlag("--width", "360")),
         height: Number(getFlag("--height", "480")),
         background: getFlag("--bg", "transparent"),
+        facing: getFlag("--facing", "1") === "-1" || getFlag("--facing", "1") === "left" ? -1 : 1,
+        pedestal: getFlag("--pedestal", "none"),
       }) + "\n",
     );
     break;
@@ -105,7 +107,7 @@ switch (cmd) {
         "  path <from> <to>",
         "  prompt <name> [--style miniature|cinematic|scroll|3d] [--action TEXT]",
         "  bundle <title> <script> [--style STYLE]",
-        "  svg <name> [--width N] [--height N] [--bg COLOR]",
+        "  svg <name> [--width N] [--height N] [--bg COLOR] [--facing left|right] [--pedestal none|lotus|arch]",
       ].join("\n") + "\n",
     );
     process.exit(cmd ? 1 : 0);

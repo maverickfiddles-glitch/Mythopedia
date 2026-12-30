@@ -4,11 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hindu-mythology-characters"
-version = "1.0.0"
+version = "1.1.0"
 description = "Importable Python library and CLI of attested Indian mythological characters, scripture-grounded visual descriptions, deeds, and transparent sprite rendering for animated reels."
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = "MIT"
 authors = [{ name = "Quixie" }]
 keywords = ["mythology", "hindu", "puranas", "mahabharata", "ramayana", "animation", "reels"]
 dependencies = []

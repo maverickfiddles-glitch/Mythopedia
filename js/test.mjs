@@ -113,13 +113,45 @@ test("CLI runs stats and prompt cleanly", () => {
   const svg = esm.renderCharacterSvg("Vishnu", { width: 320, height: 420 });
   assert.match(svg, /^<svg xmlns=/);
   assert.match(svg, /Vishnu/);
+  assert.match(svg, /<linearGradient /);
   const nagaSvg = esm.renderCharacterSvg("Vasuki");
   assert.match(nagaSvg, /<svg /);
+  assert.notEqual(svg.match(/id="mp\d+-gold"/)?.[0], nagaSvg.match(/id="mp\d+-gold"/)?.[0]);
   const dogSvg = esm.renderCharacterSvg("Shyama Dog");
   assert.match(dogSvg, /<svg /);
+  const matsyaSvg = esm.renderCharacterSvg("Matsya");
+  assert.match(matsyaSvg, /data-archetype="aquatic"/);
+  assert.match(matsyaSvg, /data-part="rig"/);
+  const gandhariSvg = esm.renderCharacterSvg("Gandhari");
+  assert.match(gandhariSvg, /data-headgear="blindfold"/);
+  assert.match(gandhariSvg, /data-part="face"/);
+  const narasimhaSvg = esm.renderCharacterSvg("Narasimha");
+  assert.match(narasimhaSvg, /data-headgear="lion_mane"/);
+  assert.match(narasimhaSvg, /data-part="head"/);
+  const ramaLeft = esm.renderCharacterSvg("Rama", { facing: -1 });
+  assert.match(ramaLeft, /data-facing="-1"/);
+  assert.match(ramaLeft, /scale\(-1 1\)/);
+  const durgaPed = esm.renderCharacterSvg("Durga", { pedestal: "arch" });
+  assert.match(durgaPed, /data-part="pedestal"/);
 
-  const svgCli = execFileSync(process.execPath, [cli, "svg", "Rama"], { encoding: "utf8" });
+  const svgCli = execFileSync(process.execPath, [cli, "svg", "Rama", "--facing", "left", "--pedestal", "lotus"], { encoding: "utf8" });
   assert.match(svgCli, /^<svg /);
+  assert.match(svgCli, /data-facing="-1"/);
+  assert.match(svgCli, /data-part="pedestal"/);
+
+  const durga8 = esm.renderCharacterSvg({ ...esm.getCharacter("Durga"), arms: 8 }, { pedestal: "arch" });
+  assert.match(durga8, /data-part="arms-back"/);
+  assert.match(durga8, /data-part="pedestal"/);
+  assert.match(durga8, /data-part="head" data-pivot="/);
+  assert.match(durga8, /data-part="arm-right" data-pivot="/);
+
+  const scene = esm.renderSceneSvg(
+    [{ character: "Rama", facing: 1 }, { character: "Hanuman", facing: -1, pedestal: "lotus" }],
+    { width: 800, height: 500, title: "Rama & Hanuman" },
+  );
+  assert.match(scene, /^<svg xmlns=/);
+  assert.match(scene, /Rama &amp; Hanuman/);
+  assert.match(scene, /data-facing="-1"/);
 
   const promptOut = execFileSync(process.execPath, [cli, "prompt", "Varaha", "--style", "scroll"], {
     encoding: "utf8",

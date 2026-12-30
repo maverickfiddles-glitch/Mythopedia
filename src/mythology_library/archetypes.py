@@ -196,8 +196,12 @@ def _draw_hair_and_headgear(
         d.arc([hx - 40 * s, hy - 42 * s, hx + 40 * s, hy + 34 * s], start=150, end=30, fill=robe, width=max(7, int(12 * s)))
         d.arc([hx - 40 * s, hy - 42 * s, hx + 40 * s, hy + 34 * s], start=150, end=30, fill=GOLD_HI, width=2)
     elif hg == "ten_crown":
-        for ox in (-36, -18, 0, 18, 36):
-            d.polygon([(hx + ox * s - 9 * s, hy - 26 * s), (hx + ox * s, hy - 76 * s), (hx + ox * s + 9 * s, hy - 26 * s)], fill=GOLD, outline=INK)
+        for ox, oy, hr in ((-38, -2, 11), (-23, -3, 13), (23, -3, 13), (38, -2, 11)):
+            d.ellipse([hx + (ox - hr) * s, hy + (oy - hr) * s, hx + (ox + hr) * s, hy + (oy + hr) * s], fill=_shade(skin, 0.86), outline=INK, width=2)
+        for ox in (-36, -22, -11, 0, 11, 22, 36):
+            th = 84 if ox == 0 else (72 if abs(ox) == 11 else (60 if abs(ox) == 22 else 48))
+            d.polygon([(hx + (ox - 7) * s, hy - 24 * s), (hx + ox * s, hy - th * s), (hx + (ox + 7) * s, hy - 24 * s)], fill=GOLD, outline=INK)
+        d.rounded_rectangle([hx - 36 * s, hy - 30 * s, hx + 36 * s, hy - 20 * s], radius=4, fill=GOLD_HI, outline=INK, width=2)
     elif hg == "elephant":
         d.ellipse([hx - 60 * s, hy - 32 * s, hx - 16 * s, hy + 30 * s], fill=skin, outline=INK, width=3)
         d.ellipse([hx + 16 * s, hy - 32 * s, hx + 60 * s, hy + 30 * s], fill=skin, outline=INK, width=3)
@@ -268,11 +272,15 @@ def _draw_prop(d: ImageDraw.ImageDraw, prop: str, ha: tuple[float, float], hx: f
         for tx in (-28, 0, 28):
             d.line([(ha[0] + tx * s, ty_top + 42 * s), (ha[0] + tx * s, ty_top - (22 if tx == 0 else 4) * s)], fill=GOLD_HI, width=5)
     elif prop == "chakra":
-        r = 36 * s
+        r = 32 * s
         ang = t * 115.0
-        d.ellipse([ha[0] - r * 1.6, ha[1] - 36 * s - r * 1.6, ha[0] + r * 1.6, ha[1] - 36 * s + r * 1.6], fill=(255, 224, 118, 72))
-        pts = [(ha[0] + math.cos(math.radians(ang + i * 22.5)) * (r if i % 2 == 0 else r * 0.68), ha[1] - 36 * s + math.sin(math.radians(ang + i * 22.5)) * (r if i % 2 == 0 else r * 0.68)) for i in range(16)]
-        d.polygon(pts, fill=GOLD_HI, outline=INK)
+        cy_c = ha[1] - 36 * s
+        for i in range(8):
+            a_r = math.radians(ang + i * 45.0)
+            d.line([(ha[0], cy_c), (ha[0] + math.cos(a_r) * r * 1.25, cy_c + math.sin(a_r) * r * 1.25)], fill=GOLD, width=max(2, int(4 * s)))
+        d.ellipse([ha[0] - r, cy_c - r, ha[0] + r, cy_c + r], outline=INK, width=max(4, int(7 * s)))
+        d.ellipse([ha[0] - r, cy_c - r, ha[0] + r, cy_c + r], outline=GOLD_HI, width=max(2, int(4 * s)))
+        d.ellipse([ha[0] - 8 * s, cy_c - 8 * s, ha[0] + 8 * s, cy_c + 8 * s], fill=GOLD_HI, outline=INK, width=2)
     elif prop == "conch":
         d.ellipse([ha[0] - 18 * s, ha[1] - 28 * s, ha[0] + 18 * s, ha[1] + 12 * s], fill=CREAM, outline=INK, width=2)
         d.polygon([(ha[0] - 8 * s, ha[1] - 24 * s), (ha[0], ha[1] - 46 * s), (ha[0] + 8 * s, ha[1] - 24 * s)], fill=CREAM, outline=INK)
@@ -362,10 +370,14 @@ def _draw_animal(d: ImageDraw.ImageDraw, sheet: Any, cx: float, floor_y: float, 
     # Tail
     sw = math.sin(t * 5.0) * 14.0 * s
     d.line([(cx - f * 88 * s, by - 14 * s), (cx - f * 128 * s, by + 18 * s + sw)], fill=INK, width=max(6, int(10 * s)), joint="curve")
-    # 4 legs with gentle stride
+    # 4 legs with gentle stride & dark hooves
     for ox, ds in ((-64, step), (-42, -step), (42, -step), (64, step)):
         d.line([(cx + ox * s, by + 22 * s), (cx + ox * s + ds, floor_y - 4)], fill=INK, width=max(10, int(20 * s)))
         d.line([(cx + ox * s, by + 22 * s), (cx + ox * s + ds, floor_y - 4)], fill=_shade(body, 0.85), width=max(7, int(13 * s)))
+        d.ellipse([cx + ox * s + ds - 9 * s, floor_y - 9, cx + ox * s + ds + 9 * s, floor_y + 1], fill=(38, 28, 24, 255), outline=INK, width=1)
+    # Bull shoulder hump
+    if sp == "bull":
+        d.ellipse([cx + f * 20 * s - 24 * s, by - 70 * s, cx + f * 20 * s + 24 * s, by - 32 * s], fill=body, outline=INK, width=3)
     # Sculpted barrel body + optional royal saddle cloth
     d.ellipse([cx - 98 * s, by - 54 * s, cx + 98 * s, by + 44 * s], fill=body, outline=INK, width=3)
     if sp in ("bull", "buffalo", "horse", "elephant"):
@@ -447,6 +459,7 @@ def _draw_aquatic(d: ImageDraw.ImageDraw, sheet: Any, cx: float, floor_y: float,
         d.polygon([(cx - f * 86 * s, cy), (cx - f * 158 * s, cy - 64 * s), (cx - f * 158 * s, cy + 64 * s)], fill=sheet.trim, outline=INK)
         d.ellipse([cx - 98 * s, cy - 58 * s, cx + 98 * s, cy + 58 * s], fill=body, outline=GOLD, width=4)
         d.polygon([(cx - f * 24 * s, cy - 52 * s), (cx - f * 6 * s, cy - 98 * s), (cx + f * 32 * s, cy - 46 * s)], fill=GOLD_HI, outline=INK)
+        d.polygon([(cx + f * 42 * s, cy - 50 * s), (cx + f * 70 * s, cy - 50 * s), (cx + f * 56 * s, cy - 86 * s)], fill=GOLD, outline=INK)
         d.ellipse([cx + f * 58 * s - 8 * s, cy - 16 * s, cx + f * 58 * s + 8 * s, cy], fill=CREAM, outline=INK, width=2)
         d.ellipse([cx + f * 58 * s - 3 * s, cy - 12 * s, cx + f * 58 * s + 3 * s, cy - 4 * s], fill=INK)
 
@@ -543,26 +556,32 @@ def draw_archetype_character(
 
     # Lower body: distinct silhouette per archetype!
     if is_meditate:
-        # Cross-legged padmasana lotus posture
-        d.ellipse([cx - 82 * s, floor_y - 62 * s, cx + 82 * s, floor_y - 4 * s], fill=robe, outline=INK, width=3)
-        d.ellipse([cx - 58 * s, floor_y - 46 * s, cx + 58 * s, floor_y - 8 * s], fill=trim, outline=INK, width=2)
+        # Cross-legged padmasana lotus posture with lotus cushion and folded knees
+        d.ellipse([cx - 88 * s, floor_y - 34 * s, cx + 88 * s, floor_y + 2 * s], fill=GOLD, outline=INK, width=3)
+        d.ellipse([cx - 76 * s, floor_y - 64 * s, cx + 76 * s, floor_y - 10 * s], fill=robe, outline=INK, width=3)
+        d.ellipse([cx - 64 * s, floor_y - 44 * s, cx - 10 * s, floor_y - 12 * s], fill=trim, outline=INK, width=2)
+        d.ellipse([cx + 10 * s, floor_y - 44 * s, cx + 64 * s, floor_y - 12 * s], fill=trim, outline=INK, width=2)
     elif sheet.is_female or arch in ("woman_grace", "elder_woman"):
         sway_h = 8 * s if arch == "woman_grace" else 0
-        d.polygon([(cx - waist_w * 1.4 * s, cy - 4 * s), (cx + waist_w * 1.4 * s, cy - 4 * s), (cx + 88 * s + sway_h, floor_y - 2 * s), (cx - 82 * s + sway_h, floor_y - 2 * s)], fill=robe, outline=INK)
+        d.ellipse([cx - 32 * s, floor_y - 8 * s, cx - 6 * s, floor_y + 6 * s], fill=skin_sh, outline=INK, width=2)
+        d.ellipse([cx + 6 * s, floor_y - 8 * s, cx + 32 * s, floor_y + 6 * s], fill=skin, outline=INK, width=2)
+        d.polygon([(cx - waist_w * 1.4 * s, cy - 4 * s), (cx + waist_w * 1.4 * s, cy - 4 * s), (cx + 88 * s + sway_h, floor_y - 6 * s), (cx - 82 * s + sway_h, floor_y - 6 * s)], fill=robe, outline=INK)
         for px in (-46, -16, 18, 48):
-            d.line([(cx + px * 0.45 * s, cy + 6 * s), (cx + px * s + sway_h, floor_y - 24 * s)], fill=robe_sh, width=max(2, int(4 * s)))
-        d.rectangle([cx - 82 * s + sway_h, floor_y - 26 * s, cx + 88 * s + sway_h, floor_y - 2 * s], fill=GOLD, outline=INK, width=2)
+            d.line([(cx + px * 0.45 * s, cy + 6 * s), (cx + px * s + sway_h, floor_y - 26 * s)], fill=robe_sh, width=max(2, int(4 * s)))
+        d.rectangle([cx - 82 * s + sway_h, floor_y - 28 * s, cx + 88 * s + sway_h, floor_y - 6 * s], fill=GOLD, outline=INK, width=2)
     elif arch == "hero_archer":
         # Wide athletic lunging stance!
         for (x0, x1, col) in ((-28, -58, skin_sh), (24, 58, skin)):
-            d.polygon([(cx + x0 * s - 14 * s, cy + 56 * s), (cx + x0 * s + 14 * s, cy + 56 * s), (cx + x1 * s + 12 * s, floor_y - 2 * s), (cx + x1 * s - 12 * s, floor_y - 2 * s)], fill=col, outline=INK)
+            d.polygon([(cx + x0 * s - 14 * s, cy + 56 * s), (cx + x0 * s + 14 * s, cy + 56 * s), (cx + x1 * s + 12 * s, floor_y - 6 * s), (cx + x1 * s - 12 * s, floor_y - 6 * s)], fill=col, outline=INK)
+            d.ellipse([cx + x1 * s - 16 * s, floor_y - 10 * s, cx + x1 * s + 18 * s, floor_y + 4 * s], fill=col, outline=INK, width=2)
         d.polygon([(cx - 48 * s, cy - 4 * s), (cx + 52 * s, cy - 4 * s), (cx + 76 * s, cy + 92 * s), (cx - 68 * s, cy + 92 * s)], fill=robe, outline=INK)
         d.rectangle([cx - 68 * s, cy + 78 * s, cx + 76 * s, cy + 92 * s], fill=trim, outline=INK, width=2)
     else:
         for side, col in ((-1, skin_sh), (1, skin)):
             lx = cx + side * (28 if arch == "asura_giant" else 22) * s
             lw = (20 if arch == "asura_giant" else 14) * s
-            d.polygon([(lx - lw, cy + 68 * s), (lx + lw, cy + 68 * s), (lx + lw * 0.85, floor_y - 4 * s), (lx - lw * 0.85, floor_y - 4 * s)], fill=col, outline=INK)
+            d.polygon([(lx - lw, cy + 68 * s), (lx + lw, cy + 68 * s), (lx + lw * 0.85, floor_y - 6 * s), (lx - lw * 0.85, floor_y - 6 * s)], fill=col, outline=INK)
+            d.ellipse([lx - lw * 1.05, floor_y - 10 * s, lx + lw * 1.15, floor_y + 4 * s], fill=col, outline=INK, width=2)
         d.polygon([(cx - sh_w * 0.96 * s, cy - 4 * s), (cx + sh_w * 0.96 * s, cy - 4 * s), (cx + sh_w * 1.24 * s, cy + 98 * s), (cx - sh_w * 1.18 * s, cy + 98 * s)], fill=robe, outline=INK)
         d.rectangle([cx - sh_w * 1.18 * s, cy + 84 * s, cx + sh_w * 1.24 * s, cy + 98 * s], fill=trim, outline=INK, width=2)
     # Waist belt
@@ -575,8 +594,8 @@ def draw_archetype_character(
         left_back_prop = "lotus" if sheet.prop == "conch" else "conch"
         for side, p_name in ((-1, left_back_prop), (1, right_back_prop)):
             ash = (cx + side * sh_w * 0.82 * s, ty + 20 * s)
-            ael = (ash[0] + side * 62 * s, ash[1] - 46 * s)
-            aha = (ael[0] + side * 26 * s, ael[1] - 66 * s + sway * 6)
+            ael = (ash[0] + side * 72 * s, ash[1] - 48 * s)
+            aha = (ael[0] + side * 34 * s, ael[1] - 74 * s + sway * 6)
             d.line([ash, ael, aha], fill=INK, width=int(22 * s), joint="curve")
             d.line([ash, ael, aha], fill=skin_sh, width=int(14 * s), joint="curve")
             d.ellipse([aha[0] - 9 * s, aha[1] - 9 * s, aha[0] + 9 * s, aha[1] + 9 * s], fill=skin, outline=INK, width=2)

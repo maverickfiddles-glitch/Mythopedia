@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.0 — 2026-12-30
+- **Upgraded SVG & Pillow character renderers (`js/svg.cjs`, `src/mythology_library/archetypes.py`):**
+  - Unique per-sprite `<defs>` gradients (`skin`, `robe`, `trim`, `gold`, `aura`, `shadow`), curved anatomical limbs & feet, full parity across all 13 archetypes (fixing `Matsya` aquatic fish vs quadruped), all 15 headgears (including `Krishna` peacock feather, `Ravana` flanking heads + 7-spired crown, `Narasimha` roaring face inside mane, `Gandhari` blindfold, `Hayagriva`, `Varaha`), 6 `hair_style`s, 7 `facial` traits, 8 `expression`s, and 5-hooded `serpent_naga`.
+  - Added 4 props (`vajra`, `parashu`, `ankusha`, `kamandalu`), data-driven back-arm weapon selection from `rec.weapons`, multi-armed `6`/`8`/`10`-arm silhouettes, optional `pedestal` (`"none" | "lotus" | "arch"`), `facing` (`1 | -1 | "left" | "right"`), and semantic `<g data-part="...">` rig groups.
+  - Added parchment-light contrast fixes (`Nandi` horn ink outline, `Matsya` water ripples) and synced `Matsya`/`Nandi` details in `archetypes.py`.
+- **Scene composer, Web Component & subpath exports:**
+  - Added `renderSceneSvg(items, opts)` for multi-character scenes (facing, scale, pedestal) in JS/TS (`ESM`/`CJS`/`.d.ts`).
+  - Added zero-dep `<mythopedia-sprite>` Web Component (`mythopedia/element`), subpath exports (`mythopedia/svg`, `mythopedia/core`, `mythopedia/schema`), and PEP 561 `py.typed`.
+- **Encyclopedia UX & bugfixes (`html_tree.py`, `tree.html`):**
+  - Fixed idle `beaconRaf` loop leak, cached Three.js `SpriteMaterial`s (`labelMatCache`, `coronaMats`), synced `beadMat` on theme switch, and synced tradition legend pills with `#trad`.
+  - Added Inspector **Facing (`R`/`L`)** & **Pedestal (`none`/`lotus`/`arch`)** toggles, **Copy SVG**, **PNG download**, **9:16 Card exporter**, reduced-motion-safe idle CSS animations, **facing-each-other Compare sprites**, and shareable `#compare=`, `#tab=`, `#theme=` URL hashes.
+- **CLI, QA & CI (`js/cli.mjs`, `scripts/`, `.github/workflows/`):**
+  - Added `--facing` and `--pedestal` flags to `mythlib svg`, `npm run typecheck`, `npm run visual-qa` (SVGO + `@resvg/resvg-js` dark/light contact sheets), `npm run check`, `scripts/validate_catalog.py` (`jsonschema` + `catalog.schema.json`), `ruff` checks in CI, and npm provenance in `release.yml`.
+
 ## 1.0.0 — 2026-12-28
 - **Zero dangling relation endpoints (`1,938` exact characters everywhere):** Added the `7` missing attested entries referenced in `relations[]` (`Anjana Elephant`, `Ayu`, `Markandeya`, `Supratika Elephant`, `Thirumangai`, `Urvashi`, `Vamana Elephant` — with `Markandeya` & `Urvashi` promoted to `scripture_verified`, bringing verified profiles to **`178`**), fixed stale `"Kansa"` prose → `"Kamsa"`, and added a **strict dangling-edge CI gate** in `.github/workflows/ci.yml`.
 - **Huge payload compression (`-42.6%` JSON):** Deduplicated repeated `fallback_description` strings into the single top-level `race_visual_fallbacks` map (resolved at runtime in Python `catalog.py`, JS `js/core.cjs`, and `tree.html`).

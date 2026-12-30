@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/maverickfiddles-glitch/Mythopedia/blob/main/src/mythology_library/data/catalog.schema.json",
+  "title": "Mythopedia Catalog Schema",
+  "type": "object",
+  "required": ["characters", "relations"],
+  "properties": {
+    "characters": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "tradition", "archetype", "skin", "robe", "trim"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "tradition": { "type": "string", "minLength": 1 },
+          "archetype": {
+            "type": "string",
+            "enum": [
+              "hero_archer",
+              "royal_monarch",
+              "deity_cosmic",
+              "ascetic_sage",
+              "woman_grace",
+              "child_innocent",
+              "elder_woman",
+              "asura_giant",
+              "beast_bird",
+              "beast_animal",
+              "serpent_naga",
+              "aquatic",
+              "everyday_role"
+            ]
+          },
+          "headgear": {
+            "type": "string",
+            "enum": [
+              "none",
+              "mukut",
+              "jata",
+              "veil",
+              "horns",
+              "helm",
+              "turban",
+              "vanara",
+              "shikha",
+              "elephant",
+              "ten_crown",
+              "horse",
+              "boar",
+              "lion_mane",
+              "blindfold"
+            ]
+          },
+          "prop": {
+            "type": "string",
+            "enum": [
+              "none",
+              "staff",
+              "scroll",
+              "lotus",
+              "sword",
+              "trishul",
+              "mace",
+              "lantern",
+              "bow",
+              "veena",
+              "pot",
+              "chakra",
+              "flute",
+              "dove",
+              "conch",
+              "vajra",
+              "parashu",
+              "ankusha",
+              "kamandalu"
+            ]
+          },
+          "pose": { "type": "string", "enum": ["stand", "meditate"] },
+          "arms": { "type": "integer", "enum": [2, 4, 6, 8, 10] },
+          "scale": { "type": "number", "minimum": 0.5, "maximum": 2.0 },
+          "skin": {
+            "type": "array",
+            "prefixItems": [
+              { "type": "integer", "minimum": 0, "maximum": 255 },
+              { "type": "integer", "minimum": 0, "maximum": 255 },
+              { "type": "integer", "minimum": 0, "maximum": 255 }
+            ],
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "robe": {
+            "type": "array",
+            "prefixItems": [
+              { "type": "integer", "minimum": 0, "maximum": 255 },
+              { "type": "integer", "minimum": 0, "maximum": 255 },
+              { "type": "integer", "minimum": 0, "maximum": 255 }
+            ],
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "trim": {
+            "type": "array",
+            "prefixItems": [
+              { "type": "integer", "minimum": 0, "maximum": 255 },
+              { "type": "integer", "minimum": 0, "maximum": 255 },
+              { "type": "integer", "minimum": 0, "maximum": 255 }
+            ],
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "reference_url": { "type": "string", "pattern": "^(|https?://.+)$" }
+        }
+      }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from", "to", "relation"],
+        "properties": {
+          "from": { "type": "string", "minLength": 1 },
+          "to": { "type": "string", "minLength": 1 },
+          "relation": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

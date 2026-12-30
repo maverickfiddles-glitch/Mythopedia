@@ -136,7 +136,8 @@ export interface MythologyLibrary {
   treeStats(): TreeStats;
   getPrompt(character: string | CharacterRecord, opts?: { style?: PromptStyle; action?: string }): string;
   getEpisodeBundle(title: string, script: string, opts?: { style?: PromptStyle }): EpisodeBundle;
-  renderCharacterSvg(character: string | CharacterRecord, opts?: { width?: number; height?: number; background?: string; halo?: boolean }): string;
+  renderCharacterSvg(character: string | CharacterRecord, opts?: { width?: number; height?: number; background?: string; halo?: boolean; facing?: 1 | -1 | "left" | "right"; pedestal?: "none" | "lotus" | "arch" }): string;
+  renderSceneSvg(items: Array<string | { character: string | CharacterRecord; x?: number; y?: number; width?: number; height?: number; scale?: number; facing?: 1 | -1 | "left" | "right"; pedestal?: "none" | "lotus" | "arch"; halo?: boolean }>, opts?: { width?: number; height?: number; background?: string; title?: string }): string;
 }
 
 export const getCharacter: MythologyLibrary["getCharacter"];
@@ -152,6 +153,7 @@ export const treeStats: MythologyLibrary["treeStats"];
 export const getPrompt: MythologyLibrary["getPrompt"];
 export const getEpisodeBundle: MythologyLibrary["getEpisodeBundle"];
 export const renderCharacterSvg: MythologyLibrary["renderCharacterSvg"];
+export const renderSceneSvg: MythologyLibrary["renderSceneSvg"];
 
 export function createMythologyLibrary(raw: { characters: unknown[]; relations: unknown[] }): MythologyLibrary;
 export const rawCatalog: { characters: unknown[]; relations: unknown[]; [key: string]: unknown };

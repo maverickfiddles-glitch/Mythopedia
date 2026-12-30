@@ -62,6 +62,8 @@ def build_tree_html(out_path: str | Path = "tree.html") -> Path:
             "arms": int(c.get("arms", 2)),
             "headgear": c.get("headgear", "none"),
             "prop": c.get("prop", "none"),
+            "facial": c.get("facial", "serene"),
+            "hair_style": c.get("hair_style", "short"),
             "expression": c.get("expression", "serene"),
             "has_cape": bool(c.get("has_cape", False)),
             "pose": c.get("pose", "stand"),
@@ -94,7 +96,7 @@ def build_tree_html(out_path: str | Path = "tree.html") -> Path:
                 "id": nm, "name_hi": "", "name_iast": "", "pron": "", "tradition": "Core",
                 "yuga": "Multiple Yugas", "race": "Manava", "realm": "Martyaloka", "role": "",
                 "archetype": "royal_monarch", "species": "human", "is_female": False, "arms": 2,
-                "headgear": "none", "prop": "none", "expression": "serene", "has_cape": False,
+                "headgear": "none", "prop": "none", "facial": "serene", "hair_style": "short", "expression": "serene", "has_cape": False,
                 "pose": "stand", "scale": 1.0, "skin": [198, 146, 106], "robe": [140, 88, 52],
                 "trim": [224, 174, 62], "verified": "tradition_default", "app_src": "race_fallback",
                 "source": "", "mount": "", "attire": "", "features": "", "fallback": "",
@@ -115,6 +117,8 @@ def build_tree_html(out_path: str | Path = "tree.html") -> Path:
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>Mythopedia — Illuminated Hindu Mythology Atlas</title>
+<meta name="theme-color" content="#090814" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f0d18'/%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%23dca63c' stroke-width='1.5' stroke-dasharray='3 2.5'/%3E%3Cpath d='M16 5.5 L20.2 14 L16 26.5 L11.8 14 Z' fill='%23a82b34' stroke='%23dca63c' stroke-width='1.4' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='14' r='2.5' fill='%23ffe6a1'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;600&display=swap" rel="stylesheet" />
@@ -304,45 +308,216 @@ def build_tree_html(out_path: str | Path = "tree.html") -> Path:
   .group-box {{ background: var(--card); border: 1px solid var(--line-subtle); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 7px; }}
   #path-out {{ font-size: 11.5px; color: var(--gold-hi); line-height: 1.48; }}
 
-  /* Floating Right Inspector Sheet */
+  /* Floating Right Inspector Sheet — Enterprise Dossier */
   #inspector {{
-    position: absolute; top: 12px; right: 12px; bottom: 16px; width: 344px;
-    padding: 16px; border-radius: 16px; background: var(--panel); backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px); border: 1px solid var(--line); box-shadow: var(--shadow);
-    overflow-y: auto; z-index: 24;
-    transform: translateX(calc(100% + 24px)); opacity: 0; pointer-events: none;
-    transition: transform 340ms var(--ease), opacity 240ms var(--ease);
+    --node-accent: var(--gold);
+    position: absolute; top: 12px; right: 12px; bottom: 16px; width: 372px; max-width: calc(100vw - 24px);
+    padding: 0; border-radius: 18px; background: var(--panel); backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px); border: 1px solid var(--line);
+    border-top-color: var(--node-accent);
+    box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 232, 148, 0.14);
+    display: flex; flex-direction: column; overflow: hidden; z-index: 24;
+    transform: translateX(calc(100% + 28px)) scale(0.985); opacity: 0; pointer-events: none;
+    transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease;
   }}
-  #inspector.open {{ transform: translateX(0); opacity: 1; pointer-events: auto; }}
+  #inspector.open {{ transform: translateX(0) scale(1); opacity: 1; pointer-events: auto; }}
+  .insp-sticky-head {{
+    padding: 14px 16px 10px; border-bottom: 1px solid var(--line-subtle);
+    background: linear-gradient(180deg, rgba(220,166,60,0.06) 0%, transparent 100%);
+    flex-shrink: 0;
+  }}
+  .insp-scroll {{
+    flex: 1; overflow-y: auto; padding: 14px 16px 18px;
+    scrollbar-gutter: stable;
+  }}
+  #inspector.open .insp-scroll > * {{ animation: inspChildIn 360ms cubic-bezier(0.22, 1, 0.36, 1) both; }}
+  #inspector.open .insp-scroll > *:nth-child(2) {{ animation-delay: 35ms; }}
+  #inspector.open .insp-scroll > *:nth-child(3) {{ animation-delay: 70ms; }}
+  #inspector.open .insp-scroll > *:nth-child(4) {{ animation-delay: 105ms; }}
+  #inspector.open .insp-scroll > *:nth-child(n+5) {{ animation-delay: 135ms; }}
+  @keyframes inspChildIn {{
+    from {{ opacity: 0; transform: translateY(8px); }}
+    to {{ opacity: 1; transform: translateY(0); }}
+  }}
+  @keyframes stageSpin {{ to {{ transform: rotate(360deg); }} }}
   .insp-head {{ display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }}
-  .insp-name {{ font-family: var(--font-display); font-size: 28px; font-weight: 600; color: var(--gold-hi); line-height: 1.04; letter-spacing: -0.015em; }}
-  .insp-hi {{ font-family: "Noto Serif Devanagari", serif; font-size: 14px; color: var(--muted); margin-top: 3px; }}
-  .insp-meta {{ font-size: 11px; color: var(--muted); margin: 4px 0 10px; line-height: 1.4; }}
+  .insp-title-wrap {{ min-width: 0; flex: 1; }}
+  .insp-name-row {{ display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }}
+  .insp-name {{ font-family: var(--font-display); font-size: 27px; font-weight: 600; color: var(--gold-hi); line-height: 1.05; letter-spacing: -0.015em; }}
+  .insp-hi {{ font-family: "Noto Serif Devanagari", serif; font-size: 13.5px; color: var(--muted); margin-top: 2px; }}
+  .insp-meta {{ font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.38; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
+  .insp-head-actions {{ display: flex; gap: 4px; flex-shrink: 0; }}
+  .insp-icon {{
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; padding: 0; border-radius: 8px;
+    border: 1px solid var(--line-subtle); background: var(--card); color: var(--muted);
+    cursor: pointer; transition: border-color 150ms var(--ease), color 150ms var(--ease), background 150ms var(--ease), transform 110ms var(--ease);
+  }}
+  .insp-icon:hover:not(:disabled) {{ border-color: var(--gold); color: var(--gold-hi); background: var(--card-hover); }}
+  .insp-icon:active:not(:disabled) {{ transform: scale(0.94); }}
+  .insp-icon:disabled {{ opacity: 0.32; cursor: not-allowed; }}
+  .insp-icon.saved {{ color: var(--gold-hi); border-color: var(--gold); background: rgba(220,166,60,0.14); }}
+  .prov-badge {{
+    display: inline-flex; align-items: center; gap: 4px; font-size: 9.5px; font-weight: 700;
+    letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 7px; border-radius: 99px;
+    border: 1px solid var(--line-subtle); background: var(--card); color: var(--muted);
+  }}
+  .prov-badge::before {{ content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }}
+  .prov-badge.verified {{ color: #4ec992; border-color: rgba(78,201,146,0.38); background: rgba(78,201,146,0.10); }}
+  .prov-badge.tradition {{ color: #e8b85c; border-color: rgba(232,184,92,0.38); background: rgba(232,184,92,0.10); }}
+  body.light .prov-badge.verified {{ color: #19744d; border-color: rgba(25,116,77,0.35); background: rgba(25,116,77,0.08); }}
+  body.light .prov-badge.tradition {{ color: #8c5a08; border-color: rgba(140,90,8,0.35); background: rgba(140,90,8,0.08); }}
   .sprite-stage {{
     position: relative; display: flex; align-items: center; justify-content: center;
-    height: 204px; border-radius: 12px; margin: 10px 0 12px;
+    height: 206px; border-radius: 14px; margin: 0 0 11px;
     background:
-      radial-gradient(circle at 50% 48%, rgba(220, 166, 60, 0.14) 0%, rgba(220, 166, 60, 0.03) 44%, transparent 66%),
+      radial-gradient(circle at 50% 48%, color-mix(in srgb, var(--node-accent) 22%, transparent) 0%, color-mix(in srgb, var(--node-accent) 6%, transparent) 44%, transparent 68%),
       repeating-radial-gradient(circle at 50% 48%, transparent 0 42px, rgba(220, 166, 60, 0.07) 42px 43px),
       var(--card);
     border: 1px solid var(--line-subtle); overflow: hidden;
+    box-shadow: inset 0 1px 0 rgba(255, 232, 148, 0.10), inset 0 -18px 34px rgba(0, 0, 0, 0.16);
   }}
-  .sprite-stage svg {{ width: 148px; height: 186px; animation: spriteReveal 380ms var(--ease); }}
-  @keyframes spriteReveal {{ from {{ opacity: 0; transform: scale(0.92) translateY(8px); }} to {{ opacity: 1; transform: scale(1) translateY(0); }} }}
+  body.light .sprite-stage {{
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), inset 0 -12px 24px rgba(68,44,24,0.07);
+  }}
+  .sprite-stage::before {{
+    content: ""; position: absolute; width: 270px; height: 270px; border-radius: 50%;
+    background: conic-gradient(from 0deg, transparent 0deg 65deg, rgba(220, 166, 60, 0.14) 95deg, transparent 130deg 245deg, rgba(220, 166, 60, 0.10) 275deg, transparent 310deg);
+    animation: stageSpin 24s linear infinite; pointer-events: none;
+  }}
+  .stage-hud {{
+    position: absolute; bottom: 8px; left: 8px; right: 8px; z-index: 3;
+    display: flex; justify-content: space-between; align-items: center; pointer-events: none;
+  }}
+  .stage-pill {{
+    pointer-events: auto; display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 9px; border-radius: 99px; font-size: 10.5px; font-weight: 600;
+    color: var(--ink); background: var(--panel); border: 1px solid var(--line);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    cursor: pointer; transition: border-color 140ms var(--ease), color 140ms var(--ease), transform 110ms var(--ease);
+  }}
+  .stage-pill:hover {{ border-color: var(--gold); color: var(--gold-hi); }}
+  .stage-pill:active {{ transform: scale(0.95); }}
+  .sprite-stage svg {{ position: relative; z-index: 1; width: 152px; height: 192px; filter: drop-shadow(0 10px 18px rgba(0,0,0,0.28)); animation: spriteReveal 420ms cubic-bezier(0.22, 1, 0.36, 1); }}
+  @keyframes spriteReveal {{ from {{ opacity: 0; transform: scale(0.90) translateY(10px); }} to {{ opacity: 1; transform: scale(1) translateY(0); }} }}
+  @keyframes spriteBreath {{ 0%, 100% {{ transform: translateY(0); }} 50% {{ transform: translateY(-2.5px); }} }}
+  @keyframes haloPulse {{ 0%, 100% {{ opacity: 0.85; }} 50% {{ opacity: 1; }} }}
+  .sprite-stage svg [data-part="torso"],
+  .sprite-stage svg [data-part="head"],
+  .sprite-stage svg [data-part="arm-right"],
+  .sprite-stage svg [data-part="arm-left"],
+  .sprite-stage svg [data-part="arms-back"],
+  .sprite-stage svg [data-part="prop"] {{ animation: spriteBreath 4.2s ease-in-out infinite; }}
+  .sprite-stage svg [data-part="halo"] {{ animation: haloPulse 3.6s ease-in-out infinite; }}
+  @media (prefers-reduced-motion: reduce) {{
+    #inspector, #inspector.open .insp-scroll > *, .sprite-stage::before, .sprite-stage svg, .sprite-stage svg [data-part], .insp-tab-pane {{ animation: none !important; transition-duration: 0.01ms !important; }}
+  }}
+  .insp-actions {{ display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: 6px; margin-bottom: 12px; position: relative; }}
+  .insp-act-btn {{
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    height: 33px; padding: 0 10px; border-radius: 9px; border: 1px solid var(--line);
+    background: var(--card); color: var(--ink); font-family: var(--font-ui); font-size: 11.5px; font-weight: 600;
+    cursor: pointer; white-space: nowrap;
+    transition: border-color 150ms var(--ease), background 150ms var(--ease), transform 110ms var(--ease);
+  }}
+  .insp-act-btn:hover {{ border-color: var(--gold); background: var(--card-hover); }}
+  .insp-act-btn:active {{ transform: scale(0.97); }}
+  .insp-act-btn.primary {{
+    background: rgba(220, 166, 60, 0.16); border-color: var(--gold); color: var(--gold-hi);
+  }}
+  body.light .insp-act-btn.primary {{ background: rgba(154, 102, 15, 0.12); color: #5c1921; }}
+  .insp-export-wrap {{ position: relative; }}
+  .insp-export-menu {{
+    display: none; position: absolute; right: 0; top: calc(100% + 6px); min-width: 170px;
+    padding: 5px; border-radius: 11px; background: var(--panel-solid);
+    border: 1px solid var(--line-strong); box-shadow: var(--shadow); z-index: 40;
+    animation: fadeIn 140ms var(--ease);
+  }}
+  .insp-export-menu.open {{ display: flex; flex-direction: column; gap: 2px; }}
+  .insp-menu-item {{
+    display: flex; align-items: center; justify-content: space-between; width: 100%;
+    padding: 7px 10px; border-radius: 7px; border: 0; background: transparent;
+    color: var(--ink); font-family: var(--font-ui); font-size: 11.5px; font-weight: 500;
+    cursor: pointer; text-align: left; transition: background 120ms ease, color 120ms ease;
+  }}
+  .insp-menu-item:hover {{ background: var(--card-hover); color: var(--gold-hi); }}
+  .insp-menu-item span {{ font-size: 10px; color: var(--muted); }}
+  .insp-tabs {{
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px;
+    padding: 3px; border-radius: 10px; background: var(--card); border: 1px solid var(--line-subtle);
+    margin-bottom: 12px;
+  }}
+  .insp-tab {{
+    padding: 6px 6px; border-radius: 7px; border: 0; background: transparent;
+    color: var(--muted); font-family: var(--font-ui); font-size: 11.5px; font-weight: 600;
+    cursor: pointer; white-space: nowrap; transition: background 160ms var(--ease), color 160ms var(--ease);
+  }}
+  .insp-tab:hover {{ color: var(--ink); }}
+  .insp-tab.active {{ background: var(--vermilion); color: #fff6e2; }}
+  .insp-tab-pane {{ display: none; }}
+  .insp-tab-pane.active {{ display: block; animation: paneIn 200ms var(--ease); }}
+  .insp-kpi-row {{
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0 12px;
+  }}
+  .insp-kpi {{
+    padding: 8px 6px; border-radius: 10px; background: var(--card); border: 1px solid var(--line-subtle);
+    text-align: center;
+  }}
+  .insp-kpi-val {{ font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--gold-hi); line-height: 1.05; }}
+  .insp-kpi-lbl {{ font-size: 9.5px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); margin-top: 2px; }}
+  .insp-bio {{ font-size: 12.5px; line-height: 1.56; color: var(--ink); margin: 0 0 10px; }}
+  .insp-callout {{
+    padding: 9px 11px; border-radius: 10px; border: 1px solid var(--line-subtle);
+    border-left: 3px solid var(--gold); background: var(--card);
+    font-size: 12px; line-height: 1.48; color: var(--muted); margin-bottom: 10px;
+  }}
+  .insp-callout b {{ color: var(--ink); }}
+  .insp-dl {{ display: flex; flex-direction: column; gap: 0; border-radius: 10px; border: 1px solid var(--line-subtle); background: var(--card); overflow: hidden; margin-bottom: 10px; }}
+  .insp-dl-row {{ display: grid; grid-template-columns: 82px 1fr; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--line-subtle); font-size: 11.5px; line-height: 1.42; }}
+  .insp-dl-row:last-child {{ border-bottom: 0; }}
+  .insp-dl-k {{ font-weight: 600; color: var(--muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; padding-top: 1px; }}
+  .insp-dl-v {{ color: var(--ink); }}
+  .rel-filter {{
+    width: 100%; height: 32px; padding: 0 10px; margin-bottom: 8px; border-radius: 8px;
+    border: 1px solid var(--line-subtle); background: var(--card); color: var(--ink);
+    font-family: var(--font-ui); font-size: 11.5px;
+  }}
+  .rel-filter:focus {{ outline: none; border-color: var(--gold); }}
   .chip {{
     display: inline-flex; align-items: center; font-size: 10.5px; font-weight: 600;
-    padding: 2.5px 8px; border-radius: 99px; border: 1px solid var(--line);
+    padding: 3px 9px; border-radius: 99px; border: 1px solid var(--line);
     background: var(--card); color: var(--ink); margin: 0 4px 4px 0;
+    transition: border-color 160ms var(--ease), transform 140ms var(--ease);
   }}
-  .chip.gold {{ border-color: var(--gold); color: var(--gold-hi); }}
+  .chip:hover {{ border-color: var(--gold); transform: translateY(-1px); }}
+  .chip.gold {{ border-color: var(--gold); color: var(--gold-hi); background: rgba(220, 166, 60, 0.10); }}
   .rel-row {{
-    padding: 7px 8px; border-radius: 8px; border: 1px solid transparent; cursor: pointer;
-    margin-bottom: 4px; background: var(--card); transition: border-color 160ms var(--ease), background 160ms var(--ease), transform 140ms var(--ease);
+    position: relative; padding: 9px 10px 9px 12px; border-radius: 10px; border: 1px solid var(--line-subtle); cursor: pointer;
+    margin-bottom: 6px; background: var(--card); overflow: hidden;
+    transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1), background 180ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
   }}
-  .rel-row:hover {{ border-color: var(--gold); background: var(--card-hover); transform: translateX(2px); }}
-  .rel-dot {{ display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }}
-  .sec-h {{ font-size: 11.5px; font-weight: 700; color: var(--gold-hi); margin: 10px 0 5px; }}
-  .deed-list {{ margin: 4px 0 0 16px; padding: 0; font-size: 12px; line-height: 1.45; }}
+  .rel-row::before {{
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+    background: var(--rel-col, var(--gold)); transform: scaleY(0); transform-origin: center;
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }}
+  .rel-row:hover {{ border-color: var(--gold); background: var(--card-hover); transform: translateX(3px); }}
+  .rel-row:hover::before {{ transform: scaleY(1); }}
+  .rel-head {{ display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12px; }}
+  .rel-tag {{
+    font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+    padding: 1.5px 6px; border-radius: 99px; color: var(--ink);
+    background: color-mix(in srgb, var(--rel-col, var(--gold)) 20%, transparent);
+    border: 1px solid color-mix(in srgb, var(--rel-col, var(--gold)) 45%, transparent);
+  }}
+  .rel-dot {{ display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }}
+  .sec-h {{ font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--gold-hi); margin: 12px 0 6px; }}
+  .deed-list {{ margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 12px; line-height: 1.46; }}
+  .deed-list li {{ padding: 7px 10px; border-radius: 8px; background: var(--card); border: 1px solid var(--line-subtle); }}
+  .insp-empty {{ padding: 18px 12px; text-align: center; font-size: 12px; color: var(--muted); border: 1px dashed var(--line); border-radius: 10px; }}
+  .insp-source {{ display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 9px; background: var(--card); border: 1px solid var(--line-subtle); font-size: 11px; color: var(--muted); }}
+  .insp-source a {{ color: var(--gold-hi); text-decoration: none; font-weight: 600; }}
+  .insp-source a:hover {{ text-decoration: underline; }}
 
   /* Floating Bottom Graph Toolbar + Legend */
   #dock {{
@@ -474,6 +649,7 @@ def build_tree_html(out_path: str | Path = "tree.html") -> Path:
     <button class="tab active" data-tab="tree-pane" role="tab">Atlas</button>
     <button class="tab" data-tab="dir-pane" id="dir-tab-btn" role="tab">Directory</button>
     <button class="tab" data-tab="script-pane" role="tab">Script → Cast</button>
+    <button class="tab" data-tab="scene-pane" role="tab">Scene</button>
   </nav>
   <div class="spacer"></div>
   <button class="cmd-trigger" id="cmd-open-btn" aria-label="Search characters">
@@ -604,6 +780,22 @@ def build_tree_html(out_path: str | Path = "tree.html") -> Path:
       </div>
     </div>
     <div id="sc-out" style="margin-top:14px;max-width:1180px"></div>
+  <!-- Scene Composer -->
+  <main class="main-pane" id="scene-pane">
+    <div class="group-box" style="max-width:1080px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <div>
+          <div style="font-family:var(--font-display);font-size:24px;font-weight:700;color:var(--gold-hi)">Multi-Character Scene Composer</div>
+          <div class="stat-line">Arrange 2–4 characters with custom facing and pedestals, then export one composite SVG or PNG.</div>
+        </div>
+        <div class="row" style="gap:6px">
+          <button class="btn sec" id="scn-dl-svg" style="width:auto">Export SVG</button>
+          <button class="btn" id="scn-dl-png" style="width:auto">Export PNG</button>
+        </div>
+      </div>
+      <div class="row" id="scn-slots" style="flex-wrap:wrap;gap:8px;margin-top:6px"></div>
+    </div>
+    <div class="group-box" id="scn-preview" style="margin-top:12px;max-width:1080px;align-items:center;justify-content:center;min-height:360px;overflow:hidden"></div>
   </main>
 </div>
 
@@ -638,9 +830,9 @@ def build_tree_html(out_path: str | Path = "tree.html") -> Path:
 const DATA = {payload};
 const REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const TRAD_COLORS = {{
-  Mahabharata:"#4f86d6", Ramayana:"#e49b3a", Vishnu:"#5ca0f2", Shiva:"#8faec9",
-  Devi:"#dc526e", Puranas:"#d9a949", Upanishads:"#b994d6", Vedas:"#e8b44c",
-  Asura:"#c25d52", Naga:"#45a882", Celestial:"#e4c778", Beast:"#9bc46a", Core:"#dfa93b"
+  Mahabharata:"#4a88e0", Ramayana:"#e8833a", Vishnu:"#38b6dc", Shiva:"#9bb8d6",
+  Devi:"#e04f73", Puranas:"#c9983e", Upanishads:"#9f7be6", Vedas:"#e8c152",
+  Asura:"#c4473d", Naga:"#3ab88c", Celestial:"#f0d9b5", Beast:"#7eb856", Core:"#dca63c"
 }};
 const REL_STYLE = {{
   parent_of:  {{ color:"#dfa93b", dash:"",      label:"Parent"  }},
@@ -695,144 +887,289 @@ let animPos = new Map();
 let targetPos = new Map();
 let morphRaf = 0, camRaf = 0;
 let G3D = null, nodes3d = [], links3d = [];
-let opaqueSphereGeo = null, selRingGeo = null, studioMatcapTex = null;
-let armillaryGroup = null;
+let opaqueSphereGeo = null, selRingGeo = null, collarRingGeo = null, eclipticBeadsGeo = null;
+let matcapTexMap = {{}}, coronaTexDark = null, coronaTexLight = null;
+let armillaryGroup = null, activeBeacon = null, beaconRaf = 0;
 const opaqueNodeMats = new Map();
 const labelTexCache = new Map();
-function getStudioMatcapTex() {{
-  if (studioMatcapTex) return studioMatcapTex;
+const labelMatCache = new Map();
+const coronaMats = new Map();
+let collarMat = null, beadMat = null;
+const nbrRingMats = new Map();
+const selRingMats = new Map();
+
+function getMatcapTex(kind) {{
+  if (matcapTexMap[kind]) return matcapTexMap[kind];
   const T = window.THREE, sz = 256, c = document.createElement("canvas");
   c.width = sz; c.height = sz;
   const ctx = c.getContext("2d");
-  // Neutral grayscale studio-lit sphere matcap: bright key light top-left, rich shadow bottom-right, subtle rim
-  ctx.fillStyle = "#141418";
+  ctx.fillStyle = kind === "matte" ? "#1e1f2b" : "#12121a";
   ctx.fillRect(0, 0, sz, sz);
-  const base = ctx.createRadialGradient(sz * 0.34, sz * 0.30, sz * 0.04, sz * 0.50, sz * 0.50, sz * 0.50);
-  base.addColorStop(0.0, "#ffffff");
-  base.addColorStop(0.22, "#f0f0f0");
-  base.addColorStop(0.55, "#b8b8c0");
-  base.addColorStop(0.84, "#4b4b55");
-  base.addColorStop(0.95, "#787886");
-  base.addColorStop(1.0, "#3a3a44");
-  ctx.fillStyle = base;
+  const g = ctx.createRadialGradient(sz * 0.34, sz * 0.29, sz * 0.04, sz * 0.50, sz * 0.50, sz * 0.50);
+  if (kind === "solar") {{
+    g.addColorStop(0.0, "#fffdf0");
+    g.addColorStop(0.28, "#ffe79b");
+    g.addColorStop(0.60, "#e8ad38");
+    g.addColorStop(0.86, "#9c6014");
+    g.addColorStop(0.96, "#ffe6a1");
+    g.addColorStop(1.0, "#75440b");
+  }} else if (kind === "matte") {{
+    g.addColorStop(0.0, "#cfd3e0");
+    g.addColorStop(0.35, "#9a9fb2");
+    g.addColorStop(0.75, "#595e70");
+    g.addColorStop(1.0, "#383c4a");
+  }} else {{
+    // Polished gemstone mineral matcap with crisp specular & Fresnel rim
+    g.addColorStop(0.0, "#ffffff");
+    g.addColorStop(0.18, "#f2f4fa");
+    g.addColorStop(0.50, "#c2c6d4");
+    g.addColorStop(0.80, "#505466");
+    g.addColorStop(0.93, "#9aa2bc");
+    g.addColorStop(1.0, "#3d4050");
+  }}
+  ctx.fillStyle = g;
   ctx.beginPath(); ctx.arc(sz / 2, sz / 2, sz / 2, 0, Math.PI * 2); ctx.fill();
-  const spec = ctx.createRadialGradient(sz * 0.33, sz * 0.28, 2, sz * 0.33, sz * 0.28, sz * 0.20);
-  spec.addColorStop(0, "rgba(255,255,255,0.72)");
-  spec.addColorStop(1, "rgba(255,255,255,0)");
-  ctx.fillStyle = spec;
-  ctx.beginPath(); ctx.arc(sz / 2, sz / 2, sz / 2, 0, Math.PI * 2); ctx.fill();
-  studioMatcapTex = new T.CanvasTexture(c);
-  studioMatcapTex.needsUpdate = true;
-  return studioMatcapTex;
+  if (kind !== "matte") {{
+    const spec = ctx.createRadialGradient(sz * 0.33, sz * 0.27, 2, sz * 0.33, sz * 0.27, kind === "solar" ? sz * 0.26 : sz * 0.19);
+    spec.addColorStop(0, kind === "solar" ? "rgba(255,252,228,0.92)" : "rgba(255,255,255,0.82)");
+    spec.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = spec;
+    ctx.beginPath(); ctx.arc(sz / 2, sz / 2, sz / 2, 0, Math.PI * 2); ctx.fill();
+  }}
+  const tex = new T.CanvasTexture(c);
+  tex.needsUpdate = true;
+  matcapTexMap[kind] = tex;
+  return tex;
 }}
-function getNameBadgeSprite(text, colorHex) {{
-  const T = window.THREE, key = text + "|" + colorHex;
+
+function getCoronaTex(isLight) {{
+  if (isLight && coronaTexLight) return coronaTexLight;
+  if (!isLight && coronaTexDark) return coronaTexDark;
+  const T = window.THREE, sz = 256, c = document.createElement("canvas");
+  c.width = sz; c.height = sz;
+  const ctx = c.getContext("2d");
+  const g = ctx.createRadialGradient(sz / 2, sz / 2, sz * 0.12, sz / 2, sz / 2, sz * 0.50);
+  if (isLight) {{
+    g.addColorStop(0.0, "rgba(202, 138, 22, 0.52)");
+    g.addColorStop(0.42, "rgba(202, 138, 22, 0.20)");
+    g.addColorStop(1.0, "rgba(202, 138, 22, 0)");
+  }} else {{
+    g.addColorStop(0.0, "rgba(255, 228, 140, 0.72)");
+    g.addColorStop(0.36, "rgba(220, 166, 60, 0.30)");
+    g.addColorStop(0.70, "rgba(178, 92, 42, 0.10)");
+    g.addColorStop(1.0, "rgba(220, 166, 60, 0)");
+  }}
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, sz, sz);
+  const tex = new T.CanvasTexture(c);
+  tex.needsUpdate = true;
+  if (isLight) coronaTexLight = tex; else coronaTexDark = tex;
+  return tex;
+}}
+
+function getNameBadgeSprite(n, borderHex, isLight) {{
+  const T = window.THREE, text = n.id, sub = n.name_hi || "";
+  const key = text + "|" + sub + "|" + borderHex + "|" + (isLight ? "L" : "D");
   let tex = labelTexCache.get(key);
   if (!tex) {{
     const c = document.createElement("canvas"), ctx = c.getContext("2d");
     ctx.font = "600 30px 'Plus Jakarta Sans', system-ui, sans-serif";
-    const tw = Math.ceil(ctx.measureText(text).width);
-    c.width = Math.max(128, tw + 44);
-    c.height = 56;
-    ctx.fillStyle = "rgba(12, 10, 22, 0.92)";
-    const rr = 26;
+    const wMain = ctx.measureText(text).width;
+    ctx.font = "500 20px 'Noto Serif Devanagari', Georgia, serif";
+    const wSub = sub ? ctx.measureText(sub).width : 0;
+    const tw = Math.ceil(Math.max(wMain, wSub));
+    c.width = Math.max(140, tw + 52);
+    c.height = sub ? 84 : 58;
+    const rr = 20;
+    ctx.fillStyle = isLight ? "rgba(252, 246, 232, 0.96)" : "rgba(13, 11, 22, 0.94)";
     ctx.beginPath();
-    ctx.moveTo(rr, 3); ctx.lineTo(c.width - rr, 3); ctx.quadraticCurveTo(c.width - 3, 3, c.width - 3, rr);
-    ctx.lineTo(c.width - 3, c.height - rr); ctx.quadraticCurveTo(c.width - 3, c.height - 3, c.width - rr, c.height - 3);
-    ctx.lineTo(rr, c.height - 3); ctx.quadraticCurveTo(3, c.height - 3, 3, c.height - rr);
-    ctx.lineTo(3, rr); ctx.quadraticCurveTo(3, 3, rr, 3); ctx.closePath();
+    ctx.moveTo(rr, 4); ctx.lineTo(c.width - rr, 4); ctx.quadraticCurveTo(c.width - 4, 4, c.width - 4, rr);
+    ctx.lineTo(c.width - 4, c.height - rr); ctx.quadraticCurveTo(c.width - 4, c.height - 4, c.width - rr, c.height - 4);
+    ctx.lineTo(rr, c.height - 4); ctx.quadraticCurveTo(4, c.height - 4, 4, c.height - rr);
+    ctx.lineTo(4, rr); ctx.quadraticCurveTo(4, 4, rr, 4); ctx.closePath();
     ctx.fill();
-    ctx.lineWidth = 3.5; ctx.strokeStyle = colorHex; ctx.stroke();
-    ctx.font = "600 30px 'Plus Jakarta Sans', system-ui, sans-serif";
+    ctx.lineWidth = 3.5;
+    ctx.strokeStyle = isLight ? "#9a660f" : borderHex;
+    ctx.stroke();
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.fillStyle = "#ffe6a1";
-    ctx.fillText(text, c.width / 2, c.height / 2 + 1);
+    ctx.font = "600 30px 'Plus Jakarta Sans', system-ui, sans-serif";
+    ctx.fillStyle = isLight ? "#221712" : "#ffe6a1";
+    ctx.fillText(text, c.width / 2, sub ? 30 : c.height / 2 + 1);
+    if (sub) {{
+      ctx.font = "500 20px 'Noto Serif Devanagari', Georgia, serif";
+      ctx.fillStyle = isLight ? "#654e3e" : "#cbb898";
+      ctx.fillText(sub, c.width / 2, 60);
+    }}
     tex = new T.CanvasTexture(c);
     tex.minFilter = T.LinearFilter;
     tex.needsUpdate = true;
     labelTexCache.set(key, tex);
   }}
-  const sp = new T.Sprite(new T.SpriteMaterial({{ map: tex, transparent: true, depthTest: false, depthWrite: false }}));
-  const aspect = tex.image.width / tex.image.height;
-  sp.scale.set(9.5 * aspect, 9.5, 1);
-  sp.renderOrder = 20;
+  let spMat = labelMatCache.get(key);
+  if (!spMat) {{
+    spMat = new T.SpriteMaterial({{ map: tex, transparent: true, depthTest: false, depthWrite: false }});
+    labelMatCache.set(key, spMat);
+  }}
+  const sp = new T.Sprite(spMat);
+  const h = n.name_hi ? 13.5 : 9.6;
+  sp.scale.set(h * (tex.image.width / tex.image.height), h, 1);
+  sp.renderOrder = 30;
   return sp;
 }}
+
+function startBeaconLoop() {{
+  if (beaconRaf || REDUCED || !activeBeacon) return;
+  const tick = (now) => {{
+    if (!activeBeacon || !activeBeacon.parent) {{
+      beaconRaf = 0;
+      return;
+    }}
+    if (!document.hidden) {{
+      const u = activeBeacon.userData;
+      if (u.r1) {{ u.r1.rotation.z += 0.009; u.r1.rotation.x = Math.PI * 0.38 + Math.sin(now * 0.0014) * 0.06; }}
+      if (u.r2) {{ u.r2.rotation.z -= 0.0068; u.r2.rotation.y = Math.PI * 0.42 + Math.cos(now * 0.0011) * 0.08; }}
+      if (u.beads) u.beads.rotation.y += 0.0085;
+      if (u.corona && u.coronaBase) {{
+        const k = u.coronaBase * (1 + Math.sin(now * 0.0028) * 0.085);
+        u.corona.scale.set(k, k, 1);
+      }}
+    }}
+    beaconRaf = requestAnimationFrame(tick);
+  }};
+  beaconRaf = requestAnimationFrame(tick);
+}}
+
+function getNodeMat(hex, matKind) {{
+  const T = window.THREE, key = hex + "|" + matKind;
+  let mat = opaqueNodeMats.get(key);
+  if (!mat) {{
+    const baseOpts = {{ color: new T.Color(matKind === "solar" ? "#ffffff" : hex), transparent: false, opacity: 1, depthWrite: true, depthTest: true }};
+    mat = T.MeshMatcapMaterial
+      ? new T.MeshMatcapMaterial({{ ...baseOpts, matcap: getMatcapTex(matKind) }})
+      : new T.MeshBasicMaterial({{ ...baseOpts, color: new T.Color(hex) }});
+    opaqueNodeMats.set(key, mat);
+  }}
+  return mat;
+}}
+
 function getOpaqueNodeObj(n) {{
   if (!window.THREE) return false;
   const T = window.THREE;
-  if (!opaqueSphereGeo) opaqueSphereGeo = new T.SphereGeometry(1, 28, 28);
+  if (!opaqueSphereGeo) opaqueSphereGeo = new T.SphereGeometry(1, 32, 32);
   const isSel = selected === n.id;
   const isPath = pathNodes.has(n.id);
   const isLight = document.body.classList.contains("light");
   const isNbr = !isSel && !isPath && selected && (adj.get(selected) || []).some(e => e.to === n.id);
   const isDim = Boolean(selected) && !isSel && !isPath && !isNbr;
-  const hex = isSel ? "#ffe89a" : isPath ? "#ffd466" : isDim ? (isLight ? "#bfb4a1" : "#343952") : (TRAD_COLORS[n.tradition] || "#dca63c");
-  const state = isSel ? "sel" : isPath ? "path" : isDim ? "dim" : "std";
-  const key = hex + "|" + state;
-  let mat = opaqueNodeMats.get(key);
-  if (!mat) {{
-    if (isSel || isPath) {{
-      mat = new T.MeshBasicMaterial({{
-        color: new T.Color(hex),
-        transparent: false,
-        opacity: 1,
-        depthWrite: true,
-        depthTest: true,
-      }});
-    }} else {{
-      mat = T.MeshMatcapMaterial
-        ? new T.MeshMatcapMaterial({{
-            color: new T.Color(hex),
-            matcap: getStudioMatcapTex(),
-            transparent: false,
-            opacity: 1,
-            depthWrite: true,
-            depthTest: true,
-          }})
-        : new T.MeshBasicMaterial({{
-            color: new T.Color(hex),
-            transparent: false,
-            opacity: 1,
-            depthWrite: true,
-            depthTest: true,
-          }});
-    }}
-    opaqueNodeMats.set(key, mat);
-  }}
-  const mesh = new T.Mesh(opaqueSphereGeo, mat);
+  const tradHex = TRAD_COLORS[n.tradition] || "#dca63c";
+  const hex = isSel ? "#ffe89a" : isPath ? "#ffd466" : isDim ? (isLight ? "#c6bcae" : "#3a4058") : tradHex;
+  const matKind = (isSel || isPath) ? "solar" : isDim ? "matte" : "mineral";
+
+  const mesh = new T.Mesh(opaqueSphereGeo, getNodeMat(hex, matKind));
   const deg = (adj.get(n.id) || []).length;
-  const baseRad = Math.cbrt(1 + deg / 4) * 3.8;
-  const rad = isSel ? baseRad * 1.48 : isPath ? baseRad * 1.25 : isNbr ? baseRad * 1.12 : isDim ? baseRad * 0.8 : baseRad;
+  const baseRad = Math.cbrt(1 + deg / 4) * 3.9;
+  const rad = isSel ? baseRad * 1.56 : isPath ? baseRad * 1.28 : isNbr ? baseRad * 1.15 : isDim ? baseRad * 0.78 : baseRad;
   mesh.scale.set(rad, rad, rad);
   mesh.renderOrder = 0;
 
   if (isSel || isPath) {{
-    if (!selRingGeo) selRingGeo = new T.TorusGeometry(1.52, 0.11, 10, 48);
+    if (!selRingGeo) selRingGeo = new T.TorusGeometry(1.52, 0.085, 12, 64);
     const grp = new T.Group();
     grp.add(mesh);
-    const ringMat = new T.MeshBasicMaterial({{ color: isSel ? 0xffe89a : 0xffd466, transparent: true, opacity: isSel ? 0.96 : 0.72 }});
+
+    // Soft astronomical star corona BEHIND the opaque sphere (never blurs inside)
+    const cKey = isLight ? "L" : "D";
+    let coronaMat = coronaMats.get(cKey);
+    if (!coronaMat) {{
+      coronaMat = new T.SpriteMaterial({{
+        map: getCoronaTex(isLight),
+        transparent: true,
+        depthWrite: false,
+        blending: isLight ? T.NormalBlending : T.AdditiveBlending,
+      }});
+      coronaMats.set(cKey, coronaMat);
+    }}
+    const corona = new T.Sprite(coronaMat);
+    const cSz = rad * (isSel ? 5.6 : 4.1);
+    corona.scale.set(cSz, cSz, 1);
+    corona.renderOrder = -1;
+    grp.add(corona);
+
+    const rmKey = (isLight ? "L" : "D") + (isSel ? "sel" : "path");
+    let ringMat = selRingMats.get(rmKey);
+    if (!ringMat) {{
+      ringMat = new T.MeshBasicMaterial({{ color: isLight ? 0x9a660f : (isSel ? 0xffe89a : 0xffd466), transparent: true, opacity: isSel ? 0.96 : 0.72 }});
+      selRingMats.set(rmKey, ringMat);
+    }}
     const r1 = new T.Mesh(selRingGeo, ringMat);
     r1.scale.set(rad, rad, rad);
-    r1.rotation.x = Math.PI * 0.38;
+    r1.rotation.set(Math.PI * 0.38, 0.16, 0);
     grp.add(r1);
+
     if (isSel) {{
       const r2 = new T.Mesh(selRingGeo, ringMat);
-      r2.scale.set(rad * 1.18, rad * 1.18, rad * 1.18);
-      r2.rotation.y = Math.PI * 0.42;
-      r2.rotation.x = -0.3;
+      r2.scale.set(rad * 1.22, rad * 1.22, rad * 1.22);
+      r2.rotation.set(-0.34, Math.PI * 0.42, 0);
       grp.add(r2);
-      const badge = getNameBadgeSprite(n.id, "#ffe89a");
-      badge.position.set(0, rad * 1.65 + 7.5, 0);
+
+      // 24 tiny brass ecliptic beads orbiting the selected star
+      if (!eclipticBeadsGeo) {{
+        const bc = 24, bPos = new Float32Array(bc * 3);
+        for (let i = 0; i < bc; i++) {{
+          const a = (i / bc) * Math.PI * 2;
+          bPos[i * 3] = Math.cos(a) * 1.92;
+          bPos[i * 3 + 1] = 0;
+          bPos[i * 3 + 2] = Math.sin(a) * 1.92;
+        }}
+        eclipticBeadsGeo = new T.BufferGeometry();
+        eclipticBeadsGeo.setAttribute("position", new T.BufferAttribute(bPos, 3));
+      }}
+      if (!beadMat) beadMat = new T.PointsMaterial({{ color: 0xffe6a1, size: 2.6, transparent: true, opacity: 0.9, depthWrite: false }});
+      beadMat.color.setHex(isLight ? 0x9a660f : 0xffe6a1);
+      const beads = new T.Points(eclipticBeadsGeo, beadMat);
+      beads.scale.set(rad, rad, rad);
+      beads.rotation.x = 0.24;
+      grp.add(beads);
+
+      grp.userData = {{ r1, r2, beads, corona, coronaBase: cSz }};
+      activeBeacon = grp;
+      startBeaconLoop();
+
+      const badge = getNameBadgeSprite(n, tradHex, isLight);
+      badge.position.set(0, rad * 1.9 + 9, 0);
       grp.add(badge);
     }}
     return grp;
   }}
+
+  // Subtle brass equatorial collar on major hubs (>= 8 links) OR crisp tradition rim on 1-hop neighbors
+  if (!isDim && (deg >= 8 || isNbr)) {{
+    if (!collarRingGeo) collarRingGeo = new T.TorusGeometry(1.32, 0.055, 8, 48);
+    if (!collarMat) collarMat = new T.MeshBasicMaterial({{ color: 0xdca63c, transparent: true, opacity: 0.65 }});
+    const grp = new T.Group();
+    grp.add(mesh);
+    let matR = collarMat;
+    if (isNbr) {{
+      matR = nbrRingMats.get(tradHex);
+      if (!matR) {{
+        matR = new T.MeshBasicMaterial({{ color: new T.Color(tradHex), transparent: true, opacity: 0.85 }});
+        nbrRingMats.set(tradHex, matR);
+      }}
+    }}
+    const collar = new T.Mesh(collarRingGeo, matR);
+    collar.scale.set(rad, rad, rad);
+    collar.rotation.x = Math.PI * 0.42;
+    grp.add(collar);
+    return grp;
+  }}
   return mesh;
 }}
+
 function apply3DThemeLighting() {{
   if (!G3D || !window.THREE) return;
   const isLight = document.body.classList.contains("light");
+  if (collarMat) collarMat.color.setHex(isLight ? 0x8a5d14 : 0xdca63c);
+  if (beadMat) beadMat.color.setHex(isLight ? 0x9a660f : 0xffe6a1);
   if (armillaryGroup) {{
     armillaryGroup.children.forEach(ch => {{
       if (ch.material && ch.userData && ch.userData.baseOp !== undefined) {{
@@ -1047,6 +1384,8 @@ function fly3DToNode(nOrId) {{
 
 function refresh3D() {{
   if (!G3D) return;
+  if (beaconRaf) {{ cancelAnimationFrame(beaconRaf); beaconRaf = 0; }}
+  activeBeacon = null;
   const ego = (focusHops > 0 && selected && adj.has(selected)) ? egoSet(selected, focusHops) : null;
   const visSet = new Set(linkedNodes.filter(n => (!ego || ego.has(n.id) || pathNodes.has(n.id)) && matchFilter(n)).map(n => n.id));
   G3D
@@ -1169,17 +1508,45 @@ function setYugaFilter(val) {{
 }});
 
 const legendEl = document.getElementById("legend");
-Object.entries(REL_STYLE).forEach(([rel, st]) => {{
-  const b = document.createElement("button");
-  b.className = "leg-pill";
-  b.innerHTML = `<span class="leg-sw" style="background:${{st.color}}"></span>${{st.label}}`;
-  b.onclick = () => {{
-    if (activeRelTypes.has(rel)) {{ activeRelTypes.delete(rel); b.classList.add("off"); }}
-    else {{ activeRelTypes.add(rel); b.classList.remove("off"); }}
-    renderTree(); refresh3D();
-  }};
-  legendEl.appendChild(b);
-}});
+let legendMode = "links";
+function renderLegend() {{
+  legendEl.innerHTML = "";
+  const swBtn = document.createElement("button");
+  swBtn.className = "leg-pill";
+  swBtn.style.cssText = "border-color:var(--line);color:var(--gold-hi);font-weight:600;margin-right:2px";
+  swBtn.textContent = legendMode === "links" ? "Links" : "Traditions";
+  swBtn.title = "Switch legend between relationship links and node tradition colors";
+  swBtn.onclick = () => {{ legendMode = legendMode === "links" ? "traditions" : "links"; renderLegend(); }};
+  legendEl.appendChild(swBtn);
+
+  if (legendMode === "links") {{
+    Object.entries(REL_STYLE).forEach(([rel, st]) => {{
+      const b = document.createElement("button");
+      b.className = "leg-pill" + (activeRelTypes.has(rel) ? "" : " off");
+      b.innerHTML = `<span class="leg-sw" style="background:${{st.color}}"></span>${{st.label}}`;
+      b.onclick = () => {{
+        if (activeRelTypes.has(rel)) {{ activeRelTypes.delete(rel); b.classList.add("off"); }}
+        else {{ activeRelTypes.add(rel); b.classList.remove("off"); }}
+        renderTree(); refresh3D();
+      }};
+      legendEl.appendChild(b);
+    }});
+  }} else {{
+    const curTrad = document.getElementById("trad").value;
+    Object.entries(TRAD_COLORS).filter(([k]) => k !== "Core").forEach(([tr, col]) => {{
+      const b = document.createElement("button");
+      b.className = "leg-pill" + (curTrad && curTrad !== tr ? " off" : "");
+      b.innerHTML = `<span class="trad-dot" style="background:${{col}}"></span>${{tr}}`;
+      b.onclick = () => {{
+        const sel = document.getElementById("trad");
+        sel.value = sel.value === tr ? "" : tr;
+        renderLegend(); renderTree(); refresh3D();
+      }};
+      legendEl.appendChild(b);
+    }});
+  }}
+}}
+renderLegend();
 
 // Helpers
 function makePrompt(c, style = "scroll") {{
@@ -1388,70 +1755,249 @@ document.getElementById("minimap-wrap").onclick = ev => {{
 const STAR_SVG_ON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
 const STAR_SVG_OFF = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
 const CLOSE_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>';
-// Inspector
-function inspect(id, recenter = true) {{
+const BACK_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>';
+const SHARE_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
+const inspHistory = [];
+let inspTab = "overview";
+// Inspector — Enterprise Dossier
+function inspect(id, recenter = true, fromBack = false) {{
+  if (!fromBack && selected && selected !== id) {{
+    inspHistory.push(selected);
+    if (inspHistory.length > 20) inspHistory.shift();
+  }}
   selected = id;
   const n = charMap.get(id); if (!n) return;
   history.replaceState(null, "", "#" + encodeURIComponent(id));
   const box = document.getElementById("inspector");
+  const accent = TRAD_COLORS[n.tradition] || "#dca63c";
+  box.style.setProperty("--node-accent", accent);
   const rels = (adj.get(id) || []).filter(r => activeRelTypes.has(r.rawRel));
   const fb = getFallback(n);
   const visDesc = (n.app_src === "race_fallback" || !n.attire) && fb ? fb : n.attire;
-  const meta = [n.name_iast, n.pron ? `/${{n.pron}}/` : "", (n.aliases||[]).length ? `aka ${{n.aliases.join(", ")}}` : ""].filter(Boolean).join(" · ");
-  const kv = (l, arr) => arr && arr.length ? `<div style="margin-top:5px;font-size:12px"><b>${{l}}:</b> ${{arr.join(", ")}}</div>` : "";
+  const meta = [n.name_iast, n.pron ? `/${{n.pron}}/` : ""].filter(Boolean).join(" · ");
+  const provCls = n.app_src === "scripture_verified" ? "verified" : (n.app_src === "tradition_default" ? "tradition" : "");
+  const provLbl = n.app_src === "scripture_verified" ? "Verified" : (n.app_src === "tradition_default" ? "Tradition" : "Fallback");
+  const dlRow = (k, val) => val ? `<div class="insp-dl-row"><div class="insp-dl-k">${{k}}</div><div class="insp-dl-v">${{val}}</div></div>` : "";
   const isBm = bookmarks.has(id);
   const promptText = makePrompt(n, "scroll");
+  let inspFacing = 1;
+  let inspPedestal = n.archetype === "deity_cosmic" ? "lotus" : "none";
+  const loreRows = [
+    dlRow("Mount", n.mount),
+    dlRow("Appearance", visDesc),
+    dlRow("Weapons", (n.weapons||[]).join(", ")),
+    dlRow("Boons", (n.boons||[]).join(", ")),
+    dlRow("Curses", (n.curses||[]).join(", ")),
+    dlRow("Festivals", (n.festivals||[]).join(", ")),
+    dlRow("Aliases", (n.aliases||[]).join(", ")),
+  ].filter(Boolean).join("");
+  const relHtml = (list) => list.map(r => {{
+    const st = REL_STYLE[r.rawRel] || {{color:"#dfa93b"}};
+    const safeTo = r.to.replace(/'/g, "\\\\'");
+    return `<div class="rel-row" style="--rel-col:${{st.color}}" role="button" tabindex="0" onclick="inspect('${{safeTo}}', true)" onkeydown="if(event.key==='Enter'||event.key===' ')inspect('${{safeTo}}', true)">
+      <div class="rel-head">
+        <div><span class="rel-dot" style="background:${{st.color}}"></span><b>${{r.to}}</b></div>
+        <span class="rel-tag">${{r.label}}</span>
+      </div>
+      ${{r.desc ? `<div style="font-size:11px;color:var(--muted);margin-top:3px;line-height:1.38">${{r.desc}}</div>` : ""}}
+      ${{r.yuga ? `<div style="font-size:9.5px;color:var(--muted);margin-top:3px;opacity:0.8">${{r.yuga}}</div>` : ""}}
+    </div>`;
+  }}).join("") || '<div class="insp-empty">No matching links in the current filter.</div>';
+
   box.innerHTML = `
-    <div class="insp-head">
-      <div>
-        <div class="insp-name">${{n.id}}</div>
-        ${{n.name_hi ? `<div class="insp-hi">${{n.name_hi}}</div>` : ""}}
+    <div class="insp-sticky-head">
+      <div class="insp-head">
+        <div class="insp-title-wrap">
+          <div class="insp-name-row">
+            <div class="insp-name">${{n.id}}</div>
+            <span class="prov-badge ${{provCls}}" title="Appearance source: ${{n.app_src.replace(/_/g, ' ')}}">${{provLbl}}</span>
+          </div>
+          ${{n.name_hi ? `<div class="insp-hi">${{n.name_hi}}</div>` : ""}}
+          ${{meta ? `<div class="insp-meta" title="${{meta}}">${{meta}}</div>` : ""}}
+        </div>
+        <div class="insp-head-actions">
+          <button class="insp-icon" id="insp-back-btn" title="Previous character" aria-label="Back" ${{inspHistory.length ? "" : "disabled"}}>${{BACK_SVG}}</button>
+          <button class="insp-icon" id="insp-share-btn" title="Copy shareable link" aria-label="Share link">${{SHARE_SVG}}</button>
+          <button class="insp-icon ${{isBm ? 'saved' : ''}}" id="bm-btn" title="Bookmark character" aria-label="Bookmark" aria-pressed="${{isBm}}">${{isBm ? STAR_SVG_ON : STAR_SVG_OFF}}</button>
+          <button class="insp-icon" id="insp-close" title="Close inspector (Esc)" aria-label="Close inspector">${{CLOSE_SVG}}</button>
+        </div>
       </div>
-      <div style="display:flex;gap:6px">
-        <button class="icon-btn" id="bm-btn" style="height:30px;padding:0 8px" title="Bookmark character" aria-label="Bookmark">${{isBm ? STAR_SVG_ON : STAR_SVG_OFF}}</button>
-        <button class="icon-btn" id="insp-close" style="height:30px;padding:0 8px" aria-label="Close inspector">${{CLOSE_SVG}}</button>
+    </div>
+    <div class="insp-scroll">
+      <div class="sprite-stage" id="insp-stage-wrap">
+        <div id="insp-stage">${{renderCharacterSvg(n, {{width:260, height:340, facing:inspFacing, pedestal:inspPedestal}})}}</div>
+        <div class="stage-hud">
+          <button class="stage-pill" id="insp-face-btn" title="Flip character facing direction">Facing: R</button>
+          <button class="stage-pill" id="insp-ped-btn" title="Cycle pedestal style">Base: ${{inspPedestal}}</button>
+        </div>
+      </div>
+      <div class="insp-actions">
+        <button class="insp-act-btn primary" id="insp-cmp-btn">Compare</button>
+        <button class="insp-act-btn" id="copy-pr-btn">Prompt</button>
+        <div class="insp-export-wrap">
+          <button class="insp-act-btn" id="insp-exp-toggle" style="width:100%" aria-haspopup="menu" aria-expanded="false">Export ▾</button>
+          <div class="insp-export-menu" id="insp-exp-menu" role="menu">
+            <button class="insp-menu-item" id="copy-svg-btn" role="menuitem">Copy SVG <span>Vector</span></button>
+            <button class="insp-menu-item" id="dl-svg-btn" role="menuitem">Download SVG <span>.svg</span></button>
+            <button class="insp-menu-item" id="dl-png-btn" role="menuitem">Download PNG <span>540×720</span></button>
+            <button class="insp-menu-item" id="dl-card-btn" role="menuitem">Reel Card PNG <span>9:16</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="insp-tabs" role="tablist" aria-label="Character details">
+        <button class="insp-tab ${{inspTab==='overview'?'active':''}}" role="tab" data-it="overview" aria-selected="${{inspTab==='overview'}}">Overview</button>
+        <button class="insp-tab ${{inspTab==='lore'?'active':''}}" role="tab" data-it="lore" aria-selected="${{inspTab==='lore'}}">Lore &amp; Traits</button>
+        <button class="insp-tab ${{inspTab==='links'?'active':''}}" role="tab" data-it="links" aria-selected="${{inspTab==='links'}}">Links (${{rels.length}})</button>
+      </div>
+      <div class="insp-tab-pane ${{inspTab==='overview'?'active':''}}" data-ip="overview" role="tabpanel">
+        <div>
+          <span class="chip gold">${{n.tradition}}</span><span class="chip">${{n.yuga}}</span>
+          <span class="chip">${{n.race}}</span><span class="chip">${{n.realm}}</span>
+        </div>
+        <div class="insp-kpi-row">
+          <div class="insp-kpi"><div class="insp-kpi-val">${{rels.length}}</div><div class="insp-kpi-lbl">Links</div></div>
+          <div class="insp-kpi"><div class="insp-kpi-val">${{(n.deeds||[]).length}}</div><div class="insp-kpi-lbl">Deeds</div></div>
+          <div class="insp-kpi"><div class="insp-kpi-val">${{(n.weapons||[]).length}}</div><div class="insp-kpi-lbl">Weapons</div></div>
+        </div>
+        ${{n.bio ? `<p class="insp-bio">${{n.bio}}</p>` : ""}}
+        ${{n.symbolism ? `<div class="insp-callout"><b>Symbolism:</b> ${{n.symbolism}}</div>` : ""}}
+        ${{n.source ? `<div class="insp-source"><span>Source</span>${{n.ref_url ? `<a href="${{n.ref_url}}" target="_blank" rel="noopener">${{n.source}} ↗</a>` : `<span>${{n.source}}</span>`}}</div>` : ""}}
+      </div>
+      <div class="insp-tab-pane ${{inspTab==='lore'?'active':''}}" data-ip="lore" role="tabpanel">
+        ${{loreRows ? `<div class="insp-dl">${{loreRows}}</div>` : '<div class="insp-empty">No curated trait details yet.</div>'}}
+        ${{(n.deeds||[]).length ? `<div class="sec-h">Key Deeds (${{n.deeds.length}})</div><ul class="deed-list">${{n.deeds.map(d => `<li>${{d}}</li>`).join("")}}</ul>` : ""}}
+      </div>
+      <div class="insp-tab-pane ${{inspTab==='links'?'active':''}}" data-ip="links" role="tabpanel">
+        ${{rels.length > 5 ? `<input class="rel-filter" id="insp-rel-filter" type="search" placeholder="Filter ${{rels.length}} links by name or relation…" aria-label="Filter relationships" />` : ""}}
+        <div id="insp-rel-list">${{relHtml(rels)}}</div>
       </div>
     </div>
-    ${{meta ? `<div class="insp-meta">${{meta}}</div>` : ""}}
-    <div class="sprite-stage">${{renderCharacterSvg(n, {{width:260, height:340}})}}</div>
-    <div class="row" style="margin-bottom:8px">
-      <button class="btn sec" id="copy-pr-btn" style="white-space:nowrap">Prompt</button>
-      <button class="btn sec" id="dl-svg-btn">SVG</button>
-      <button class="btn sec" id="insp-cmp-btn">Compare</button>
-    </div>
-    <div>
-      <span class="chip gold">${{n.tradition}}</span><span class="chip">${{n.yuga}}</span>
-      <span class="chip">${{n.race}}</span><span class="chip">${{n.realm}}</span>
-      <span class="chip">${{n.app_src.replace("_"," ")}}</span>
-    </div>
-    ${{n.bio ? `<p style="font-size:12.5px;line-height:1.5;margin:8px 0">${{n.bio}}</p>` : ""}}
-    ${{n.symbolism ? `<div style="font-size:12px;color:var(--muted)"><b>Symbolism:</b> ${{n.symbolism}}</div>` : ""}}
-    ${{visDesc ? `<div style="font-size:12px;color:var(--muted);margin-top:6px"><b>Appearance:</b> ${{visDesc}}</div>` : ""}}
-    ${{n.mount ? `<div style="font-size:12px;color:var(--muted);margin-top:4px"><b>Mount:</b> ${{n.mount}}</div>` : ""}}
-    ${{kv("Weapons", n.weapons)}}${{kv("Boons", n.boons)}}${{kv("Curses", n.curses)}}${{kv("Festivals", n.festivals)}}
-    ${{n.source ? `<div style="font-size:11.5px;color:var(--muted);margin-top:6px"><b>Source:</b> ${{n.ref_url ? `<a href="${{n.ref_url}}" target="_blank" rel="noopener" style="color:var(--gold-hi)">${{n.source}}</a>` : n.source}}</div>` : ""}}
-    ${{(n.deeds||[]).length ? `<div class="sec-h">Key Deeds</div><ul class="deed-list">${{n.deeds.map(d => `<li>${{d}}</li>`).join("")}}</ul>` : ""}}
-    <div class="sec-h">Relationships (${{rels.length}})</div>
-    ${{rels.map(r => {{
-      const st = REL_STYLE[r.rawRel] || {{color:"#dfa93b"}};
-      return `<div class="rel-row" onclick="inspect('${{r.to.replace(/'/g,"\\\\'")}}', true)">
-        <div style="font-size:12px"><span class="rel-dot" style="background:${{st.color}}"></span><b>${{r.label}}</b> → ${{r.to}} <span style="color:var(--muted);font-size:10.5px">${{r.yuga}}</span></div>
-        ${{r.desc ? `<div style="font-size:11px;color:var(--muted);margin-top:2px">${{r.desc}}</div>` : ""}}
-      </div>`;
-    }}).join("") || '<div class="stat-line">No attested links in graph yet.</div>'}}
   `;
+  box.classList.remove("open");
+  void box.offsetWidth;
   box.classList.add("open");
   document.body.classList.add("inspector-open");
+  const tabs = Array.from(box.querySelectorAll(".insp-tab"));
+  const setTab = (key) => {{
+    inspTab = key;
+    tabs.forEach(t => {{
+      const on = t.dataset.it === key;
+      t.classList.toggle("active", on);
+      t.setAttribute("aria-selected", String(on));
+    }});
+    box.querySelectorAll(".insp-tab-pane").forEach(p => p.classList.toggle("active", p.dataset.ip === key));
+  }};
+  tabs.forEach((t, idx) => {{
+    t.onclick = () => setTab(t.dataset.it);
+    t.onkeydown = ev => {{
+      if (ev.key === "ArrowRight") {{ ev.preventDefault(); const nt = tabs[(idx + 1) % tabs.length]; nt.focus(); setTab(nt.dataset.it); }}
+      else if (ev.key === "ArrowLeft") {{ ev.preventDefault(); const pt = tabs[(idx - 1 + tabs.length) % tabs.length]; pt.focus(); setTab(pt.dataset.it); }}
+    }};
+  }});
+  const rf = document.getElementById("insp-rel-filter");
+  if (rf) {{
+    rf.oninput = () => {{
+      const q = rf.value.trim().toLowerCase();
+      const filtered = q ? rels.filter(r => r.to.toLowerCase().includes(q) || r.label.toLowerCase().includes(q) || (r.desc||"").toLowerCase().includes(q)) : rels;
+      document.getElementById("insp-rel-list").innerHTML = relHtml(filtered);
+    }};
+  }}
+  document.getElementById("insp-back-btn").onclick = () => {{
+    const prev = inspHistory.pop();
+    if (prev) inspect(prev, true, true);
+  }};
+  document.getElementById("insp-share-btn").onclick = e => copyText(location.href, e.currentTarget);
   document.getElementById("bm-btn").onclick = e => {{
     const btn = e.currentTarget;
-    if (bookmarks.has(id)) {{ bookmarks.delete(id); btn.innerHTML = STAR_SVG_OFF; }}
-    else {{ bookmarks.add(id); btn.innerHTML = STAR_SVG_ON; }}
+    if (bookmarks.has(id)) {{ bookmarks.delete(id); btn.innerHTML = STAR_SVG_OFF; btn.classList.remove("saved"); btn.setAttribute("aria-pressed", "false"); }}
+    else {{ bookmarks.add(id); btn.innerHTML = STAR_SVG_ON; btn.classList.add("saved"); btn.setAttribute("aria-pressed", "true"); }}
     saveBookmarks();
   }};
+  const renderInspStage = () => {{
+    document.getElementById("insp-stage").innerHTML = renderCharacterSvg(n, {{width:260, height:340, facing:inspFacing, pedestal:inspPedestal}});
+    document.getElementById("insp-face-btn").textContent = "Facing: " + (inspFacing === 1 ? "R" : "L");
+    document.getElementById("insp-ped-btn").textContent = "Base: " + inspPedestal;
+  }};
+  document.getElementById("insp-face-btn").onclick = () => {{ inspFacing = inspFacing === 1 ? -1 : 1; renderInspStage(); }};
+  document.getElementById("insp-ped-btn").onclick = () => {{
+    const order = ["none", "lotus", "arch"];
+    inspPedestal = order[(order.indexOf(inspPedestal) + 1) % order.length];
+    renderInspStage();
+  }};
+  const expToggle = document.getElementById("insp-exp-toggle");
+  const expMenu = document.getElementById("insp-exp-menu");
+  const closeExp = () => {{ expMenu.classList.remove("open"); expToggle.setAttribute("aria-expanded", "false"); }};
+  expToggle.onclick = ev => {{
+    ev.stopPropagation();
+    const open = expMenu.classList.toggle("open");
+    expToggle.setAttribute("aria-expanded", String(open));
+  }};
+  box.onclick = ev => {{ if (!ev.target.closest(".insp-export-wrap")) closeExp(); }};
   document.getElementById("insp-cmp-btn").onclick = () => openCompare(id, selected === "Krishna" ? "Arjuna" : "Krishna");
   document.getElementById("insp-close").onclick = () => {{ box.classList.remove("open"); document.body.classList.remove("inspector-open"); selected = null; renderTree(); refresh3D(); }};
   document.getElementById("copy-pr-btn").onclick = e => copyText(promptText, e.target);
-  document.getElementById("dl-svg-btn").onclick = () => downloadSvgChar(id);
+  document.getElementById("copy-svg-btn").onclick = e => {{ copyText(renderCharacterSvg(n, {{width:360, height:480, facing:inspFacing, pedestal:inspPedestal}}), e.target); closeExp(); }};
+  document.getElementById("dl-svg-btn").onclick = () => {{
+    const blob = new Blob([renderCharacterSvg(n, {{width:360, height:480, facing:inspFacing, pedestal:inspPedestal}})], {{type:"image/svg+xml;charset=utf-8"}});
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${{id.toLowerCase().replace(/[^a-z0-9]+/g,"-")}}.svg`; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    closeExp();
+  }};
+  document.getElementById("dl-png-btn").onclick = () => {{
+    const svgXml = renderCharacterSvg(n, {{width:540, height:720, facing:inspFacing, pedestal:inspPedestal}});
+    const img = new Image();
+    img.onload = () => {{
+      const cv = document.createElement("canvas"); cv.width = 540; cv.height = 720;
+      cv.getContext("2d").drawImage(img, 0, 0);
+      const a = document.createElement("a"); a.href = cv.toDataURL("image/png"); a.download = `${{id.toLowerCase().replace(/[^a-z0-9]+/g,"-")}}.png`; a.click();
+    }};
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgXml);
+    closeExp();
+  }};
+  document.getElementById("dl-card-btn").onclick = () => {{
+    closeExp();
+    const isLight = document.body.classList.contains("light");
+    const bg = isLight ? "#f3ead6" : "#120d16";
+    const fg = isLight ? "#241914" : "#f6e8c8";
+    const sub = isLight ? "#6b5442" : "#c8b38e";
+    const gold = "#dca63c";
+    const esc = s => String(s || "").replace(/[&<>"]/g, m => ({{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}}[m]));
+    const sprite = renderCharacterSvg(n, {{width:420, height:540, facing:inspFacing, pedestal:inspPedestal}});
+    const spriteInner = sprite.replace(/^<svg[^>]*>/, "").replace(/<\\/svg>$/, "");
+    const rawBlurb = (n.symbolism || n.bio || "").replace(/\\s+/g, " ").trim().slice(0, 130);
+    const wrapLines = (txt, max = 42) => {{
+      const words = txt.split(" "); const lines = []; let cur = "";
+      for (const w of words) {{
+        if ((cur + " " + w).trim().length <= max) cur = (cur + " " + w).trim();
+        else {{ if (cur) lines.push(cur); cur = w; if (lines.length === 2) break; }}
+      }}
+      if (cur && lines.length < 3) lines.push(cur);
+      return lines;
+    }};
+    const blurbLines = rawBlurb ? wrapLines(rawBlurb) : [];
+    const blurbSvg = blurbLines.length
+      ? `<text x="270" y="808" text-anchor="middle" fill="${{fg}}" font-family="sans-serif" font-size="14" opacity="0.9">${{blurbLines.map((ln, idx) => `<tspan x="270" dy="${{idx === 0 ? 0 : 20}}">${{esc(ln)}}</tspan>`).join("")}}</text>`
+      : "";
+    const cardSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="540" height="960" viewBox="0 0 540 960">
+      <rect width="540" height="960" fill="${{bg}}"/>
+      <rect x="20" y="20" width="500" height="920" rx="22" fill="none" stroke="${{gold}}" stroke-width="3"/>
+      <rect x="30" y="30" width="480" height="900" rx="16" fill="none" stroke="${{gold}}" stroke-width="1" opacity="0.55"/>
+      <text x="270" y="74" text-anchor="middle" fill="${{gold}}" font-family="sans-serif" font-size="13" letter-spacing="3">${{esc(n.tradition.toUpperCase())}} · ${{esc(n.yuga.toUpperCase())}}</text>
+      <g transform="translate(60,92)">${{spriteInner}}</g>
+      <text x="270" y="688" text-anchor="middle" fill="${{fg}}" font-family="Georgia, serif" font-size="40" font-weight="700">${{esc(n.id)}}</text>
+      ${{n.name_hi ? `<text x="270" y="726" text-anchor="middle" fill="${{gold}}" font-family="serif" font-size="24">${{esc(n.name_hi)}}</text>` : ""}}
+      <text x="270" y="766" text-anchor="middle" fill="${{sub}}" font-family="sans-serif" font-size="15">${{esc(n.race)}} · ${{esc(n.realm)}}</text>
+      ${{blurbSvg}}
+      <text x="270" y="902" text-anchor="middle" fill="${{sub}}" font-family="sans-serif" font-size="11" letter-spacing="2">MYTHOPEDIA ATLAS</text>
+    </svg>`;
+    const img = new Image();
+    img.onload = () => {{
+      const cv = document.createElement("canvas"); cv.width = 540; cv.height = 960;
+      cv.getContext("2d").drawImage(img, 0, 0);
+      const a = document.createElement("a"); a.href = cv.toDataURL("image/png"); a.download = `${{id.toLowerCase().replace(/[^a-z0-9]+/g,"-")}}-card.png`; a.click();
+    }};
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(cardSvg);
+  }};
   if (layout === "sphere3d" && G3D && adj.has(id)) {{
     if (recenter) fly3DToNode(id);
     refresh3D();
@@ -1607,9 +2153,9 @@ function runCompare() {{
     if (found) pathText = `<b>Connection (${{found.length}} ${{found.length===1?"hop":"hops"}}):</b> ` + [ca.id].concat(found.map(s => `[${{s.label}}] ${{s.to}}`)).join(" → ");
   }}
   pBox.innerHTML = pathText;
-  const colHtml = c => `
+  const colHtml = (c, facing) => `
     <div class="cmp-col">
-      <div class="sprite-box" style="height:140px">${{renderCharacterSvg(c, {{width:160,height:210}})}}</div>
+      <div class="sprite-box" style="height:140px">${{renderCharacterSvg(c, {{width:160,height:210,facing}})}}</div>
       <div style="font-family:var(--font-display);font-size:21px;font-weight:700;color:var(--gold-hi)">${{c.id}} ${{c.name_hi ? `<span style="font-size:13px;color:var(--muted)">(${{c.name_hi}})</span>` : ""}}</div>
       <div style="margin:5px 0"><span class="chip gold">${{c.tradition}}</span><span class="chip">${{c.yuga}}</span><span class="chip">${{c.race}}</span><span class="chip">${{c.realm}}</span></div>
       ${{c.bio ? `<p style="margin:5px 0">${{c.bio}}</p>` : ""}}
@@ -1618,7 +2164,7 @@ function runCompare() {{
       <div><b>Festivals:</b> ${{(c.festivals||[]).join(", ") || "—"}}</div>
       <div><b>Links:</b> ${{(adj.get(c.id)||[]).length}} · <b>Deeds:</b> ${{(c.deeds||[]).length}}</div>
     </div>`;
-  grid.innerHTML = colHtml(ca) + colHtml(cb);
+  grid.innerHTML = colHtml(ca, 1) + colHtml(cb, -1);
 }}
 document.getElementById("cmp-open-btn").onclick = () => openCompare();
 document.getElementById("cmp-close").onclick = () => cmpBg.classList.remove("open");
@@ -1631,6 +2177,7 @@ function switchTab(id) {{
   document.querySelectorAll(".main-pane").forEach(p => p.classList.toggle("active", p.id === id));
   if (id === "dir-pane") renderDir();
   if (id === "script-pane") analyzeScript();
+  if (id === "scene-pane") renderSceneComposer();
 }}
 document.querySelectorAll(".tab").forEach(b => b.onclick = () => switchTab(b.dataset.tab));
 document.querySelectorAll("[data-layout]").forEach(b => b.onclick = () => {{
@@ -1651,7 +2198,11 @@ document.querySelectorAll("[data-hops]").forEach(b => b.onclick = () => {{
   renderTree(); refresh3D();
 }});
 document.getElementById("cmd-open-btn").onclick = openCmd;
-document.getElementById("theme-btn").onclick = () => {{ document.body.classList.toggle("light"); renderTree(); refresh3D(); }};
+document.getElementById("theme-btn").onclick = e => {{
+  const isLight = document.body.classList.toggle("light");
+  e.currentTarget.setAttribute("aria-pressed", String(isLight));
+  renderTree(); refresh3D();
+}};
 const rail = document.getElementById("left-rail");
 document.getElementById("rail-toggle").onclick = () => rail.classList.toggle("collapsed");
 document.getElementById("rail-close").onclick = () => rail.classList.add("collapsed");
@@ -1675,6 +2226,7 @@ function resetAll() {{
   document.getElementById("search").value = "";
   ["trad","yuga-sel","race-sel","realm-sel","verified-sel"].forEach(id => document.getElementById(id).value = "");
   yugaBar.querySelectorAll(".ypill").forEach(p => p.classList.toggle("active", p.dataset.yuga === ""));
+  if (typeof renderLegend === "function") renderLegend();
   document.getElementById("path-out").textContent = "";
   history.replaceState(null, "", window.location.pathname);
   if (layout === "sphere3d" && G3D) {{ refresh3D(); G3D.zoomToFit(500, 60); }}
@@ -1707,6 +2259,7 @@ document.getElementById("export-png-btn").onclick = () => {{
   const node = document.getElementById(id);
   node.oninput = () => {{
     if (id === "yuga-sel") yugaBar.querySelectorAll(".ypill").forEach(p => p.classList.toggle("active", p.dataset.yuga === node.value));
+    if (id === "trad" && typeof renderLegend === "function") renderLegend();
     renderTree(); refresh3D();
   }};
   node.onchange = node.oninput;
@@ -1717,7 +2270,11 @@ document.getElementById("export-png-btn").onclick = () => {{
 window.addEventListener("keydown", e => {{
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {{ e.preventDefault(); openCmd(); }}
   else if (e.key === "/" && !["INPUT","TEXTAREA"].includes(document.activeElement.tagName)) {{ e.preventDefault(); openCmd(); }}
-  else if (e.key === "Escape") {{ if (cmdBg.classList.contains("open")) closeCmd(); else resetAll(); }}
+  else if (e.key === "Escape") {{
+    if (cmdBg.classList.contains("open")) closeCmd();
+    else if (cmpBg.classList.contains("open")) cmpBg.classList.remove("open");
+    else resetAll();
+  }}
 }});
 
 // Smooth pan & wheel zoom
@@ -1746,6 +2303,22 @@ function applyHash() {{
   if (hash.startsWith("path=")) {{
     const [pa, pb] = hash.slice(5).split(",");
     if (pa && pb) {{ document.getElementById("from-inp").value = pa; document.getElementById("to-inp").value = pb; runPath(pa, pb); }}
+  }} else if (hash.startsWith("compare=")) {{
+    const [ca, cb] = hash.slice(8).split(",");
+    if (ca && cb) openCompare(ca.trim(), cb.trim());
+  }} else if (hash.startsWith("tab=")) {{
+    const rawT = hash.slice(4).trim();
+    const mapT = {{ tree: "tree-pane", atlas: "tree-pane", directory: "dir-pane", dir: "dir-pane", script: "script-pane", scene: "scene-pane" }};
+    const t = mapT[rawT] || rawT;
+    const btn = document.querySelector(`.tab[data-tab="${{t}}"]`);
+    if (btn) btn.click();
+  }} else if (hash === "theme=light" || hash === "theme=dark") {{
+    const wantLight = hash === "theme=light";
+    document.body.classList.toggle("light", wantLight);
+    document.getElementById("theme-btn").setAttribute("aria-pressed", String(wantLight));
+    localStorage.setItem("mp_theme", wantLight ? "light" : "dark");
+    apply3DThemeLighting();
+    refresh3D();
   }} else if (hash && charMap.has(hash)) {{
     inspect(hash, true);
     if (layout === "sphere3d" && G3D && adj.has(hash)) {{
@@ -1754,6 +2327,81 @@ function applyHash() {{
   }}
 }}
 window.addEventListener("hashchange", applyHash);
+// Multi-Character Scene Composer
+const scnState = [
+  {{ name: "Rama", facing: 1, pedestal: "none" }},
+  {{ name: "Durga", facing: 1, pedestal: "arch" }},
+  {{ name: "Hanuman", facing: -1, pedestal: "lotus" }},
+  {{ name: "", facing: -1, pedestal: "none" }},
+];
+function buildComposerSvg() {{
+  const isLight = document.body.classList.contains("light");
+  const bg = isLight ? "#f3ead6" : "#120d16";
+  const items = scnState
+    .map(s => ({{ ...s, character: findCharAny(s.name) }}))
+    .filter(s => s.character);
+  if (!items.length) return "";
+  return renderSceneSvg(items, {{ width: 1080, height: 600, background: bg, title: "Mythopedia Scene" }});
+}}
+function renderSceneComposer() {{
+  const slots = document.getElementById("scn-slots");
+  const prev = document.getElementById("scn-preview");
+  if (!slots || !prev) return;
+  slots.innerHTML = scnState.map((s, i) => `
+    <div style="display:flex;flex-direction:column;gap:5px;min-width:190px;flex:1;padding:8px;border-radius:10px;border:1px solid var(--line-subtle);background:var(--panel-solid)">
+      <div style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em">Slot ${{i + 1}}</div>
+      <input data-scn-name="${{i}}" list="all-char-list" value="${{s.name}}" placeholder="Optional character…" />
+      <div class="row" style="gap:4px">
+        <button class="leg-pill" data-scn-face="${{i}}">Facing: ${{s.facing === 1 ? "R" : "L"}}</button>
+        <button class="leg-pill" data-scn-ped="${{i}}">Base: ${{s.pedestal}}</button>
+      </div>
+    </div>
+  `).join("");
+  const drawPrev = () => {{
+    const svgXml = buildComposerSvg();
+    prev.innerHTML = svgXml
+      ? svgXml.replace('<svg ', '<svg style="width:100%;max-width:980px;height:auto;border-radius:10px" ')
+      : '<div class="insp-empty">Enter at least one character name above to compose a scene.</div>';
+  }};
+  slots.querySelectorAll("[data-scn-name]").forEach(inp => {{
+    inp.oninput = () => {{ scnState[Number(inp.dataset.scnName)].name = inp.value; drawPrev(); }};
+  }});
+  slots.querySelectorAll("[data-scn-face]").forEach(btn => {{
+    btn.onclick = () => {{
+      const i = Number(btn.dataset.scnFace);
+      scnState[i].facing = scnState[i].facing === 1 ? -1 : 1;
+      btn.textContent = "Facing: " + (scnState[i].facing === 1 ? "R" : "L");
+      drawPrev();
+    }};
+  }});
+  slots.querySelectorAll("[data-scn-ped]").forEach(btn => {{
+    btn.onclick = () => {{
+      const i = Number(btn.dataset.scnPed);
+      const order = ["none", "lotus", "arch"];
+      scnState[i].pedestal = order[(order.indexOf(scnState[i].pedestal) + 1) % order.length];
+      btn.textContent = "Base: " + scnState[i].pedestal;
+      drawPrev();
+    }};
+  }});
+  document.getElementById("scn-dl-svg").onclick = () => {{
+    const xml = buildComposerSvg(); if (!xml) return;
+    const blob = new Blob([xml], {{ type: "image/svg+xml;charset=utf-8" }});
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "mythopedia-scene.svg"; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  }};
+  document.getElementById("scn-dl-png").onclick = () => {{
+    const xml = buildComposerSvg(); if (!xml) return;
+    const img = new Image();
+    img.onload = () => {{
+      const cv = document.createElement("canvas"); cv.width = 1080; cv.height = 600;
+      cv.getContext("2d").drawImage(img, 0, 0);
+      const a = document.createElement("a"); a.href = cv.toDataURL("image/png"); a.download = "mythopedia-scene.png"; a.click();
+    }};
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(xml);
+  }};
+  drawPrev();
+}}
+
 // Start left rail collapsed on initial arrival so 3D Sphere / Constellation owns 100% of the canvas
 rail.classList.add("collapsed");
 document.querySelectorAll("[data-layout]").forEach(b => b.classList.toggle("active", b.dataset.layout === layout));

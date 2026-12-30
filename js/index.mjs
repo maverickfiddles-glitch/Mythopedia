@@ -14,6 +14,7 @@ export const {
   getPrompt,
   getEpisodeBundle,
   renderCharacterSvg,
+  renderSceneSvg,
   createMythologyLibrary,
   rawCatalog,
 } = cjs;

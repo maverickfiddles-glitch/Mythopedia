@@ -10,8 +10,8 @@ SRC = str(Path(__file__).resolve().parent.parent / "src")
 if SRC not in sys.path:
     sys.path.insert(0, SRC)
 
-import mythology_library as ml  # noqa: E402
-from mythology_library.__main__ import main as cli_main  # noqa: E402
+import mythology_library as ml
+from mythology_library.__main__ import main as cli_main
 
 
 def test_catalog_stats_and_exact_sources() -> None:
@@ -80,7 +80,7 @@ def test_expanded_relationship_tree_and_paths() -> None:
 def test_standalone_sprite_renderer_and_fixes(tmp_path: Path) -> None:
     from PIL import Image
 
-    for nm in ("Hayagriva", "Varaha", "Gajanana", "Mahakali"):
+    for nm in ("Hayagriva", "Varaha", "Gajanana", "Mahakali", "Ravana", "Matsya", "Nandi"):
         out = ml.render_character_png(nm, tmp_path / f"{nm.lower()}.png", width=360, height=480)
         im = Image.open(out)
         assert im.mode == "RGBA" and im.size == (360, 480)
