@@ -11,7 +11,7 @@ const cjs = require("./index.cjs");
 
 test("ESM and CJS expose identical stats and exact sources", () => {
   const st = esm.stats();
-  assert.ok(st.total >= 1870);
+  assert.ok(st.total >= 1850);
   assert.ok(st.scripture_verified >= 165);
   assert.ok(st.with_deeds >= 145);
   assert.ok(st.with_devanagari >= 280);
@@ -58,7 +58,8 @@ test("alias and Devanagari lookup plus resolveCast", () => {
   assert.equal(esm.getCharacter("Nandi").entity_type, "vahana_beast");
   assert.equal(esm.getCharacter("Matsya").entity_type, "character");
   assert.equal(esm.getCharacter("Mushika").species, "mouse");
-  assert.equal(esm.getCharacter("Sarama").species, "dog");
+  assert.equal(esm.getCharacter("Sarama Dog").species, "dog");
+  assert.equal(esm.getCharacter("Sarama").species, "human");
   assert.equal(esm.getCharacter("Meghnad").name, "Indrajit");
   assert.equal(esm.getCharacter("Kaushalya").name, "Kausalya");
   assert.equal(esm.getCharacter("Tulsi").name, "Tulasi");
@@ -127,7 +128,7 @@ test("reel helpers: getPrompt and getEpisodeBundle", () => {
 test("CLI runs stats and prompt cleanly", () => {
   const cli = fileURLToPath(new URL("./cli.mjs", import.meta.url));
   const statsOut = JSON.parse(execFileSync(process.execPath, [cli, "stats"], { encoding: "utf8" }));
-  assert.ok(statsOut.total >= 1870);
+  assert.ok(statsOut.total >= 1850);
   assert.ok(statsOut.tree.total_edges >= 490);
 
   const svg = esm.renderCharacterSvg("Vishnu", { width: 320, height: 420 });

@@ -1,7 +1,7 @@
 {
   "name": "mythopedia",
   "version": "1.1.0",
-  "description": "Zero-dependency JavaScript/TypeScript library, CLI, and relationship tree of 1,873 deduplicated Hindu mythological characters and creatures with scripture-grounded visuals and reel helpers.",
+  "description": "Zero-dependency JavaScript/TypeScript library, CLI, and relationship tree of 1,850 deduplicated Hindu mythological characters and creatures with scripture-grounded visuals and reel helpers.",
   "license": "MIT",
   "author": "maverickfiddles-glitch",
   "repository": {

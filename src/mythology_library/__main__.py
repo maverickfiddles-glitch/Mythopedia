@@ -18,7 +18,6 @@ from mythology_library.graph import (
     find_connection,
     get_family_tree,
     get_relations,
-    tree_stats,
 )
 from mythology_library.html_tree import build_tree_html
 from mythology_library.reels import get_episode_bundle, get_prompt

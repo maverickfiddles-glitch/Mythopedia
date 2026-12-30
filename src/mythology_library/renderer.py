@@ -11,7 +11,6 @@ from __future__ import annotations
 import io
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Union
 
 from mythology_library.catalog import CharacterRecord, get_character
 
@@ -70,7 +69,7 @@ def _record_to_sheet(rec: CharacterRecord, facing: int) -> _RenderSheet:
 
 
 def render_character_png(
-    character: Union[str, CharacterRecord],
+    character: str | CharacterRecord,
     out_path: str | Path | None = None,
     *,
     width: int = 540,

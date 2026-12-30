@@ -6,7 +6,7 @@ animated reel pipelines (2D scroll cinema, miniature painting, 3D, or AI i2v).
 
 from __future__ import annotations
 
-from typing import Any, Union
+from typing import Any
 
 from mythology_library.catalog import CharacterRecord, get_character, resolve_cast
 from mythology_library.graph import get_relations
@@ -20,7 +20,7 @@ _STYLE_PREFIXES = {
 
 
 def get_prompt(
-    character: Union[str, CharacterRecord],
+    character: str | CharacterRecord,
     *,
     style: str = "miniature",
     action: str = "",

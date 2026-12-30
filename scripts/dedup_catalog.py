@@ -25,6 +25,31 @@ EXPLICIT_MERGES: list[tuple[str, str]] = [
     ("Shukracharya", "Shukra"),
     ("Gajanana", "Vinayaka"),
     ("Gajanana", "Vighnaharta"),
+    # Verified phonetic / spelling duplicates (20 pairs)
+    ("Shambara", "Sambara"),
+    ("Shankhachuda", "Sankhachuda"),
+    ("Gandaberunda", "Gandabherunda"),
+    ("Vishwavasu", "Viswavasu"),
+    ("Bhuvaneshvari", "Bhuvaneshwari"),
+    ("Medha", "Meda"),
+    ("Nila", "Neela"),
+    ("Shatanika", "Satanika"),
+    ("Shrutakarma", "Srutakarma"),
+    ("Shrutasena", "Srutasena"),
+    ("Shvetaketu", "Svetaketu"),
+    ("Ajamida", "Ajameedha"),
+    ("Bhuta", "Bhootha"),
+    ("Kalmashapada", "Kalmasapada"),
+    ("Sudama", "Sudhama"),
+    ("Thirumangai", "Tirumangai"),
+    ("Vishvasaha", "Visvasaha"),
+    ("Venkateswara", "Venkateshwara"),
+    ("Tripura Sundari", "Tripurasundari"),
+    ("Vidyadhara", "Vidya Dhara"),
+    # Verified same-species near-duplicate beasts (3 pairs)
+    ("Hamsa", "Hamsa Bird"),
+    ("Jatayu", "Jatayu Hero"),
+    ("Supratika Elephant", "Supratika"),
 ]
 
 
