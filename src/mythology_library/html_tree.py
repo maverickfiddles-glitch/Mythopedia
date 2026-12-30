@@ -846,6 +846,7 @@ def build_tree_html(out_path: str | Path = "tree.html") -> Path:
 <script>
 {svg_js}
 const DATA = {payload};
+const escHtml = s => String(s ?? "").replace(/[&<>"']/g, m => ({{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}}[m]));
 const REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const TRAD_COLORS = {{
   Mahabharata:"#4a88e0", Ramayana:"#e8833a", Vishnu:"#38b6dc", Shiva:"#9bb8d6",
@@ -1811,14 +1812,14 @@ function inspect(id, recenter = true, fromBack = false) {{
   ].filter(Boolean).join("");
   const relHtml = (list) => list.map(r => {{
     const st = REL_STYLE[r.rawRel] || {{color:"#dfa93b"}};
-    const safeTo = r.to.replace(/'/g, "\\\\'");
+    const safeTo = escHtml(r.to.replace(/'/g, "\\\\'"));
     return `<div class="rel-row" style="--rel-col:${{st.color}}" role="button" tabindex="0" onclick="inspect('${{safeTo}}', true)" onkeydown="if(event.key==='Enter'||event.key===' ')inspect('${{safeTo}}', true)">
       <div class="rel-head">
-        <div><span class="rel-dot" style="background:${{st.color}}"></span><b>${{r.to}}</b></div>
-        <span class="rel-tag">${{r.label}}</span>
+        <div><span class="rel-dot" style="background:${{st.color}}"></span><b>${{escHtml(r.to)}}</b></div>
+        <span class="rel-tag">${{escHtml(r.label)}}</span>
       </div>
-      ${{r.desc ? `<div style="font-size:11px;color:var(--muted);margin-top:3px;line-height:1.38">${{r.desc}}</div>` : ""}}
-      ${{r.yuga ? `<div style="font-size:9.5px;color:var(--muted);margin-top:3px;opacity:0.8">${{r.yuga}}</div>` : ""}}
+      ${{r.desc ? `<div style="font-size:11px;color:var(--muted);margin-top:3px;line-height:1.38">${{escHtml(r.desc)}}</div>` : ""}}
+      ${{r.yuga ? `<div style="font-size:9.5px;color:var(--muted);margin-top:3px;opacity:0.8">${{escHtml(r.yuga)}}</div>` : ""}}
     </div>`;
   }}).join("") || '<div class="insp-empty">No matching links in the current filter.</div>';
 

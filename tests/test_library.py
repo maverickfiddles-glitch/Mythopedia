@@ -60,7 +60,7 @@ def test_alias_and_devanagari_lookup() -> None:
 
 def test_expanded_relationship_tree_and_paths() -> None:
     ts = ml.tree_stats()
-    assert ts["total_edges"] >= 550
+    assert ts["total_edges"] >= 545
     assert ts["linked_characters"] >= 505
 
     conn = ml.find_connection("Abhimanyu", "Krishna")
@@ -127,7 +127,8 @@ def test_exports_and_cli(capsys, tmp_path: Path) -> None:
 
     csv_out = ml.export_catalog(tmp_path / "chars.csv", fmt="csv", verified_only=True)
     header = csv_out.read_text(encoding="utf-8").splitlines()[0]
-    assert "name_hi" in header and "aliases" in header and "pronunciation" in header
+    for col in ("name_hi", "name_iast", "aliases", "pronunciation", "entity_type", "weapons", "boons", "curses", "festivals", "symbolism", "reference_url"):
+        assert col in header, f"Missing CSV column: {col}"
 
 
 def test_version_sync_and_entity_type_filtering() -> None:

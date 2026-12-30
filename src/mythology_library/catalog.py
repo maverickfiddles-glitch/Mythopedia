@@ -368,11 +368,14 @@ def export_catalog(out_path: str | Path, *, fmt: str = "json", verified_only: bo
         lines = [json.dumps(r.to_dict(), ensure_ascii=False) for r in recs]
         target.write_text("\n".join(lines) + "\n", encoding="utf-8")
     elif fmt == "csv":
+        list_cols = ("deeds", "aliases", "weapons", "boons", "curses", "festivals")
         cols = [
-            "name", "name_hi", "aliases", "pronunciation", "tradition", "yuga", "race", "realm",
-            "archetype", "role", "species", "is_female", "arms", "headgear", "prop", "facial",
-            "expression", "hair_style", "pose", "scale", "verified_iconography", "appearance_source",
-            "visual_description", "mount", "source", "bio", "deeds",
+            "name", "name_hi", "name_iast", "aliases", "pronunciation", "entity_type",
+            "tradition", "yuga", "race", "realm", "archetype", "role", "species",
+            "is_female", "arms", "headgear", "prop", "facial", "expression", "hair_style",
+            "pose", "scale", "verified_iconography", "appearance_source",
+            "visual_description", "mount", "weapons", "boons", "curses", "festivals",
+            "symbolism", "source", "reference_url", "bio", "deeds",
         ]
         with target.open("w", encoding="utf-8", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=cols)
@@ -380,7 +383,7 @@ def export_catalog(out_path: str | Path, *, fmt: str = "json", verified_only: bo
             for r in recs:
                 row = r.to_dict()
                 w.writerow({
-                    k: (" | ".join(row[k]) if k in ("deeds", "aliases") else row.get(k, ""))
+                    k: (" | ".join(row[k]) if k in list_cols else row.get(k, ""))
                     for k in cols
                 })
     else:

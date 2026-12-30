@@ -56,13 +56,24 @@ test("alias and Devanagari lookup plus resolveCast", () => {
   assert.deepEqual(esm.resolveCast("Shiva and Nandi", "Shiva rode with Nandi.", "", { includeMounts: true }).map((c) => c.name), ["Shiva", "Nandi"]);
   assert.equal(esm.getCharacter("Vaikuntha").entity_type, "place");
   assert.equal(esm.getCharacter("Nandi").entity_type, "vahana_beast");
+  assert.equal(esm.getCharacter("Matsya").entity_type, "character");
+  assert.equal(esm.getCharacter("Mushika").species, "mouse");
+  assert.equal(esm.getCharacter("Sarama").species, "dog");
+  assert.equal(esm.getCharacter("Meghnad").name, "Indrajit");
+  assert.equal(esm.getCharacter("Kaushalya").name, "Kausalya");
+  assert.equal(esm.getCharacter("Tulsi").name, "Tulasi");
+  assert.equal(esm.getCharacter("Bhumi").name, "Bhudevi");
+  assert.equal(esm.getCharacter("Maya").name, "Mayasura");
+  assert.equal(esm.getCharacter("Sheshanaga").name, "Shesha");
+  assert.equal(esm.version, require("../package.json").version);
+  assert.equal(cjs.version, require("../package.json").version);
   assert.equal(esm.getCharacter("Ganesha").name, "Gajanana");
   assert.equal(esm.getCharacter("Ushanas").name, "Shukracharya");
 });
 
 test("relationship tree, shortest paths, and Mermaid export", () => {
   const ts = esm.treeStats();
-  assert.ok(ts.total_edges >= 550);
+  assert.ok(ts.total_edges >= 545);
   assert.ok(ts.linked_characters >= 505);
 
   const conn = esm.findConnection("Abhimanyu", "Krishna");

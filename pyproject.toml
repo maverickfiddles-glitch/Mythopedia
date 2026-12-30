@@ -23,4 +23,4 @@ mythlib = "mythology_library.__main__:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-mythology_library = ["data/*.json"]
+mythology_library = ["data/*.json", "py.typed"]

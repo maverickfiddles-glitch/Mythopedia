@@ -153,6 +153,7 @@ export const exportTreeMermaid: MythologyLibrary["exportTreeMermaid"];
 export const treeStats: MythologyLibrary["treeStats"];
 export const getPrompt: MythologyLibrary["getPrompt"];
 export const getEpisodeBundle: MythologyLibrary["getEpisodeBundle"];
+export const version: string;
 export const renderCharacterSvg: MythologyLibrary["renderCharacterSvg"];
 export const renderSceneSvg: MythologyLibrary["renderSceneSvg"];
 

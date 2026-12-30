@@ -33,6 +33,34 @@ def main() -> int:
         print(f"DANGLING RELATION ENDPOINTS ({len(dangling)}): {dangling[:10]}", file=sys.stderr)
         return 1
 
+    # Check exact symmetric reverse-duplicate edges (e.g. A rival_of B AND B rival_of A)
+    seen_sym: dict[tuple[str, str, str], tuple[str, str, str]] = {}
+    sym_dups: list[tuple[tuple[str, str, str], tuple[str, str, str]]] = []
+    for r in data["relations"]:
+        key = (min(r["from"].lower(), r["to"].lower()), max(r["from"].lower(), r["to"].lower()), r["relation"])
+        cur = (r["from"], r["relation"], r["to"])
+        if key in seen_sym:
+            sym_dups.append((seen_sym[key], cur))
+        else:
+            seen_sym[key] = cur
+    if sym_dups:
+        print(f"SYMMETRIC DUPLICATE EDGES ({len(sym_dups)}): {sym_dups[:10]}", file=sys.stderr)
+        return 1
+
+    # Verify top-level metadata header counts match actual catalog contents
+    expected_headers = {
+        "count": len(data["characters"]),
+        "scripture_verified_count": sum(1 for c in data["characters"] if c.get("verified_iconography") == "scripture_verified"),
+        "with_deeds_count": sum(1 for c in data["characters"] if c.get("deeds")),
+        "relation_count": len(data["relations"]),
+        "localized_count": sum(1 for c in data["characters"] if c.get("name_hi")),
+        "iast_count": sum(1 for c in data["characters"] if c.get("name_iast")),
+    }
+    for hk, hv in expected_headers.items():
+        if hk in data and data[hk] != hv:
+            print(f"HEADER COUNT DRIFT: {hk}={data[hk]} != actual={hv}", file=sys.stderr)
+            return 1
+
     realms = {c.get("realm", "").lower() for c in data["characters"] if c.get("realm")}
     untagged_places = [
         c["name"] for c in data["characters"]

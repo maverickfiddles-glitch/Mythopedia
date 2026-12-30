@@ -1,10 +1,12 @@
 "use strict";
 
 const data = require("../src/mythology_library/data/mythology_characters.json");
+const pkg = require("../package.json");
 const { createMythologyLibrary } = require("./core.cjs");
 const { renderCharacterSvg: _renderSvg, renderSceneSvg: _renderScene } = require("./svg.cjs");
 
 const lib = createMythologyLibrary(data);
+const version = pkg.version;
 
 function renderCharacterSvg(character, opts = {}) {
   const rec = typeof character === "string" ? lib.getCharacter(character) : character;
@@ -24,6 +26,7 @@ function renderSceneSvg(items = [], opts = {}) {
 
 module.exports = {
   ...lib,
+  version,
   renderCharacterSvg,
   renderSceneSvg,
   createMythologyLibrary,

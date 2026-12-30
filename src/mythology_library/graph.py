@@ -193,15 +193,29 @@ def find_connection(source_name: str, target_name: str, *, max_depth: int = 8) -
     return {"found": False, "from": source_name, "to": target_name, "hops": 0, "path": []}
 
 
+def _mermaid_escape(text: str) -> str:
+    return (
+        str(text or "")
+        .replace("&", "&amp;")
+        .replace('"', "&quot;")
+        .replace("[", "&#91;")
+        .replace("]", "&#93;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+    )
+
+
 def export_tree_mermaid(root: str, *, depth: int = 2) -> str:
     """Export a character's neighborhood tree as a valid Mermaid `flowchart TD` diagram."""
     tree = get_family_tree(root, depth=depth)
     lines = ["flowchart TD"]
-    for idx, e in enumerate(tree["edges"]):
+    for e in tree["edges"]:
         a_id = "".join(ch if ch.isalnum() else "_" for ch in e["from"])
         b_id = "".join(ch if ch.isalnum() else "_" for ch in e["to"])
-        label = e.get("relation_label") or e["relation"].replace("_", " ")
-        lines.append(f'    {a_id}["{e["from"]}"] -->|"{label}"| {b_id}["{e["to"]}"]')
+        label = _mermaid_escape(e.get("relation_label") or e["relation"].replace("_", " "))
+        from_lbl = _mermaid_escape(e["from"])
+        to_lbl = _mermaid_escape(e["to"])
+        lines.append(f'    {a_id}["{from_lbl}"] -->|"{label}"| {b_id}["{to_lbl}"]')
     return "\n".join(lines)
 
 

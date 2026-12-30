@@ -13,6 +13,7 @@ export const {
   treeStats,
   getPrompt,
   getEpisodeBundle,
+  version,
   renderCharacterSvg,
   renderSceneSvg,
   createMythologyLibrary,
