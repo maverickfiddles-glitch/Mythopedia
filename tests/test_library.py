@@ -16,8 +16,8 @@ from mythology_library.__main__ import main as cli_main
 
 def test_catalog_stats_and_exact_sources() -> None:
     st = ml.stats()
-    assert st["total"] >= 1931
-    assert st["scripture_verified"] >= 175
+    assert st["total"] >= 1870
+    assert st["scripture_verified"] >= 165
     assert st["with_deeds"] >= 145
     assert st["with_devanagari"] >= 280
     assert len(st["archetypes"]) == 13
@@ -60,8 +60,8 @@ def test_alias_and_devanagari_lookup() -> None:
 
 def test_expanded_relationship_tree_and_paths() -> None:
     ts = ml.tree_stats()
-    assert ts["total_edges"] >= 545
-    assert ts["linked_characters"] >= 505
+    assert ts["total_edges"] >= 540
+    assert ts["linked_characters"] >= 500
 
     conn = ml.find_connection("Abhimanyu", "Krishna")
     assert conn["hops"] == 2
@@ -106,7 +106,7 @@ def test_reel_helpers_and_interactive_html(tmp_path: Path) -> None:
     assert "<!doctype html>" in content.lower() and "Hayagriva" in content and "Find Connection" in content
     assert "Yuga Timeline" in content and "Radial Focus" in content and "Export SVG" in content and "Export PNG" in content and "realm-sel" in content
     assert "Script → Cast" in content and "renderCharacterSvg" in content and "theme-btn" in content and "cmd-backdrop" in content and "minimap" in content and "3d-force-graph@1.73.4" in content and "cmp-backdrop" in content and "yuga-bar" in content
-    assert ml.stats()["total"] == 1938
+    assert ml.stats()["total"] == 1873
     # Confirm zero dangling relation endpoints in raw catalog JSON
     raw_d = json.loads((Path(__file__).resolve().parent.parent / "src" / "mythology_library" / "data" / "mythology_characters.json").read_text(encoding="utf-8"))
     names_l = {c["name"].lower() for c in raw_d["characters"]}
@@ -117,7 +117,7 @@ def test_reel_helpers_and_interactive_html(tmp_path: Path) -> None:
 
 def test_exports_and_cli(capsys, tmp_path: Path) -> None:
     assert cli_main(["stats"]) == 0
-    assert json.loads(capsys.readouterr().out)["total"] >= 1931
+    assert json.loads(capsys.readouterr().out)["total"] >= 1870
 
     assert cli_main(["prompt", "Varaha", "--style", "scroll"]) == 0
     assert "boar-headed" in capsys.readouterr().out.lower()

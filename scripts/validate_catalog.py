@@ -81,6 +81,18 @@ def main() -> int:
         print(f"ALIAS COLLISIONS ({len(collisions)}): {list(collisions.items())[:10]}", file=sys.stderr)
         return 1
 
+    # Check alias-as-primary-name duplicates (one character's alias equals another's primary name)
+    by_lower = {c["name"].lower(): c["name"] for c in data["characters"]}
+    alias_prim = [
+        (c["name"], a, by_lower[a.strip().lower()])
+        for c in data["characters"]
+        for a in (c.get("aliases") or [])
+        if a.strip().lower() in by_lower and by_lower[a.strip().lower()] != c["name"]
+    ]
+    if alias_prim:
+        print(f"ALIAS-AS-PRIMARY DUPLICATES ({len(alias_prim)}): {alias_prim[:10]}", file=sys.stderr)
+        return 1
+
     import re
     sys.path.insert(0, str(ROOT / "src"))
     import mythology_library as ml
