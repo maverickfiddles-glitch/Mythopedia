@@ -1,6 +1,6 @@
 {
   "name": "mythopedia",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Zero-dependency JavaScript/TypeScript library, CLI, and relationship tree of 1,850 deduplicated Hindu mythological characters and creatures with scripture-grounded visuals and reel helpers.",
   "license": "MIT",
   "author": "maverickfiddles-glitch",
@@ -34,6 +34,7 @@
       "require": "./js/index.cjs"
     },
     "./svg": "./js/svg.cjs",
+    "./svg-esm": "./js/svg.mjs",
     "./core": "./js/core.cjs",
     "./element": "./js/element.mjs",
     "./schema": "./src/mythology_library/data/catalog.schema.json",
@@ -54,6 +55,7 @@
   ],
   "scripts": {
     "test": "node --test js/test.mjs",
+    "build:esm": "node scripts/build_esm.mjs",
     "typecheck": "tsc --noEmit",
     "visual-qa": "node scripts/visual_qa.mjs",
     "check": "npm test && npm run typecheck && npm run visual-qa"

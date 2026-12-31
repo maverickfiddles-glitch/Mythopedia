@@ -29,6 +29,15 @@ _SVG_JS_PATH = Path(__file__).resolve().parents[2] / "js" / "svg.cjs"
 _LUCIDE_DIR = Path(__file__).resolve().parents[2] / "node_modules" / "lucide-static" / "icons"
 
 
+_LUCIDE_FALLBACK = {
+    "flip-horizontal-2": "<svg class='lucide lucide-flip-horizontal-2' xmlns='http://www.w3.org/2000/svg' width='{size}' height='{size}' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M10 12H8' /><path d='M16 12h-2' /><path d='M22 12h-2' /><path d='M4 12H2' /><path d='M7.298 20.288A1 1 0 0 0 8 22h8a1 1 0 0 0 .703-1.712l-3.991-3.99a1 1 0 0 0-1.424-.001z' /><path d='M7.298 3.712A1 1 0 0 1 8 2h8a1 1 0 0 1 .703 1.712l-3.991 3.99a1 1 0 0 1-1.424.001z' /></svg>",
+    "sparkles": "<svg class='lucide lucide-sparkles' xmlns='http://www.w3.org/2000/svg' width='{size}' height='{size}' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z' /><path d='M20 2v4' /><path d='M22 4h-4' /><circle cx='4' cy='20' r='2' /></svg>",
+    "columns-2": "<svg class='lucide lucide-columns-2' xmlns='http://www.w3.org/2000/svg' width='{size}' height='{size}' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect width='18' height='18' x='3' y='3' rx='2' /><path d='M12 3v18' /></svg>",
+    "copy": "<svg class='lucide lucide-copy' xmlns='http://www.w3.org/2000/svg' width='{size}' height='{size}' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect width='14' height='14' x='8' y='8' rx='2' ry='2' /><path d='M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2' /></svg>",
+    "download": "<svg class='lucide lucide-download' xmlns='http://www.w3.org/2000/svg' width='{size}' height='{size}' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 15V3' /><path d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4' /><path d='m7 10 5 5 5-5' /></svg>",
+}
+
+
 def _lucide_icon(name: str, size: int = 14) -> str:
     p = _LUCIDE_DIR / f"{name}.svg"
     if p.is_file():
@@ -38,7 +47,8 @@ def _lucide_icon(name: str, size: int = 14) -> str:
         svg = re.sub(r'height="\d+"', f'height="{size}"', svg, count=1)
         svg = re.sub(r"\s+", " ", svg).strip()
         return svg.replace('"', "'")
-    return ""
+    tpl = _LUCIDE_FALLBACK.get(name, "")
+    return tpl.format(size=size) if tpl else ""
 
 
 def _inline_svg_renderer_js() -> str:
@@ -140,8 +150,8 @@ def build_tree_html(out_path: str | Path = "tree.html") -> Path:
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;600&display=swap" rel="stylesheet" />
-<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/3d-force-graph@1.73.4"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" integrity="sha384-vV17nr/rMaJqmeZkFUzXLpHdQ+ME5QHKdydaqqN+3Ga39RJlNrTatJxHwGV4ml2C" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/3d-force-graph@1.73.4" integrity="sha384-GNPicn8pBA2/PGSyPTpxIlPurgLUYcNYJ2zskIq782dE9+gp5E32WSyuxZqA7J+u" crossorigin="anonymous"></script>
 <style>
   :root {{
     --bg: #090814;
@@ -1521,7 +1531,7 @@ function setYugaFilter(val) {{
   const b = document.createElement("button");
   b.className = "ypill" + (val === "" ? " active" : "");
   b.dataset.yuga = val;
-  b.innerHTML = `${{lbl}}<span>${{cnt}}</span>`;
+  b.innerHTML = `${{escHtml(lbl)}}<span>${{cnt}}</span>`;
   b.onclick = () => setYugaFilter(val);
   yugaBar.appendChild(b);
 }});
@@ -1542,7 +1552,7 @@ function renderLegend() {{
     Object.entries(REL_STYLE).forEach(([rel, st]) => {{
       const b = document.createElement("button");
       b.className = "leg-pill" + (activeRelTypes.has(rel) ? "" : " off");
-      b.innerHTML = `<span class="leg-sw" style="background:${{st.color}}"></span>${{st.label}}`;
+      b.innerHTML = `<span class="leg-sw" style="background:${{st.color}}"></span>${{escHtml(st.label)}}`;
       b.onclick = () => {{
         if (activeRelTypes.has(rel)) {{ activeRelTypes.delete(rel); b.classList.add("off"); }}
         else {{ activeRelTypes.add(rel); b.classList.remove("off"); }}
@@ -1555,7 +1565,7 @@ function renderLegend() {{
     Object.entries(TRAD_COLORS).filter(([k]) => k !== "Core").forEach(([tr, col]) => {{
       const b = document.createElement("button");
       b.className = "leg-pill" + (curTrad && curTrad !== tr ? " off" : "");
-      b.innerHTML = `<span class="trad-dot" style="background:${{col}}"></span>${{tr}}`;
+      b.innerHTML = `<span class="trad-dot" style="background:${{col}}"></span>${{escHtml(tr)}}`;
       b.onclick = () => {{
         const sel = document.getElementById("trad");
         sel.value = sel.value === tr ? "" : tr;
@@ -1796,7 +1806,7 @@ function inspect(id, recenter = true, fromBack = false) {{
   const meta = [n.name_iast, n.pron ? `/${{n.pron}}/` : ""].filter(Boolean).join(" · ");
   const provCls = n.app_src === "scripture_verified" ? "verified" : (n.app_src === "tradition_default" ? "tradition" : "");
   const provLbl = n.app_src === "scripture_verified" ? "Verified" : (n.app_src === "tradition_default" ? "Tradition" : "Fallback");
-  const dlRow = (k, val) => val ? `<div class="insp-dl-row"><div class="insp-dl-k">${{k}}</div><div class="insp-dl-v">${{val}}</div></div>` : "";
+  const dlRow = (k, val) => val ? `<div class="insp-dl-row"><div class="insp-dl-k">${{escHtml(k)}}</div><div class="insp-dl-v">${{escHtml(val)}}</div></div>` : "";
   const isBm = bookmarks.has(id);
   const promptText = makePrompt(n, "scroll");
   let inspFacing = 1;
@@ -1828,11 +1838,11 @@ function inspect(id, recenter = true, fromBack = false) {{
       <div class="insp-head">
         <div class="insp-title-wrap">
           <div class="insp-name-row">
-            <div class="insp-name">${{n.id}}</div>
-            <span class="prov-badge ${{provCls}}" title="Appearance source: ${{n.app_src.replace(/_/g, ' ')}}">${{provLbl}}</span>
+            <div class="insp-name">${{escHtml(n.id)}}</div>
+            <span class="prov-badge ${{provCls}}" title="Appearance source: ${{escHtml(n.app_src.replace(/_/g, ' '))}}">${{escHtml(provLbl)}}</span>
           </div>
-          ${{n.name_hi ? `<div class="insp-hi">${{n.name_hi}}</div>` : ""}}
-          ${{meta ? `<div class="insp-meta" title="${{meta}}">${{meta}}</div>` : ""}}
+          ${{n.name_hi ? `<div class="insp-hi">${{escHtml(n.name_hi)}}</div>` : ""}}
+          ${{meta ? `<div class="insp-meta" title="${{escHtml(meta)}}">${{escHtml(meta)}}</div>` : ""}}
         </div>
         <div class="insp-head-actions">
           <button class="insp-icon" id="insp-back-btn" title="Previous character" aria-label="Back" ${{inspHistory.length ? "" : "disabled"}}>${{BACK_SVG}}</button>
@@ -1870,21 +1880,21 @@ function inspect(id, recenter = true, fromBack = false) {{
       </div>
       <div class="insp-tab-pane ${{inspTab==='overview'?'active':''}}" data-ip="overview" role="tabpanel">
         <div>
-          <span class="chip gold">${{n.tradition}}</span><span class="chip">${{n.yuga}}</span>
-          <span class="chip">${{n.race}}</span><span class="chip">${{n.realm}}</span>
+          <span class="chip gold">${{escHtml(n.tradition)}}</span><span class="chip">${{escHtml(n.yuga)}}</span>
+          <span class="chip">${{escHtml(n.race)}}</span><span class="chip">${{escHtml(n.realm)}}</span>
         </div>
         <div class="insp-kpi-row">
           <div class="insp-kpi"><div class="insp-kpi-val">${{rels.length}}</div><div class="insp-kpi-lbl">Links</div></div>
           <div class="insp-kpi"><div class="insp-kpi-val">${{(n.deeds||[]).length}}</div><div class="insp-kpi-lbl">Deeds</div></div>
           <div class="insp-kpi"><div class="insp-kpi-val">${{(n.weapons||[]).length}}</div><div class="insp-kpi-lbl">Weapons</div></div>
         </div>
-        ${{n.bio ? `<p class="insp-bio">${{n.bio}}</p>` : ""}}
-        ${{n.symbolism ? `<div class="insp-callout"><b>Symbolism:</b> ${{n.symbolism}}</div>` : ""}}
-        ${{n.source ? `<div class="insp-source"><span>Source</span>${{n.ref_url ? `<a href="${{n.ref_url}}" target="_blank" rel="noopener">${{n.source}} ↗</a>` : `<span>${{n.source}}</span>`}}</div>` : ""}}
+        ${{n.bio ? `<p class="insp-bio">${{escHtml(n.bio)}}</p>` : ""}}
+        ${{n.symbolism ? `<div class="insp-callout"><b>Symbolism:</b> ${{escHtml(n.symbolism)}}</div>` : ""}}
+        ${{n.source ? `<div class="insp-source"><span>Source</span>${{n.ref_url && /^https?:\\/\\//i.test(n.ref_url) ? `<a href="${{escHtml(n.ref_url)}}" target="_blank" rel="noopener">${{escHtml(n.source)}} ↗</a>` : `<span>${{escHtml(n.source)}}</span>`}}</div>` : ""}}
       </div>
       <div class="insp-tab-pane ${{inspTab==='lore'?'active':''}}" data-ip="lore" role="tabpanel">
         ${{loreRows ? `<div class="insp-dl">${{loreRows}}</div>` : '<div class="insp-empty">No curated trait details yet.</div>'}}
-        ${{(n.deeds||[]).length ? `<div class="sec-h">Key Deeds (${{n.deeds.length}})</div><ul class="deed-list">${{n.deeds.map(d => `<li>${{d}}</li>`).join("")}}</ul>` : ""}}
+        ${{(n.deeds||[]).length ? `<div class="sec-h">Key Deeds (${{n.deeds.length}})</div><ul class="deed-list">${{n.deeds.map(d => `<li>${{escHtml(d)}}</li>`).join("")}}</ul>` : ""}}
       </div>
       <div class="insp-tab-pane ${{inspTab==='links'?'active':''}}" data-ip="links" role="tabpanel">
         ${{rels.length > 5 ? `<input class="rel-filter" id="insp-rel-filter" type="search" placeholder="Filter ${{rels.length}} links by name or relation…" aria-label="Filter relationships" />` : ""}}
@@ -2047,8 +2057,8 @@ function runPath(a, b) {{
   }}
   if (!found) {{ out.textContent = "No path found between these characters."; renderTree(); return; }}
   pathNodes.add(aId); found.forEach(s => {{ pathNodes.add(s.to); pathEdges.add(`${{s.from}}|${{s.to}}`); }});
-  out.innerHTML = `<div><b>${{found.length}} hop(s):</b> ${{[aId].concat(found.map(s => `[${{s.label}}] ${{s.to}}`)).join(" → ")}}</div>` +
-    found.filter(s => s.desc).map(s => `<div style="color:var(--muted);font-size:10.5px;margin-top:3px">• ${{s.desc}}</div>`).join("");
+  out.innerHTML = `<div><b>${{found.length}} hop(s):</b> ${{[escHtml(aId)].concat(found.map(s => `[${{escHtml(s.label)}}] ${{escHtml(s.to)}}`)).join(" → ")}}</div>` +
+    found.filter(s => s.desc).map(s => `<div style="color:var(--muted);font-size:10.5px;margin-top:3px">• ${{escHtml(s.desc)}}</div>`).join("");
   if (layout === "sphere3d" && G3D) {{
     fly3DToNode(aId);
     refresh3D();
@@ -2073,12 +2083,12 @@ function renderDir() {{
   document.getElementById("dir-count").textContent = `${{slice.length}} of ${{filtered.length.toLocaleString()}} matching`;
   document.getElementById("page-info").textContent = `Page ${{dirPage + 1}} / ${{pages}}`;
   document.getElementById("dir-grid").innerHTML = slice.map(c => `
-    <div class="char-card" onclick="openCharFromDir('${{c.id.replace(/'/g,"\\\\'")}}')">
+    <div class="char-card" onclick="openCharFromDir('${{escHtml(c.id.replace(/'/g,"\\\\'"))}}')">
       <div class="sprite-box">${{renderCharacterSvg(c, {{width:180, height:220}})}}</div>
-      <div style="font-family:var(--font-display);font-size:19px;font-weight:700;color:var(--gold-hi);line-height:1.1">${{c.id}}</div>
-      ${{c.name_hi ? `<div style="font-size:12px;color:var(--muted);margin-bottom:4px">${{c.name_hi}}</div>` : ""}}
-      <div style="margin-top:4px"><span class="chip gold">${{c.yuga}}</span><span class="chip">${{c.race}}</span></div>
-      <div style="font-size:10.5px;color:var(--muted)">${{c.realm}} · ${{c.app_src.replace("_"," ")}}</div>
+      <div style="font-family:var(--font-display);font-size:19px;font-weight:700;color:var(--gold-hi);line-height:1.1">${{escHtml(c.id)}}</div>
+      ${{c.name_hi ? `<div style="font-size:12px;color:var(--muted);margin-bottom:4px">${{escHtml(c.name_hi)}}</div>` : ""}}
+      <div style="margin-top:4px"><span class="chip gold">${{escHtml(c.yuga)}}</span><span class="chip">${{escHtml(c.race)}}</span></div>
+      <div style="font-size:10.5px;color:var(--muted)">${{escHtml(c.realm)}} · ${{escHtml(c.app_src.replace("_"," "))}}</div>
     </div>`).join("");
 }}
 function openCharFromDir(id) {{
@@ -2108,12 +2118,12 @@ function analyzeScript() {{
   if (!cast.length) {{ out.innerHTML = '<div class="group-box">No named catalog characters detected — try Rama, Hanuman, Sita, Krishna, Arjuna, Durga, or Devanagari names.</div>'; return; }}
   const cSet = new Set(cast.map(c => c.id));
   const links = DATA.edges.filter(e => cSet.has(e.from) && cSet.has(e.to));
-  out.innerHTML = `<div class="group-box" style="margin-bottom:12px"><div><b>Biome hint:</b> <span class="chip gold">${{biome}}</span> <b>Cast:</b> ${{cast.map(c => c.id).join(", ")}}</div>
-    ${{links.map(e => `<div class="stat-line">• <b>${{e.from}}</b> [${{e.relation_label||e.relation}}] <b>${{e.to}}</b> — ${{e.description}}</div>`).join("")}}</div>
+  out.innerHTML = `<div class="group-box" style="margin-bottom:12px"><div><b>Biome hint:</b> <span class="chip gold">${{escHtml(biome)}}</span> <b>Cast:</b> ${{cast.map(c => escHtml(c.id)).join(", ")}}</div>
+    ${{links.map(e => `<div class="stat-line">• <b>${{escHtml(e.from)}}</b> [${{escHtml(e.relation_label||e.relation)}}] <b>${{escHtml(e.to)}}</b> — ${{escHtml(e.description)}}</div>`).join("")}}</div>
     <div class="grid">${{cast.map((c, idx) => `<div class="char-card"><div class="sprite-box">${{renderCharacterSvg(c, {{width:180, height:220}})}}</div>
-      <div style="font-family:var(--font-display);font-size:19px;font-weight:700;color:var(--gold-hi)">${{c.id}}</div>
-      <div style="margin:4px 0"><span class="chip gold">${{c.yuga}}</span><span class="chip">${{c.race}}</span></div>
-      <div class="stat-line" style="margin-bottom:8px">${{makePrompt(c, style).slice(0,110)}}…</div>
+      <div style="font-family:var(--font-display);font-size:19px;font-weight:700;color:var(--gold-hi)">${{escHtml(c.id)}}</div>
+      <div style="margin:4px 0"><span class="chip gold">${{escHtml(c.yuga)}}</span><span class="chip">${{escHtml(c.race)}}</span></div>
+      <div class="stat-line" style="margin-bottom:8px">${{escHtml(makePrompt(c, style).slice(0,110))}}…</div>
       <button class="btn sec" data-pr="${{idx}}">Copy Prompt</button></div>`).join("")}}</div>`;
   out.querySelectorAll("[data-pr]").forEach(btn => btn.onclick = () => copyText(makePrompt(cast[Number(btn.dataset.pr)], style), btn));
 }}
@@ -2128,11 +2138,11 @@ function updateCmd() {{
   cmdHits = (q ? DATA.chars.filter(c => (c.id+" "+c.name_hi+" "+c.name_iast+" "+c.race+" "+c.yuga+" "+(c.aliases||[]).join(" ")).toLowerCase().includes(q)) : linkedNodes).slice(0, 14);
   cmdIdx = 0;
   cmdRes.innerHTML = cmdHits.map((c, i) => `
-    <div class="cmd-item${{i===0?" sel":""}}" data-id="${{c.id.replace(/"/g,"&quot;")}}">
+    <div class="cmd-item${{i===0?" sel":""}}" data-id="${{escHtml(c.id)}}">
       <div class="cmd-thumb">${{renderCharacterSvg(c, {{width:60, height:80}})}}</div>
       <div style="min-width:0;flex:1">
-        <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--gold-hi)">${{c.id}} ${{c.name_hi ? `<span style="font-size:12px;color:var(--muted)">(${{c.name_hi}})</span>` : ""}}</div>
-        <div style="font-size:11px;color:var(--muted)">${{c.yuga}} · ${{c.race}} · ${{c.realm}}${{c.linked ? " · in graph" : ""}}</div>
+        <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--gold-hi)">${{escHtml(c.id)}} ${{c.name_hi ? `<span style="font-size:12px;color:var(--muted)">(${{escHtml(c.name_hi)}})</span>` : ""}}</div>
+        <div style="font-size:11px;color:var(--muted)">${{escHtml(c.yuga)}} · ${{escHtml(c.race)}} · ${{escHtml(c.realm)}}${{c.linked ? " · in graph" : ""}}</div>
       </div>
     </div>`).join("") || '<div class="stat-line" style="padding:12px">No matching character.</div>';
   cmdRes.querySelectorAll(".cmd-item").forEach(el => el.onclick = () => {{ closeCmd(); openCharFromDir(el.dataset.id); }});
@@ -2169,18 +2179,18 @@ function runCompare() {{
       if (cur === cb.id) {{ found = path; break; }}
       for (const r of (adj.get(cur)||[])) if (!seen.has(r.to)) {{ seen.add(r.to); q.push([r.to, path.concat([r])]); }}
     }}
-    if (found) pathText = `<b>Connection (${{found.length}} ${{found.length===1?"hop":"hops"}}):</b> ` + [ca.id].concat(found.map(s => `[${{s.label}}] ${{s.to}}`)).join(" → ");
+    if (found) pathText = `<b>Connection (${{found.length}} ${{found.length===1?"hop":"hops"}}):</b> ` + [escHtml(ca.id)].concat(found.map(s => `[${{escHtml(s.label)}}] ${{escHtml(s.to)}}`)).join(" → ");
   }}
   pBox.innerHTML = pathText;
   const colHtml = (c, facing) => `
     <div class="cmp-col">
       <div class="sprite-box" style="height:140px">${{renderCharacterSvg(c, {{width:160,height:210,facing}})}}</div>
-      <div style="font-family:var(--font-display);font-size:21px;font-weight:700;color:var(--gold-hi)">${{c.id}} ${{c.name_hi ? `<span style="font-size:13px;color:var(--muted)">(${{c.name_hi}})</span>` : ""}}</div>
-      <div style="margin:5px 0"><span class="chip gold">${{c.tradition}}</span><span class="chip">${{c.yuga}}</span><span class="chip">${{c.race}}</span><span class="chip">${{c.realm}}</span></div>
-      ${{c.bio ? `<p style="margin:5px 0">${{c.bio}}</p>` : ""}}
-      <div><b>Mount:</b> ${{c.mount || "—"}}</div>
-      <div><b>Weapons:</b> ${{(c.weapons||[]).join(", ") || "—"}}</div>
-      <div><b>Festivals:</b> ${{(c.festivals||[]).join(", ") || "—"}}</div>
+      <div style="font-family:var(--font-display);font-size:21px;font-weight:700;color:var(--gold-hi)">${{escHtml(c.id)}} ${{c.name_hi ? `<span style="font-size:13px;color:var(--muted)">(${{escHtml(c.name_hi)}})</span>` : ""}}</div>
+      <div style="margin:5px 0"><span class="chip gold">${{escHtml(c.tradition)}}</span><span class="chip">${{escHtml(c.yuga)}}</span><span class="chip">${{escHtml(c.race)}}</span><span class="chip">${{escHtml(c.realm)}}</span></div>
+      ${{c.bio ? `<p style="margin:5px 0">${{escHtml(c.bio)}}</p>` : ""}}
+      <div><b>Mount:</b> ${{escHtml(c.mount || "—")}}</div>
+      <div><b>Weapons:</b> ${{escHtml((c.weapons||[]).join(", ") || "—")}}</div>
+      <div><b>Festivals:</b> ${{escHtml((c.festivals||[]).join(", ") || "—")}}</div>
       <div><b>Links:</b> ${{(adj.get(c.id)||[]).length}} · <b>Deeds:</b> ${{(c.deeds||[]).length}}</div>
     </div>`;
   grid.innerHTML = colHtml(ca, 1) + colHtml(cb, -1);
@@ -2369,10 +2379,10 @@ function renderSceneComposer() {{
   slots.innerHTML = scnState.map((s, i) => `
     <div style="display:flex;flex-direction:column;gap:5px;min-width:190px;flex:1;padding:8px;border-radius:10px;border:1px solid var(--line-subtle);background:var(--panel-solid)">
       <div style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em">Slot ${{i + 1}}</div>
-      <input data-scn-name="${{i}}" list="all-char-list" value="${{s.name}}" placeholder="Optional character…" />
+      <input data-scn-name="${{i}}" list="all-char-list" value="${{escHtml(s.name)}}" placeholder="Optional character…" />
       <div class="row" style="gap:4px">
         <button class="leg-pill" data-scn-face="${{i}}">Facing: ${{s.facing === 1 ? "R" : "L"}}</button>
-        <button class="leg-pill" data-scn-ped="${{i}}">Base: ${{s.pedestal}}</button>
+        <button class="leg-pill" data-scn-ped="${{i}}">Base: ${{escHtml(s.pedestal)}}</button>
       </div>
     </div>
   `).join("");

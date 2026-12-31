@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.2.0 — 2026-12-31
+- **Catalog deduplication, entity separation & curation (`1,850` characters, `545` relations):**
+  - Tagged `entity_type` (`character | place | vahana_beast`) so place stubs (`Vaikuntha`) and mounts (`Nandi`, `Garuda`, `Airavata`, `Mushika`) are cleanly separated from `resolve_cast()`/`resolveCast()` by default, while restoring major story characters (`Matsya`, `Kurma`, `Jatayu`, `Sampati`, `Maricha`, `Gajendra`, `Kamadhenu`).
+  - Merged `65` alias-as-primary duplicates, `20` phonetic/spelling duplicates, and `3` same-species beast duplicates losslessly (`scripts/dedup_catalog.py`), removed `3` symmetric reverse-duplicate edges, and added Puranic nuance notes on `Brahma -> Saraswati`.
+  - Filled all **100** remaining empty bios (now **0** empty bios across all 1,850 entries), enriched **29** high-degree `race_fallback` hubs with `name_hi`, `name_iast`, and concise bios, and replaced **19** boilerplate relation descriptions with narrative context.
+  - Added strict CI gates in `scripts/validate_catalog.py` for header counts, alias-as-primary collisions, symmetric duplicates, and untagged places.
+- **Security, supply-chain & browser-native ESM hardening:**
+  - Added Subresource Integrity (`integrity="sha384-..."`, `crossorigin="anonymous"`) on the `three@0.147.0` and `3d-force-graph@1.73.4` CDN `<script>` tags in `html_tree.py`.
+  - Applied `escHtml()` across all remaining `innerHTML` sinks in `html_tree.py` (Inspector header/overview/lore/deeds/source with `https?://` link guard, Directory cards, Script → Cast, Compare modal, Command Palette, Scene Composer, Yuga/Legend pills, Shortest Path) and inlined the 5 Lucide SVG icons as a fallback so live GitHub Pages renders icons without `npm ci`.
+  - Pinned all GitHub Actions across `.github/workflows/{ci.yml,pages.yml,release.yml,auto-discover.yml}` to full 40-character commit SHAs and added `permissions: contents: read` + CLI smoke tests in `ci.yml`.
+  - Added `scripts/build_esm.mjs` emitting browser-native `js/svg.mjs` (`mythopedia/svg-esm`) and updated `js/element.mjs` (`<mythopedia-sprite>`) to work directly in browsers via `catalog-url`, `data-character`, or `.character` with no bundler required.
+- **Packaging & API polish:**
+  - Dynamic `__version__` in `src/mythology_library/__init__.py`, `version` export in JS (`index.cjs`, `index.mjs`, `index.d.ts`), `py.typed` included in `pyproject.toml` `package-data`, expanded CSV columns in `catalog.py`, and `_mermaid_escape()` in `graph.py`.
+  - Added `.agents/` and `skills-lock.json` to `.gitignore`.
+
 ## 1.1.0 — 2026-12-30
 - **Upgraded SVG & Pillow character renderers (`js/svg.cjs`, `src/mythology_library/archetypes.py`):**
   - Unique per-sprite `<defs>` gradients (`skin`, `robe`, `trim`, `gold`, `aura`, `shadow`), curved anatomical limbs & feet, full parity across all 13 archetypes (fixing `Matsya` aquatic fish vs quadruped), all 15 headgears (including `Krishna` peacock feather, `Ravana` flanking heads + 7-spired crown, `Narasimha` roaring face inside mane, `Gandhari` blindfold, `Hayagriva`, `Varaha`), 6 `hair_style`s, 7 `facial` traits, 8 `expression`s, and 5-hooded `serpent_naga`.
