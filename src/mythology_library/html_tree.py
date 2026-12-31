@@ -424,21 +424,22 @@ def build_tree_html(out_path: str | Path = "tree.html") -> Path:
     backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
     cursor: pointer; transition: border-color 140ms var(--ease), color 140ms var(--ease), transform 110ms var(--ease);
   }}
+  .stage-pill svg {{ width: 12px; height: 12px; flex-shrink: 0; display: block; }}
   .stage-pill:hover {{ border-color: var(--gold); color: var(--gold-hi); }}
   .stage-pill:active {{ transform: scale(0.95); }}
-  .sprite-stage svg {{ position: relative; z-index: 1; width: 152px; height: 192px; filter: drop-shadow(0 10px 18px rgba(0,0,0,0.28)); animation: spriteReveal 420ms cubic-bezier(0.22, 1, 0.36, 1); }}
+  #insp-stage > svg {{ position: relative; z-index: 1; width: 152px; height: 192px; filter: drop-shadow(0 10px 18px rgba(0,0,0,0.28)); animation: spriteReveal 420ms cubic-bezier(0.22, 1, 0.36, 1); }}
   @keyframes spriteReveal {{ from {{ opacity: 0; transform: scale(0.90) translateY(10px); }} to {{ opacity: 1; transform: scale(1) translateY(0); }} }}
   @keyframes spriteBreath {{ 0%, 100% {{ transform: translateY(0); }} 50% {{ transform: translateY(-2.5px); }} }}
   @keyframes haloPulse {{ 0%, 100% {{ opacity: 0.85; }} 50% {{ opacity: 1; }} }}
-  .sprite-stage svg [data-part="torso"],
-  .sprite-stage svg [data-part="head"],
-  .sprite-stage svg [data-part="arm-right"],
-  .sprite-stage svg [data-part="arm-left"],
-  .sprite-stage svg [data-part="arms-back"],
-  .sprite-stage svg [data-part="prop"] {{ animation: spriteBreath 4.2s ease-in-out infinite; }}
-  .sprite-stage svg [data-part="halo"] {{ animation: haloPulse 3.6s ease-in-out infinite; }}
+  #insp-stage > svg [data-part="torso"],
+  #insp-stage > svg [data-part="head"],
+  #insp-stage > svg [data-part="arm-right"],
+  #insp-stage > svg [data-part="arm-left"],
+  #insp-stage > svg [data-part="arms-back"],
+  #insp-stage > svg [data-part="prop"] {{ animation: spriteBreath 4.2s ease-in-out infinite; }}
+  #insp-stage > svg [data-part="halo"] {{ animation: haloPulse 3.6s ease-in-out infinite; }}
   @media (prefers-reduced-motion: reduce) {{
-    #inspector, #inspector.open .insp-scroll > *, .sprite-stage::before, .sprite-stage svg, .sprite-stage svg [data-part], .insp-tab-pane {{ animation: none !important; transition-duration: 0.01ms !important; }}
+    #inspector, #inspector.open .insp-scroll > *, .sprite-stage::before, #insp-stage > svg, #insp-stage > svg [data-part], .insp-tab-pane {{ animation: none !important; transition-duration: 0.01ms !important; }}
   }}
   .insp-actions {{ display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: 6px; margin-bottom: 12px; position: relative; }}
   .insp-act-btn {{
